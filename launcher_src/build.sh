@@ -38,7 +38,7 @@ if ! command -v wslpath > /dev/null 2>&1 || ! command -v cmd.exe > /dev/null 2>&
 	exit 1
 fi
 cd "$(dirname "$0")/.." || exit 1
-GEN=${LAUNCHER_GEN:-build/wg_v2} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
+GEN=${LAUNCHER_GEN:-build/wg_v3} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
 GENMATCH=""; [ -f "$GEN/match/match_table.c" ] && GENMATCH=1 # (byte-matched functions: none for LIGHTNING RETURNS yet)
 # (ff13decomp2's tools: the bundle packer, the glibc sysroots, the ARM64 linker and the Steam helpers -- FF13DECOMP)
 FF=${FF13DECOMP:-$HOME/proj/ff13decomp2}

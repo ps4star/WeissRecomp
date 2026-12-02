@@ -429,7 +429,7 @@ cfg_game_lines :: proc(b: ^strings.Builder, spec: Build_Spec = {}) {
 	// (Features & Mods > Boosters: read by the game at start -- ovr_game.c)
 	if s.boost {fmt.sbprintf(b, "XRC_BOOST=1\n")} // (Boosters: F1-F4, F8 in the game, ovr_game.c)
 	input_map_cfg_lines(b, s) // (Input Map: XRC_PAD_MAP / XRC_KEY_MAP -- inputmap.odin)
-	if s.fps == 30 {fmt.sbprintf(b, "XRC_FPS=30\n")} // (WeissRecomp: 30 or 60 only -- over 60 / VSync are FF13's, ovr_game.c fl_rate)
+	if s.fps == FPS_VSYNC {fmt.sbprintf(b, "XRC_FPS=vsync\n")} else if s.fps > 60 {fmt.sbprintf(b, "XRC_FPS=%d\n", s.fps)} else if s.fps == 30 {fmt.sbprintf(b, "XRC_FPS=30\n")} // (Options > FPS: ovr_weiss.c lr_rate -- 30 through xrc_rt.c xrc_frame_limit)
 	if s.shadow_res == 0 {fmt.sbprintf(b, "XRC_NO_SHADOWS=1\n")}
 	if s.memory_2gb {fmt.sbprintf(b, "XRC_GUEST_2GB=1\n")}
 	if s.stretch {fmt.sbprintf(b, "XRC_STRETCH=1\n")}

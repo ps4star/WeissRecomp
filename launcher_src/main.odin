@@ -306,6 +306,7 @@ main :: proc() {
 			thread_join_task()
 			for l in task.log {fmt.println(l)}
 			gs := get_game()
+			fmt.printfln("edition %s", gs.edition)
 			fmt.printfln("game ok %v, %d cutscenes to convert, %d discardable (%.1f GB), %d kept", gs.ok, gs.to_convert, gs.discardable, f64(gs.free_bytes) / 1e9, gs.kept)
 			for c in compilers_get() {fmt.printfln("compiler: %s (%s)%s", c.label, c.path, c.path == settings.compiler ? " -- chosen" : "")}
 			fmt.printfln("options: %v", runtime_option_flags())
@@ -872,12 +873,17 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 				note_text(g, a.tip, {bx, n2.y, n2.x + n2.w - bx, n2.h}, DIM)
 			}
 		}
-		// FPS: none to pick -- LIGHTNING RETURNS paces itself at 30 (00ac3240, its vblank waits: hle_d3d9.c raster_status); the
-		// launcher's FPS setting is left as it is (60: the runtime's limiter never holds a frame back)
+		// FPS (2026-12-02): LIGHTNING RETURNS' own limiter (30) replaced -- ovr_weiss.c m_lr_limit: the frames paced by the
+		// display's vsync when it runs at the rate, the game's clock by its refreshes (m_lr_step); 30 / 60 / over 60 /
+		// Uncapped (VSync) as XIII-2's: XRC_FPS in the .cfg (build_game.odin cfg_game_lines), no Build
 		{
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "FPS:")
-			label(g, g.font, "30", ctrl, TEXT)
-			note_text(g, "LIGHTNING RETURNS' own frame rate", note, DIM)
+			fps := FPS_CHOICES
+			names := []string{"30", "60", "Uncapped (VSync)", "120", "144", "165", "240"}
+			sel := 1
+			for f, k in fps {if settings.fps == f {sel = k}}
+			if n, ch := dropdown(g, "fps", ctrl, names, sel, active = active); ch {settings.fps = fps[n]; changed = true; game_changed = true}
+			if settings.fps == FPS_VSYNC {note_text(g, "The display's refresh rate (VSync on)", note, DIM)} else if settings.fps > 60 {note_text(g, "Needs a display at least that fast (VSync on)", note, DIM)}
 		}
 		// ---- Graphics
 		section(g, oi, &row, "Graphics")
@@ -975,7 +981,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			for a in vols {
 				_, c2, n2 := next_row(g, oi, &row, row_h, label_w, ctrl_w, a.name)
 				on := active && settings.audio
-				v, _, done := slider(g, a.id, c2, a.v^, 0, 100, on)
+				v, _, done := slider(g, a.id, c2, a.v^, 0, 200, on) // (above 100: louder than the game's mix -- limited, hle_xaudio2.c)
 				a.v^ = v
 				if done {changed = true; game_changed = true}
 				label(g, g.font, fmt.tprintf("%d%%", v), {n2.x, n2.y, px(g, 56), n2.h}, on ? TEXT : FAINT)

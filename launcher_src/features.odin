@@ -6,7 +6,8 @@
 //                 as the retail launcher does; src/runtime/hle_weiss.c xrc_lr_prestart). Both voice sets come with the
 //                 game (weiss_data/sys/filelista + movie/movie*a English, filelistv + movie*v Japanese: Convert Movies does both).
 //     Subtitles & UI  the game's text language (SUBTITLE_IDS: every one its files hold -- tested: the title menu translated;
-//                 the NA/EU data lacks "tchinese" and "koreana": those two only with the Asian edition), the string the runtime gives it (XRC_LANGUAGE;
+//                 LR's data has all eight, Korean and Traditional Chinese included (the NA / Europe install -- checked
+//                 2026-12-02 with --export-text on the NA install), the string the runtime gives it (XRC_LANGUAGE;
 //                 src/runtime/hle_system.c steam_language -- else Steam's language for the game)
 //   Cutscenes
 //     Brightness, Contrast, Saturation  sliders, percent (100 = as is): XRC_MOVIE_BRIGHTNESS / _CONTRAST / _SATURATION, folded
@@ -39,15 +40,14 @@ BOOST_KEYS := [7][2]string {
 
 LANGUAGES :: [2]string{"English", "Japanese"}
 // the text languages: names shown, and Steam's names the game takes (hle_system.c steam_language)
-// (from SUBTITLE_ASIA on: only the Asian ("JP") edition -- its region keeps the game's codes 8 "kr" and 10 "ch", and
-// only its data has their text and fonts; the runtime presets the game's language global for them, hle_system.c)
+// (LIGHTNING RETURNS maps Steam's name straight to its code, 0x004324f0's table at 0x00df86d0, with no region filter; its
+// exe has no edition key -- the Asian edition's LRFF13.exe is byte for byte the North America / Europe one)
 SUBTITLE_NAMES :: [8]string{"English", "Japanese", "French", "German", "Italian", "Spanish", "Korean", "Traditional Chinese"}
 SUBTITLE_IDS :: [8]string{"english", "japanese", "french", "german", "italian", "spanish", "koreana", "tchinese"}
-SUBTITLE_ASIA :: 6
 subtitle_id :: proc(k: int) -> string {ids := SUBTITLE_IDS; return ids[k] if k >= 0 && k < len(ids) else "english"}
-// the choices this game offers (Korean and Traditional Chinese with the Asian edition only)
-subtitle_count :: proc() -> int {return get_game().edition == "JP" ? len(SUBTITLE_IDS) : SUBTITLE_ASIA}
-// the language the game is given (XRC_LANGUAGE): an Asian-only one with another edition: English (its text is not there)
+// the choices this game offers: all of them, in every edition
+subtitle_count :: proc() -> int {return len(SUBTITLE_IDS)}
+// the language the game is given (XRC_LANGUAGE)
 subtitle_for_game :: proc(k: int) -> string {return subtitle_id(k) if k < subtitle_count() else "english"}
 
 // the tab's scroll position, and its scroll bar's drag (grab: the mouse's offset in the thumb)
@@ -138,7 +138,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	{
 		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Subtitles & UI:")
 		subs := SUBTITLE_NAMES
-		sel := settings.subs if settings.subs < subtitle_count() else 0 // (Korean / Chinese chosen with the Asian edition, now another: English)
+		sel := settings.subs if settings.subs < subtitle_count() else 0
 		if n, ch := dropdown(g, "subtitles", ctrl, subs[:subtitle_count()], sel, active = active && settings.translation == ""); ch {settings.subs = n; changed = true}
 		note_text(g, settings.translation != "" ? "The Translation's below" : "The language of subtitles, menus and all other text", note, DIM)
 	}

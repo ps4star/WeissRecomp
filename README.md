@@ -46,7 +46,7 @@ A **Build** compiles only what changed since the last one, so a second Build is 
 
 ## Requirements
 
-- **LIGHTNING RETURNS: FINAL FANTASY XIII from Steam.** WeissRecomp reads the game program (`LRFF13.exe`, which must be the current Steam version, unmodified) and all the game's files from your install. A patched `LRFF13.exe` is refused: have Steam restore it (Properties > Installed Files > Verify integrity of game files).
+- **LIGHTNING RETURNS: FINAL FANTASY XIII from Steam.** WeissRecomp reads the game program (`LRFF13.exe`, which must be the current Steam version, unmodified) and all the game's files from your install. A patched `LRFF13.exe` is refused: have Steam restore it (Properties > Installed Files > Verify integrity of game files). Both Steam editions work, the North America / Europe one and the region-locked Asian one: their `LRFF13.exe` is the same program.
 - **Clang** (the C compiler the game is built with).
   - On Windows: LLVM-MinGW, or MSYS2's Clang. Visual C++ can't build the game.
   - On Linux: `clang`.
@@ -84,7 +84,7 @@ Things that work differently from WhiteRecomp:
 - **Resolution:** LIGHTNING RETURNS picks its resolution itself, in its own **Settings** menu (16:9 resolutions). The game's window can be resized or maximized, and **F11** switches fullscreen on and off.
 - **Frame rate:** 30 FPS, the game's own.
 - **Anti-aliasing:** FXAA (default), MSAA, TAA, FSR 3.1 and FSR 4 (AMD) as in WhiteRecomp. The temporal methods are untested on this game: please report anything that looks wrong with them.
-- **Voice:** English or Japanese (Features & Mods > Language), with **Subtitles & UI** in any language the game's files hold.
+- **Voice:** English or Japanese (Features & Mods > Language), with **Subtitles & UI** in English, Japanese, French, German, Italian, Spanish, Korean or Traditional Chinese (all of them are in the game's files, the North America / Europe edition's included).
 - **Input Map:** controller and keyboard remapping as in WhiteRecomp. Controllers are read through SDL2 (Xbox, PlayStation, Switch and most others), presented to the game as an Xbox 360 controller; one SDL2 has no layout for is given a standard one.
 - **Steam Integration:** untested on this game so far.
 - **Not in this release:** HD texture mods, Boosters, aspect ratios other than 16:9, frame rates over 30, and the music / sound effect / voice volume sliders.
