@@ -1,0 +1,99 @@
+# WeissRecomp
+
+Re-compilation of LIGHTNING RETURNS: FINAL FANTASY XIII, currently targeting x64 Windows and x64/ARM64 Linux.
+
+WeissRecomp builds a native port of **LIGHTNING RETURNS: FINAL FANTASY XIII** on your own computer. It uses your own Steam version of the game to do this. It is the third of the series, after [WhiteRecomp](https://github.com/ps4star/WhiteRecomp) (FINAL FANTASY XIII) and [AlbaRecomp](https://github.com/ps4star/AlbaRecomp) (FINAL FANTASY XIII-2), and is built with the same translator, runtime and launcher.
+
+Official Discord: https://discord.gg/FHpmpnBJC
+
+The core translation component (XRC; x86 -> C translator+re-compiler) is open source! It lives at https://github.com/ps4star/XRC
+
+> [!IMPORTANT]
+> WeissRecomp does **not** contain the game or any copyrighted game data or assets. You need a legitimate copy of LIGHTNING RETURNS: FINAL FANTASY XIII installed from Steam (the current Steam version).
+
+> [!NOTE]
+> This is the first release. The game has been played from the start through the opening: the intro movie, the opening cutscene, the first battle and the first field with its tutorials. Much of the game hasn't been played on the port yet, so please report anything that goes wrong (with the game's `WeissRecomp.log`, beside it).
+
+## Download
+
+Get the launcher for your system from the [Releases page](https://github.com/ps4star/WeissRecomp/releases):
+
+| System | File |
+| --- | --- |
+| Windows (64-bit) | `WeissRecompLauncher_windows.exe` |
+| Linux (x86-64) | `WeissRecompLauncher_linux` (run `chmod +x` on it first; less tested than Windows; needs glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36, SteamOS 3 and later) |
+| Linux (ARM64) | `WeissRecompLauncher_linux_arm64` (run `chmod +x` on it first; glibc 2.35 or newer, as above; untested with this game so far: it builds and runs the game on the ARM64 computer itself, which needs Clang, Vulkan drivers and SDL2) |
+
+macOS and Android builds are not in this release.
+
+Put the launcher in a folder of its own. **Build** creates the game beside it.
+
+## Quick start
+
+1. **Start the launcher.** It finds the game through Steam. If it doesn't, press **Browse…** and pick the `LIGHTNING RETURNS FINAL FANTASY XIII` folder (the one containing `LRFF13.exe` and `weiss_data`).
+2. **Install what it says is missing.** Usually that's just a C compiler. The launcher offers to install one, and asks for administrator permission only for an install that needs it.
+3. **Convert Movies** (Home tab, once). See [Cutscenes](#cutscenes) below. Without it the game runs, but every cutscene movie is skipped.
+4. **Options** (optional). See [Options](#options) below.
+5. **Build.** This compiles the game, which takes a few minutes. The result is `WeissRecomp.exe` (Linux: `WeissRecomp`) beside the launcher, with `WeissRecomp.cfg` next to it, which records where your game and saves are.
+6. **Run** starts the game. You can also start `WeissRecomp.exe` directly.
+
+**The launcher's language:** the drop-down at the top right of its window (English, 日本語, 繁體中文, 简体中文, 한국어, Русский, Deutsch, Français, Español, Português (Brasil), Italiano, Polski). It changes only the launcher's own text.
+
+**As AppImage** (Linux launchers: the switch above **Build**). When it's on, Build makes one file, `WeissRecomp-x86_64.AppImage` (or `-aarch64` on ARM64), instead of `WeissRecomp` and its `WeissRecomp.cfg`: the game, its settings and an icon packed into a single program you can keep anywhere.
+
+A **Build** compiles only what changed since the last one, so a second Build is much quicker than the first. **Clear Cache** (left of Build) deletes everything the launcher and the game have stored: the whole data folder (`%LOCALAPPDATA%\lrff13-launcher` on Windows, `~/.local/share/lrff13-launcher` on Linux) and, beside the launcher, the built game with its `.cfg`, logs, crash reports and pipeline caches (nothing else in that folder), so the next Build starts over. Use it if a Build behaves strangely. After you update the launcher, it notices that your game was built by the older one and asks you to **Clear Cache and Build**. Kept: your saves (`cdrive`) and the launcher's settings.
+
+## Requirements
+
+- **LIGHTNING RETURNS: FINAL FANTASY XIII from Steam.** WeissRecomp reads the game program (`LRFF13.exe`, which must be the current Steam version, unmodified) and all the game's files from your install. A patched `LRFF13.exe` is refused: have Steam restore it (Properties > Installed Files > Verify integrity of game files).
+- **Clang** (the C compiler the game is built with).
+  - On Windows: LLVM-MinGW, or MSYS2's Clang. Visual C++ can't build the game.
+  - On Linux: `clang`.
+  - The launcher lists every compiler it can use and offers to install Clang if there is none. If you installed Clang and the launcher still doesn't find it, use **Choose clang.exe…** in its "A C compiler is needed" dialog.
+- **A GPU with Vulkan** (1.0 or newer; 1.3 is best).
+- **SDL2 (Linux):** the launcher's window and the game both use it. When it is missing, the launcher says so and offers to install it.
+
+## Cutscenes
+
+LIGHTNING RETURNS' movies are Bink 2 videos packed in `weiss_data/movie`. The game's own Bink library is a newer version than the one the port can run, so the movies play from MP4 files instead: **Convert Movies** on the Home tab makes them once, with the game's own `bink2w32.dll` (on Linux through Wine). Both voice languages' movies are converted. It takes a while and needs a few GB of free space. A cutscene without its MP4 is skipped.
+
+**Discard Movies** then cuts the movie archives down to free their space. Have Steam verify the game's files to get them back.
+
+**Brightness**, **Contrast** and **Saturation** (Features & Mods > Cutscenes; percent, 100 as is) adjust the movies' picture. They take effect the next time a movie starts, with no Build needed.
+
+## Options
+
+The options are saved between sessions, on two tabs:
+
+- **Game Options:** passed to the game when it starts, so they take effect the next time you start the game, with no rebuild. Most of them can also be changed while you play, in the in-game options menu (**F1**).
+- **Build Options:** only what changes how the game is compiled: **Compiler**, **Optimization Level**, **Profile-Guided Optimization** (no profile for this game yet: it is skipped), **Link-Time Optimization**, **Experimental Optimizations** and **Debug & Profile Tools**.
+
+Things that work differently from WhiteRecomp:
+
+- **Resolution:** LIGHTNING RETURNS picks its resolution itself, in its own **Settings** menu (16:9 resolutions). The game's window can be resized or maximized, and **F11** switches fullscreen on and off.
+- **Frame rate:** 30 FPS, the game's own.
+- **Anti-aliasing:** FXAA (default), MSAA, TAA, FSR 3.1 and FSR 4 (AMD) as in WhiteRecomp. The temporal methods are untested on this game: please report anything that looks wrong with them.
+- **Voice:** English or Japanese (Features & Mods > Language), with **Subtitles & UI** in any language the game's files hold.
+- **Input Map:** controller and keyboard remapping as in WhiteRecomp. Controllers are read through SDL2 (Xbox, PlayStation, Switch and most others), presented to the game as an Xbox 360 controller; one SDL2 has no layout for is given a standard one.
+- **Steam Integration:** untested on this game so far.
+- **Not in this release:** HD texture mods, Boosters, aspect ratios other than 16:9, frame rates over 30, and the music / sound effect / voice volume sliders.
+
+## Cross-Compile
+
+The **Cross-Compile** tab builds the game for **Linux ARM64** (a Raspberry Pi 5, an ARM laptop), with the Options tab's options. It needs Clang and LLVM's linker (lld). This hasn't been tested with LIGHTNING RETURNS yet.
+
+## What the download contains
+
+- **The launcher program.** Packed inside it are:
+  - **The translated game code:** C source files generated from the game program and compiled on your computer.
+  - **The runtime those sources run on:** C sources for memory, threads, files, graphics (Vulkan), sound and movies.
+  - **FFmpeg's libraries** (libavformat, libavcodec, libswresample, libavutil; LGPL 2.1 or later), which the game is linked with, and on Windows the FFmpeg program used by Convert Movies.
+- **`THIRD_PARTY_LICENSES.txt`:** the licenses of the libraries and fonts in the launcher, and of FFmpeg, with where to get its source.
+
+## Building the launcher
+
+The launcher's sources are in [`launcher_src/`](launcher_src/). It's written in [Odin](https://odin-lang.org/) and is built inside the main project, because the bundle it carries (the translated code and the runtime) comes from that project's build.
+
+## Thanks
+
+- Everyone who tested and reported on [WhiteRecomp](https://github.com/ps4star/WhiteRecomp) and [AlbaRecomp](https://github.com/ps4star/AlbaRecomp): WeissRecomp runs on the same runtime.
