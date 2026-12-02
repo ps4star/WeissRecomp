@@ -1,6 +1,6 @@
 # WeissRecomp
 
-Re-compilation of LIGHTNING RETURNS: FINAL FANTASY XIII, currently targeting x64 Windows and x64/ARM64 Linux.
+Re-compilation of LIGHTNING RETURNS: FINAL FANTASY XIII, currently targeting x64 Windows, x64/ARM64 Linux and macOS.
 
 WeissRecomp builds a native port of **LIGHTNING RETURNS: FINAL FANTASY XIII** on your own computer. It uses your own Steam version of the game to do this. It is the third of the series, after [WhiteRecomp](https://github.com/ps4star/WhiteRecomp) (FINAL FANTASY XIII) and [AlbaRecomp](https://github.com/ps4star/AlbaRecomp) (FINAL FANTASY XIII-2), and is built with the same translator, runtime and launcher.
 
@@ -23,8 +23,9 @@ Get the launcher for your system from the [Releases page](https://github.com/ps4
 | Windows (64-bit) | `WeissRecompLauncher_windows.exe` |
 | Linux (x86-64) | `WeissRecompLauncher_linux` (run `chmod +x` on it first; less tested than Windows; needs glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36, SteamOS 3 and later) |
 | Linux (ARM64) | `WeissRecompLauncher_linux_arm64` (run `chmod +x` on it first; glibc 2.35 or newer, as above; untested with this game so far: it builds and runs the game on the ARM64 computer itself, which needs Clang, Vulkan drivers and SDL2) |
+| macOS 11 or newer (Apple silicon or Intel) | `WeissRecompLauncher_macos.zip`: unzip it and open `WeissRecomp.app`. It isn't signed, so the first time right-click it and choose **Open** (or run `xattr -dr com.apple.quarantine WeissRecomp.app`). **Experimental and untested so far**: see [macOS](#macos). |
 
-macOS and Android builds are not in this release.
+There is no Android build of WeissRecomp.
 
 Put the launcher in a folder of its own. **Build** creates the game beside it.
 
@@ -41,7 +42,7 @@ Put the launcher in a folder of its own. **Build** creates the game beside it.
 
 **As AppImage** (Linux launchers: the switch above **Build**). When it's on, Build makes one file, `WeissRecomp-x86_64.AppImage` (or `-aarch64` on ARM64), instead of `WeissRecomp` and its `WeissRecomp.cfg`: the game, its settings and an icon packed into a single program you can keep anywhere.
 
-A **Build** compiles only what changed since the last one, so a second Build is much quicker than the first. **Clear Cache** (left of Build) deletes everything the launcher and the game have stored: the whole data folder (`%LOCALAPPDATA%\lrff13-launcher` on Windows, `~/.local/share/lrff13-launcher` on Linux) and, beside the launcher, the built game with its `.cfg`, logs, crash reports and pipeline caches (nothing else in that folder), so the next Build starts over. Use it if a Build behaves strangely. After you update the launcher, it notices that your game was built by the older one and asks you to **Clear Cache and Build**. Kept: your saves (`cdrive`) and the launcher's settings.
+A **Build** compiles only what changed since the last one, so a second Build is much quicker than the first. **Clear Cache** (left of Build) deletes everything the launcher and the game have stored: the whole data folder (`%LOCALAPPDATA%\lrff13-launcher` on Windows, `~/Library/Application Support/lrff13-launcher` on macOS, `~/.local/share/lrff13-launcher` on Linux) and, beside the launcher, the built game with its `.cfg`, logs, crash reports and pipeline caches (nothing else in that folder), so the next Build starts over. Use it if a Build behaves strangely. After you update the launcher, it notices that your game was built by the older one and asks you to **Clear Cache and Build**. Kept: your saves (`cdrive`) and the launcher's settings.
 
 ## Requirements
 
@@ -49,17 +50,27 @@ A **Build** compiles only what changed since the last one, so a second Build is 
 - **Clang** (the C compiler the game is built with).
   - On Windows: LLVM-MinGW, or MSYS2's Clang. Visual C++ can't build the game.
   - On Linux: `clang`.
+  - On macOS: Apple's command line tools (`xcode-select --install`; the launcher offers to start that).
   - The launcher lists every compiler it can use and offers to install Clang if there is none. If you installed Clang and the launcher still doesn't find it, use **Choose clang.exe…** in its "A C compiler is needed" dialog.
 - **A GPU with Vulkan** (1.0 or newer; 1.3 is best).
-- **SDL2 (Linux):** the launcher's window and the game both use it. When it is missing, the launcher says so and offers to install it.
+- **SDL2 (Linux):** the launcher's window and the game both use it. When it is missing, the launcher says so and offers to install it. The macOS app carries its own.
 
 ## Cutscenes
 
-LIGHTNING RETURNS' movies are Bink 2 videos packed in `weiss_data/movie`. The game's own Bink library is a newer version than the one the port can run, so the movies play from MP4 files instead: **Convert Movies** on the Home tab makes them once, with the game's own `bink2w32.dll` (on Linux through Wine). Both voice languages' movies are converted. It takes a while and needs a few GB of free space. A cutscene without its MP4 is skipped.
+LIGHTNING RETURNS' movies are Bink 2 videos packed in `weiss_data/movie`. The game's own Bink library is a newer version than the one the port can run, so the movies play from MP4 files instead: **Convert Movies** on the Home tab makes them once, with the game's own `bink2w32.dll` (on Linux through Wine; the macOS app carries its own Wine). Both voice languages' movies are converted. It takes a while and needs a few GB of free space. A cutscene without its MP4 is skipped.
 
 **Discard Movies** then cuts the movie archives down to free their space. Have Steam verify the game's files to get them back.
 
 **Brightness**, **Contrast** and **Saturation** (Features & Mods > Cutscenes; percent, 100 as is) adjust the movies' picture. They take effect the next time a movie starts, with no Build needed.
+
+## macOS
+
+macOS support has not been run on a Mac yet. Reports of what works and what doesn't are very welcome.
+
+- **The game files:** LIGHTNING RETURNS: FINAL FANTASY XIII on Steam is a Windows game, so Steam for macOS won't install it. Copy the `LIGHTNING RETURNS FINAL FANTASY XIII` folder from a Windows PC (or from a CrossOver or Whisky install of Steam), then pick it with **Browse…**.
+- **What Build makes:** a native game for your Mac (ARM64 on Apple silicon, x86-64 on Intel Macs) in `~/Library/Application Support/lrff13-launcher/game`, not beside the launcher. **Run** starts it.
+- **A Mac app for the game:** each Build also puts **LIGHTNING RETURNS FINAL FANTASY XIII (WeissRecomp).app** in `~/Applications`. Start the game from there, Launchpad or Spotlight without opening the launcher.
+- **Graphics, sound and controllers:** the app carries MoltenVK (Vulkan on Apple's Metal) and SDL2, so there is nothing to install.
 
 ## Options
 
