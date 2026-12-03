@@ -205,6 +205,13 @@ main :: proc() {
 			for l in task.log {fmt.println(l)}
 			os.exit(task.failed ? 1 : 0)
 		}
+		if a == "--gpus" { 	// (--gpus: the GPUs Options > GPU lists, their scores and Auto's pick, without a window)
+			gpu_scan_start()
+			for !sync.atomic_load(&gpu_scanned) {time.sleep(10 * time.Millisecond)}
+			for gp, k in gpus {fmt.printf("%d  %-9s %-14s score %8d  %s\n", k, gp.id, gp.kind, gp.score, gp.name)}
+			fmt.printf("Auto: %d\n", gpu_auto())
+			os.exit(0)
+		}
 		if a == "--install" { 	// (--install [compiler|ffmpeg|wine]: Requirements' "Install it for me", without a window)
 			k := Dep_Kind.Compiler
 			for b, i in os.args {
@@ -356,6 +363,7 @@ main :: proc() {
 
 	task_start("Checking", check_all_task)
 	release_check_start() // (a newer release on GitHub: release_check.odin)
+	gpu_scan_start() // (Options > GPU: this computer's GPUs -- gpu.odin)
 	// (--tab NAME: the window opens on that tab -- home, cross, game, build, features, input -- for scripts and screenshots)
 	for b, i in os.args {
 		if b == "--tab" && i + 1 < len(os.args) {
@@ -887,6 +895,39 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 		}
 		// ---- Graphics
 		section(g, oi, &row, "Graphics")
+		// GPU: Auto (the default) -- the game takes the GPU with the best score (a discrete one first; gpu.odin), else the
+		// one chosen, whatever the scores (XRC_VK_GPU in its .cfg: no Build needed)
+		{
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "GPU:")
+			auto := gpu_auto()
+			names := make([dynamic]string, context.temp_allocator)
+			append(&names, auto >= 0 ? fmt.tprintf("%s (%s)", tr("Auto"), gpus[auto].name) : tr("Auto"))
+			sel := 0
+			missing := false
+			if auto >= 0 || sync.atomic_load(&gpu_scanned) {
+				for gp, i in gpus {
+					append(&names, gp.name)
+					if gp.id == settings.gpu {sel = i + 1}
+				}
+			}
+			if settings.gpu != "" && sel == 0 { // (chosen, but not (yet) listed: kept, shown by its id)
+				append(&names, fmt.tprintf("%s (%s)", settings.gpu, sync.atomic_load(&gpu_scanned) ? tr("not found") : "..."))
+				sel = len(names) - 1
+				missing = sync.atomic_load(&gpu_scanned)
+			}
+			if n, ch := dropdown(g, "gpu", ctrl, names[:], sel, active = active, raw = true); ch {
+				if n == 0 {settings.gpu = ""} else if n - 1 < len(gpus) {settings.gpu = strings.clone(gpus[n - 1].id)}
+				changed = true; game_changed = true
+			}
+			if sel > 0 && !missing {
+				gp := gpus[sel - 1]
+				note_text(g, fmt.tprintf("This %s GPU, whatever the scores; no Build needed", gp.kind), note, DIM)
+			} else if missing {
+				note_text(g, "That GPU is not in this computer now: the game takes the best one", note, DIM)
+			} else {
+				note_text(g, "The best GPU: a dedicated one first, then the one with the most features; no Build needed", note, DIM)
+			}
+		}
 		// Graphics: a preset of Shadow Resolution and Anti-aliasing, or Custom -- those, indented below it. The game's
 		// arguments (in its .cfg: no Build needed)
 		{

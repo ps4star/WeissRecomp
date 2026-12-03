@@ -79,6 +79,8 @@ The options are saved between sessions, on two tabs:
 - **Game Options:** passed to the game when it starts, so they take effect the next time you start the game, with no rebuild. Most of them can also be changed while you play, in the in-game options menu (**F1**).
 - **Build Options:** only what changes how the game is compiled: **Compiler**, **Optimization Level**, **Profile-Guided Optimization** (no profile for this game yet: it is skipped), **Link-Time Optimization**, **Experimental Optimizations** and **Debug & Profile Tools**.
 
+**GPU** picks the graphics card the game draws with. **Auto** (the default) takes the best one, and shows its name: a dedicated graphics card always comes before a GPU built into the processor, and among GPUs of the same kind the one with the newest Vulkan version, the most features and extensions and the most video memory wins. So on a laptop with both, the game uses the dedicated card. Every GPU the computer has is listed by name; choose one to make the game use it whatever the others are. If the chosen GPU is gone later (an external GPU unplugged, a new card), the game takes the best one instead, and the row says so. The game's log lists every GPU with its score and says which one it took. No Build needed.
+
 Things that work differently from WhiteRecomp:
 
 - **Resolution:** LIGHTNING RETURNS picks its resolution itself, in its own **Settings** menu (16:9 resolutions). The game's window can be resized or maximized, and **F11** switches fullscreen on and off.
