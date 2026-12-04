@@ -181,6 +181,7 @@ build_stamp :: proc(gdir: string, dlss_asked: bool) {
 main :: proc() {
 	quiet_child_errors()
 	init_paths()
+	when ODIN_OS == .Darwin {mac_moltenvk_init()} // (the MoltenVK this macOS can run: mac_moltenvk_darwin.odin)
 	load_settings()
 	cfg_import() // (the in-game menu's changes, before anything writes the .cfg)
 	i18n_init()
@@ -308,6 +309,17 @@ main :: proc() {
 			for l in task.log {fmt.println(l)}
 			os.exit(task.failed ? 1 : 0)
 		}
+		if a == "--extract-src" { 	// (--extract-src DIR: the game's runtime, headers and generated sources into DIR -- the
+			// macOS CI compiles the runtime for an Intel Mac with them: no maintainer Mac, 12-04 Catalina's compile errors)
+			dir := ""
+			for b, i in os.args {if b == "--extract-src" && i + 1 < len(os.args) {dir = os.args[i + 1]}}
+			if dir == "" {fmt.eprintln("--extract-src DIR"); os.exit(2)}
+			t := new(Task)
+			n := bundle_extract(t, dir, {"gen/", "runtime/", "include/", "ffmpeg/include/", "vulkan/"})
+			for l in t.log {fmt.println(l)}
+			fmt.printfln("%d files", n)
+			os.exit(n < 0 || t.failed ? 1 : 0)
+		}
 		if a == "--check" {
 			task_start("Checking", check_all_task)
 			thread_join_task()
@@ -322,6 +334,7 @@ main :: proc() {
 	}
 
 	win_desc := platform.Window_Desc{title = launcher_title("WeissRecomp"), width = 1240, height = 800, min_width = 960, min_height = 660, background = [3]u8{WIN_BG.r, WIN_BG.g, WIN_BG.b}}
+	context.logger = startup_logger() // (the renderer's reasons when it fails: graphics_check.odin)
 	app, ok := iv.open(win_desc)
 	when ODIN_OS != .Windows {
 		// (the reason in a dialog, a launcher started from a file manager has no terminal; SDL2 offered for installing
@@ -355,7 +368,9 @@ main :: proc() {
 	}
 	g := Gui{s = max(app.window.dpi_scale, 1), win = app.window}
 	font_src = {&lib, &app.renderer, regular, semibold}
+	if bad, why := renderer_failed(&app.renderer, app.report); bad {graphics_failed("no renderer works on this computer", why)} // (graphics_check.odin)
 	fonts_make(&g) // (i18n.odin: with the fallbacks for the chosen language)
+	if g.font == nil || g.small == nil || g.bold == nil || g.big == nil {graphics_failed("its fonts could not be made (the renderer makes no textures)")}
 	shaders_init(&app.renderer, &lib) // the window background, its blurred copy and the glass panels (shaders.odin)
 	defer shaders_destroy(&app.renderer)
 	icon_ren = &app.renderer // (the sidebar's and the headings' icons, the logo: icons.odin)
@@ -723,7 +738,6 @@ draw_task :: proc(g: ^Gui, r: ui.Rect, running: bool) {
 }
 
 // ---------------------------------------------------------------------------------------------- Options
-CUTSCENE_TIP :: "Play: each cutscene plays from the files Cutscene Files chooses. With MP4, a cutscene that has no MP4 yet is skipped (Convert Movies on the Home tab makes them all).\nAuto-skip: every cutscene is skipped (for replays and speedruns). They play again if you switch back (with a new Build)."
 MOVIE_FILES_TIP :: "LIGHTNING RETURNS FINAL FANTASY XIII's cutscenes are Bink 2 videos (in the movie archives of weiss_data/movie, and maybe a few in weiss_data/zone). LR's Bink library is newer than the one this port can run, so the cutscenes play from MP4s: Convert Movies on the Home tab makes them, once (it uses the game's own Bink library on Windows, or through Wine).\n\nMP4: played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 is skipped. Discard Movies cuts the movie archives down afterwards to free their space.\n\nNo MP4s yet: every cutscene is skipped. Movie archives discarded without their MP4s: have Steam verify the game's files to get them back."
 
 // the options' scroll position (pixels from the top) and its scroll bar's drag
@@ -805,38 +819,42 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 	if !build {
 		// ---- Display
 		section(g, oi, &row, "Display")
-		// (Aspect Ratio and Resolution: none -- LIGHTNING RETURNS ignores FF13's -Width= / -Height= and picks its resolution in its
-		// own SETTINGS menu, kept in its Configuration.ini; the launcher's resolution settings are left as they are, unused)
-		when GAME_NAME == "WeissRecomp" {
-			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Resolution:")
-			label(g, g.font, "In the game's Settings", ctrl, TEXT)
-			note_text(g, "LIGHTNING RETURNS sets its resolution in its own Settings menu; the window can be resized", note, DIM)
-		} else {
-			// Aspect Ratio: which group of RESOLUTIONS the Resolution dropdown below shows (not saved: the resolution's own;
-			// picking one moves the resolution into that group -- res_for_aspect)
-			{
-				_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Aspect Ratio:")
-				asp := res_aspect(clamp(settings.resolution, 0, len(RESOLUTIONS) - 1))
-				an := ASPECT_NAMES
-				if n, ch := dropdown(g, "aspect", ctrl, an[:], asp, active = active); ch && n != asp {settings.resolution = res_for_aspect(n, settings.resolution); changed = true; game_changed = true}
+		// Aspect Ratio and Resolution (WeissRecomp since 2026-12-02: -Width= / -Height= go into LIGHTNING RETURNS' own config,
+		// hle_weiss.c lr_resolution -- any size and shape; its 3D follows the shape, its UI and movies stay 16:9 in the middle,
+		// hle_d3d9.c lr_ui_fit. The default sends none: the game's own Settings choice)
+		LR :: GAME_NAME == "WeissRecomp"
+		// Aspect Ratio: which group of RESOLUTIONS the Resolution dropdown below shows (not saved: the resolution's own;
+		// picking one moves the resolution into that group -- res_for_aspect)
+		{
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Aspect Ratio:")
+			asp := res_aspect(clamp(settings.resolution, 0, len(RESOLUTIONS) - 1))
+			an := ASPECT_NAMES
+			if n, ch := dropdown(g, "aspect", ctrl, an[:], asp, active = active); ch && n != asp {settings.resolution = res_for_aspect(n, settings.resolution); changed = true; game_changed = true}
+			when LR {
+				note_text(g, asp == ASPECT_ULTRAWIDE ? "21:9 and 32:9: the 3D across the whole width; the menus, HUD and movies keep their 16:9 shape in the middle" : asp != ASPECT_16_9 ? "The whole screen, the view taller than at 16:9; the menus, HUD and movies keep their 16:9 shape" : "The game's own shape", note, DIM)
+			} else {
 				note_text(g, asp == ASPECT_4_3 ? "4:3: the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)" : asp == ASPECT_16_10 ? "16:10: the whole screen, the view taller than at 16:9 (movies keep thin bars)" : asp == ASPECT_ULTRAWIDE ? "21:9 and 32:9: the 3D drawn across the whole width" : "The game's own shape", note, DIM)
 			}
-			// Resolution: the game's -Width= / -Height= (in its .cfg: no Build needed) -- those of the aspect ratio above
-			{
-				_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Resolution:")
-				res := RESOLUTIONS
-				cur := clamp(settings.resolution, 0, len(res) - 1)
-				asp := res_aspect(cur)
-				names := make([dynamic]string, 0, len(res), context.temp_allocator)
-				idx := make([dynamic]int, 0, len(res), context.temp_allocator)
-				sel := 0
-				for r, i in res {
-					if res_aspect(i) != asp {continue}
-					if i == cur {sel = len(idx)}
-					append(&idx, i)
-					append(&names, i == RES_DEFAULT ? fmt.tprintf("%d x %d (Default)", r.w, r.h) : fmt.tprintf("%d x %d", r.w, r.h))
-				}
-				if n, ch := dropdown(g, "resolution", ctrl, names[:], sel, active = active); ch {settings.resolution = idx[n]; changed = true; game_changed = true}
+		}
+		// Resolution: the game's -Width= / -Height= (in its .cfg: no Build needed) -- those of the aspect ratio above
+		{
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Resolution:")
+			res := RESOLUTIONS
+			cur := clamp(settings.resolution, 0, len(res) - 1)
+			asp := res_aspect(cur)
+			names := make([dynamic]string, 0, len(res), context.temp_allocator)
+			idx := make([dynamic]int, 0, len(res), context.temp_allocator)
+			sel := 0
+			for r, i in res {
+				if res_aspect(i) != asp {continue}
+				if i == cur {sel = len(idx)}
+				append(&idx, i)
+				when LR {append(&names, i == RES_DEFAULT ? "The game's Settings (Default)" : fmt.tprintf("%d x %d", r.w, r.h))} else {append(&names, i == RES_DEFAULT ? fmt.tprintf("%d x %d (Default)", r.w, r.h) : fmt.tprintf("%d x %d", r.w, r.h))}
+			}
+			if n, ch := dropdown(g, "resolution", ctrl, names[:], sel, active = active); ch {settings.resolution = idx[n]; changed = true; game_changed = true}
+			when LR {
+				note_text(g, cur == RES_DEFAULT ? "What the game's own Settings menu picks (1280 x 720 until changed there); no Build needed" : cur < RES_DEFAULT ? "In place of the game's Settings menu; lower is faster on the GPU, less sharp; no Build needed" : "In place of the game's Settings menu; higher costs GPU time; no Build needed", note, DIM)
+			} else {
 				note_text(g, asp == ASPECT_ULTRAWIDE ? "Ultrawide: in the game, F5 / F6 widen / narrow the field of view, F7 resets it; no Build needed" : cur == RES_DEFAULT ? "What the game renders at; the window can be resized; no Build needed" : cur < RES_DEFAULT ? "Lower is faster on the GPU, less sharp; the window can be resized; no Build needed" : "Higher costs GPU time; the window can be resized; no Build needed", note, DIM)
 			}
 		}
@@ -961,7 +979,12 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			Aa_M :: enum {MSAA, FXAA, TAA, FSR, FSR4, DLSS}
 			AA_NAMES := [Aa_M]string{.MSAA = "MSAA", .FXAA = "FXAA (Default)", .TAA = "TAA", .FSR = "FSR 3.1", .FSR4 = "FSR 4 (AMD)", .DLSS = "DLSS 4.5 (NVIDIA)"}
 			ms := make([dynamic]Aa_M, context.temp_allocator)
-			append(&ms, Aa_M.MSAA, Aa_M.FXAA, Aa_M.TAA)
+			// (WeissRecomp: no MSAA -- LIGHTNING RETURNS has none, its multisampled path unused (the exe's "MSAA後の描画(未使用)"),
+			// and it ignores -MSAA=: a setting of MSAA, which never did anything there, is FXAA)
+			when GAME_NAME == "WeissRecomp" {
+				if !settings.aa_fxaa {settings.aa_fxaa = true; changed = true; game_changed = true}
+				append(&ms, Aa_M.FXAA, Aa_M.TAA)
+			} else {append(&ms, Aa_M.MSAA, Aa_M.FXAA, Aa_M.TAA)}
 			if ODIN_OS == .Windows || ODIN_OS == .Linux {append(&ms, Aa_M.FSR)}
 			if FSR4_PLATFORM {append(&ms, Aa_M.FSR4)}
 			if DLSS_PLATFORM {append(&ms, Aa_M.DLSS)}
@@ -1049,7 +1072,22 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			}
 			note_text(g, "The camera's speed with a mouse (Android: the right side of the touch screen)", {bx, n2.y, n2.x + n2.w - bx, n2.h}, DIM)
 		}
-		// (WeissRecomp: no Vibration -- LR imports no XInputSetState and the runtime's rumble events are FF13's)
+		// Vibration: the controller's motors when Lightning loses HP in battle (LR itself never vibrates one: ovr_weiss.c lr_hp
+		// -> hle_dinput.c xrc_vibrate); XRC_VIBRATION=0 in the .cfg when Off (no Build). Also in the game's F1 menu
+		{
+			_, c2, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Vibration:")
+			if on, ch := toggle(g, c2, settings.vibration, active); ch {settings.vibration = on; changed = true; game_changed = true}
+			note_text(g, settings.vibration ? "The controller vibrates when Lightning is hit" : "No controller vibration", note, DIM)
+		}
+		// Button Prompts: keycaps or controller buttons on screen. Auto: the device last used (the game itself shows only
+		// what its saved option says). XRC_PROMPTS in the .cfg (no Build; ovr_weiss.c lr_prompts). Also in the F1 menu
+		{
+			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Button Prompts:")
+			names := []string{"Auto", "Keyboard", "Controller", "Game's Setting"}
+			if n, ch := dropdown(g, "prompts", ctrl, names, settings.prompts, active = active); ch {settings.prompts = n; changed = true; game_changed = true}
+			notes := [4]string{"Keyboard keys or controller buttons, whichever you used last", "Always the keyboard's keys", "Always the controller's buttons", "As the game's own option says"}
+			note_text(g, notes[clamp(settings.prompts, 0, 3)], note, DIM)
+		}
 		// Gamepad Scanning
 		{
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Gamepad Scanning:")
@@ -1082,14 +1120,6 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 				note_text(g, mf == .Bink ? "The game's own Bink 2 videos, no conversion; no Build needed" : "The MP4s Convert Movies made; no Build needed", note, DIM)
 			}
 			tooltip_zone(g, "movie_files", whole, MOVIE_FILES_TIP)
-		}
-		// Cutscenes (with its tooltip over the whole row): forced to Auto-skip with no cutscene files
-		{
-			whole, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Cutscenes:")
-			names := []string{mf == .Bink ? "Play" : "Play if converted", "Auto-skip"}
-			if n, ch := dropdown(g, "cutscenes", ctrl, names, movie_skip() ? 1 : 0, active = active && mf != .None); ch {settings.skip_movies = n == 1; changed = true; game_changed = true}
-			note_text(g, mf == .None ? "No cutscene files to play" : "Hover for how cutscenes work", note, DIM)
-			tooltip_zone(g, "cutscenes", whole, CUTSCENE_TIP)
 		}
 		// (WeissRecomp: no Cutscene Blur -- its hooks are XIII's and XIII-2's; LR has none)
 		// ---- Steam (host_steam.c -- Windows: the achievements helper; Linux x86-64 and macOS: the player's steamclient.so /
@@ -1405,16 +1435,17 @@ draw_install_failed :: proc(g: ^Gui, w: ^platform.Window) {
 }
 
 // Cutscene Files: which cutscene files the game plays -- the choice of the Options tab if the game has those files,
-// else the kind it has. .None: neither (the game is not checked yet: the choice as set). The game then skips every
-// cutscene (movie_skip: -DXRC_SKIP_MOVIES).
+// else the kind it has (the game not checked yet: the choice as set). .None: neither -- each cutscene then a blank
+// movie the game goes past (hle_bink.c).
 Movie_Files :: enum {
 	None,
 	MP4,
 	Bink,
 }
-// WeissRecomp: MP4 only. LR's bink2w32.dll is a newer Bink 2 than the translated one (XIII's: src/runtime/
-// xrc_bink_dll.c refuses another version), so its own movie files can't be played: they are what Convert Movies reads.
-BINK_PLAYABLE :: false
+// WeissRecomp: since 2026-12-04 (#5) LR's own bink2w32.dll is translated too (tools/xrc_bink_gen.sh, xrc_work's
+// overrides/bink2w32_lr), so the movie archives play as they are -- no Convert Movies needed; MP4s still preferred
+// when the player picked them, each movie falling back to the other player (src/runtime/hle_bink.c).
+BINK_PLAYABLE :: true
 movie_files :: proc() -> Movie_Files {
 	gs := get_game()
 	if !BINK_PLAYABLE {return !gs.checked || !gs.ok || gs.has_mp4 ? .MP4 : .None}
@@ -1424,7 +1455,6 @@ movie_files :: proc() -> Movie_Files {
 	if gs.has_bink {return .Bink}
 	return .None
 }
-movie_skip :: proc() -> bool {return settings.skip_movies || movie_files() == .None}
 
 // Steam Integration's note: what it gives on this computer (no overlay where Steam's cannot hook the game's Vulkan:
 // macOS -- MoltenVK on Metal -- and Linux ARM64 -- Steam's overlay is x86-64 code there)

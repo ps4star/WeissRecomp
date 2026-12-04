@@ -1057,3 +1057,37 @@ Downloading AMD FSR 4
 	AMD FSR 4 다운로드 중
 FSR 4 ready
 	FSR 4 준비 완료
+21:9 and 32:9: the 3D across the whole width; the menus, HUD and movies keep their 16:9 shape in the middle
+	21:9 및 32:9: 3D를 가로 전체에 렌더링. 메뉴, HUD, 동영상은 가운데에서 16:9 비율 유지
+The whole screen, the view taller than at 16:9; the menus, HUD and movies keep their 16:9 shape
+	화면 전체 사용, 16:9보다 세로로 넓은 시야. 메뉴, HUD, 동영상은 16:9 비율 유지
+The game's Settings (Default)
+	게임 설정(기본값)
+What the game's own Settings menu picks (1280 x 720 until changed there); no Build needed
+	게임 자체 설정 메뉴에서 고른 해상도(거기서 바꾸기 전까지 1280 x 720). 빌드 필요 없음
+In place of the game's Settings menu; lower is faster on the GPU, less sharp; no Build needed
+	게임 설정 메뉴 대신 사용. 낮을수록 GPU 부담이 적고 덜 선명함. 빌드 필요 없음
+In place of the game's Settings menu; higher costs GPU time; no Build needed
+	게임 설정 메뉴 대신 사용. 높을수록 GPU 부담 증가. 빌드 필요 없음
+Button Prompts:
+	버튼 표시:
+Controller
+	컨트롤러
+Game's Setting
+	게임 설정
+The controller vibrates when Lightning is hit
+	라이트닝이 공격받으면 컨트롤러가 진동합니다
+Keyboard keys or controller buttons, whichever you used last
+	마지막으로 사용한 키보드 키 또는 컨트롤러 버튼
+Always the controller's buttons
+	항상 컨트롤러 버튼
+As the game's own option says
+	게임 자체 설정을 따름
+Outerworld
+	아우터월드
+Outerworld (Offline):
+	아우터월드 (오프라인):
+Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING RETURNS Outerworld
+	메인 메뉴 > 아우터월드: 카메라 사진이 Pictures\LIGHTNING RETURNS Outerworld에 저장됩니다
+Off: no Outerworld in the main menu, as in the PC game
+	끔: PC판처럼 메인 메뉴에 아우터월드가 없습니다

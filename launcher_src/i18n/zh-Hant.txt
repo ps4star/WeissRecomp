@@ -1073,3 +1073,37 @@ Downloading AMD FSR 4
 	正在下載 AMD FSR 4
 FSR 4 ready
 	FSR 4 已就緒
+21:9 and 32:9: the 3D across the whole width; the menus, HUD and movies keep their 16:9 shape in the middle
+	21:9 與 32:9：3D 畫面橫跨整個寬度；選單、HUD 與影片在中間保持 16:9 比例
+The whole screen, the view taller than at 16:9; the menus, HUD and movies keep their 16:9 shape
+	全螢幕，畫面比 16:9 時更高；選單、HUD 與影片保持 16:9 比例
+The game's Settings (Default)
+	遊戲內設定（預設）
+What the game's own Settings menu picks (1280 x 720 until changed there); no Build needed
+	由遊戲本身的設定選單決定（在那裡變更前為 1280 x 720）；不需要「建置」
+In place of the game's Settings menu; lower is faster on the GPU, less sharp; no Build needed
+	取代遊戲的設定選單；較低：GPU 負擔較輕，但較不清晰；不需要「建置」
+In place of the game's Settings menu; higher costs GPU time; no Build needed
+	取代遊戲的設定選單；較高：耗用更多 GPU 時間；不需要「建置」
+Button Prompts:
+	按鍵提示：
+Controller
+	手把
+Game's Setting
+	遊戲設定
+The controller vibrates when Lightning is hit
+	雷光受到攻擊時手把會震動
+Keyboard keys or controller buttons, whichever you used last
+	顯示最後使用的鍵盤按鍵或手把按鈕
+Always the controller's buttons
+	一律顯示手把按鈕
+As the game's own option says
+	依遊戲本身的選項
+Outerworld
+	外部世界
+Outerworld (Offline):
+	外部世界（離線）：
+Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING RETURNS Outerworld
+	主選單 > 外部世界：相機拍的照片儲存到 Pictures\LIGHTNING RETURNS Outerworld
+Off: no Outerworld in the main menu, as in the PC game
+	關閉：與 PC 版相同，主選單中沒有外部世界

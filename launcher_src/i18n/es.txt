@@ -1059,3 +1059,37 @@ Downloading AMD FSR 4
 	Descargando AMD FSR 4
 FSR 4 ready
 	FSR 4 listo
+21:9 and 32:9: the 3D across the whole width; the menus, HUD and movies keep their 16:9 shape in the middle
+	21:9 y 32:9: el 3D en todo el ancho; los menús, el HUD y los videos conservan su forma 16:9 en el centro
+The whole screen, the view taller than at 16:9; the menus, HUD and movies keep their 16:9 shape
+	Toda la pantalla, con la vista más alta que en 16:9; los menús, el HUD y los videos conservan su forma 16:9
+The game's Settings (Default)
+	Ajustes del juego (predeterminado)
+What the game's own Settings menu picks (1280 x 720 until changed there); no Build needed
+	Lo que elija el menú de ajustes del propio juego (1280 x 720 hasta que se cambie allí); no hace falta Compilar
+In place of the game's Settings menu; lower is faster on the GPU, less sharp; no Build needed
+	En lugar del menú de ajustes del juego; más baja es más rápida en la GPU, pero menos nítida; no hace falta Compilar
+In place of the game's Settings menu; higher costs GPU time; no Build needed
+	En lugar del menú de ajustes del juego; más alta cuesta tiempo de GPU; no hace falta Compilar
+Button Prompts:
+	Iconos de botones:
+Controller
+	Mando
+Game's Setting
+	Ajuste del juego
+The controller vibrates when Lightning is hit
+	El mando vibra cuando Lightning recibe un golpe
+Keyboard keys or controller buttons, whichever you used last
+	Teclas del teclado o botones del mando, lo último que hayas usado
+Always the controller's buttons
+	Siempre los botones del mando
+As the game's own option says
+	Según la opción del propio juego
+Outerworld
+	Outerworld
+Outerworld (Offline):
+	Outerworld (sin conexión):
+Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING RETURNS Outerworld
+	Menú principal > Outerworld: la cámara guarda las fotos en Pictures\LIGHTNING RETURNS Outerworld
+Off: no Outerworld in the main menu, as in the PC game
+	Desactivado: sin Outerworld en el menú principal, como en la versión de PC

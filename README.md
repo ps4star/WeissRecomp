@@ -23,7 +23,7 @@ Get the launcher for your system from the [Releases page](https://github.com/ps4
 | Windows (64-bit) | `WeissRecompLauncher_windows.exe` |
 | Linux (x86-64) | `WeissRecompLauncher_linux` (run `chmod +x` on it first; less tested than Windows; needs glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36, SteamOS 3 and later) |
 | Linux (ARM64) | `WeissRecompLauncher_linux_arm64` (run `chmod +x` on it first; glibc 2.35 or newer, as above; untested with this game so far: it builds and runs the game on the ARM64 computer itself, which needs Clang, Vulkan drivers and SDL2) |
-| macOS 11 or newer (Apple silicon or Intel) | `WeissRecompLauncher_macos.zip`: unzip it and open `WeissRecomp.app`. It isn't signed, so the first time right-click it and choose **Open** (or run `xattr -dr com.apple.quarantine WeissRecomp.app`). **Experimental and untested so far**: see [macOS](#macos). |
+| macOS 10.15 Catalina or newer on Intel, macOS 11 or newer on Apple silicon | `WeissRecompLauncher_macos.zip`: unzip it and open `WeissRecomp.app`. It isn't signed, so the first time right-click it and choose **Open** (or run `xattr -dr com.apple.quarantine WeissRecomp.app`). **Experimental and untested so far**: see [macOS](#macos). |
 
 There is no Android build of WeissRecomp.
 

@@ -171,6 +171,13 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			note_text(g, a.tip, {bx, n2.y, n2.x + n2.w - bx, n2.h}, DIM)
 		}
 	}
+	section(g, oi, &row, &first, "Outerworld")
+	{ // (Outerworld, offline: the console's photo and message menu, made to work with no server -- XRC_SNAP_OFFLINE=1 in the
+		// .cfg, no Build; ovr_weiss.c. Photos into Pictures\LIGHTNING RETURNS Outerworld. Also in the game's F1 menu)
+		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Outerworld (Offline):")
+		if on, ch := toggle(g, ctrl, settings.snap_offline, active); ch {settings.snap_offline = on; changed = true}
+		note_text(g, settings.snap_offline ? "Main Menu > Outerworld: the snapshot camera saves photos to Pictures\\LIGHTNING RETURNS Outerworld" : "Off: no Outerworld in the main menu, as in the PC game", note, DIM)
+	}
 	section(g, oi, &row, &first, "Save Folders")
 	{ // (each: its own .dat files, not its subfolders' -- taken in when newer than the game's, as Steam's cloud copies are)
 		remove := -1

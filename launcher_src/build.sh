@@ -38,7 +38,12 @@ if ! command -v wslpath > /dev/null 2>&1 || ! command -v cmd.exe > /dev/null 2>&
 	exit 1
 fi
 cd "$(dirname "$0")/.." || exit 1
-GEN=${LAUNCHER_GEN:-build/wg_v3} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
+GEN=${LAUNCHER_GEN:-build/gen_v10} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
+# (LR's own Bink translation must be in it -- tools/xrc_bink_gen.sh; a gen of before 2026-12-04 has FINAL FANTASY XIII's
+# stand-in pages, page_1004.c among them, which the runtime refuses: no Bink2 cutscenes)
+if [ -f "$GEN/src/page_1004.c" ] || [ ! -f "$GEN/src/overrides/ovr_bink_table.c" ]; then
+	echo "launcher: $GEN has no translation of LR's bink2w32.dll (run: sh tools/xrc_bink_gen.sh $GEN/src)"; exit 1
+fi
 GENMATCH=""; [ -f "$GEN/match/match_table.c" ] && GENMATCH=1 # (byte-matched functions: none for LIGHTNING RETURNS yet)
 # (ff13decomp2's tools: the bundle packer, the glibc sysroots, the ARM64 linker and the Steam helpers -- FF13DECOMP)
 FF=${FF13DECOMP:-$HOME/proj/ff13decomp2}
@@ -88,7 +93,7 @@ for T in $TARGETS; do
 	rsync -a --delete --exclude bundle.bin launcher/ "$STAGE/launcher/" || exit 1
 	rsync -a --delete shared/ "$STAGE/shared/" || exit 1
 	if [ -z "${LAUNCHER_NO_BUNDLE:-}" ] || [ ! -f "$STAGE/launcher/bundle.bin" ]; then
-		# the bundle: the translated code (GEN, with FF13's translated bink2w32.dll pages as a stand-in: tools/xrc_build.sh 1b),
+		# the bundle: the translated code (GEN, with LR's own translated bink2w32.dll pages: tools/xrc_bink_gen.sh, xrc_build.sh 1b),
 		# the runtime, FFmpeg, Vulkan's headers, the FSR libraries, Convert Movies' converter and its ffmpeg.exe, the Steam
 		# helpers (ff13decomp2's: the same program for every game), Linux ARM64's cross-compile files. No PGO profile yet,
 		# no Android files (Cross-Compile Android says so)

@@ -51,9 +51,9 @@ when ODIN_OS == .Windows {
 	DLSS_FEATURE_NAME :: "libnvidia-ngx-dlss.so." + DLSS_VER
 }
 
-// The option exists on this launcher (the dropdown shows it). WeissRecomp: not yet -- DLSS is compiled into the game, and
-// it has not been tried with LIGHTNING RETURNS' renderer (v1, 2026-12-02: TAA / FSR only)
-DLSS_PLATFORM :: false
+// The option exists on this launcher (the dropdown shows it). WeissRecomp since 2026-12-02: LIGHTNING RETURNS' TAA path
+// works (vk_taa.h: its localProjectionMatrix shaders jittered too), which DLSS resolves in place of
+DLSS_PLATFORM :: (ODIN_OS == .Windows || ODIN_OS == .Linux) && ODIN_ARCH == .amd64
 
 // This Build can have DLSS: the game for this computer, on Windows / Linux x86-64 (Windows: lld beside Clang)
 dlss_buildable :: proc(spec: Build_Spec) -> (ok: bool, why: string) {
