@@ -1091,3 +1091,25 @@ Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING R
 	메인 메뉴 > 아우터월드: 카메라 사진이 Pictures\LIGHTNING RETURNS Outerworld에 저장됩니다
 Off: no Outerworld in the main menu, as in the PC game
 	끔: PC판처럼 메인 메뉴에 아우터월드가 없습니다
+Import Again…
+	다시 가져오기…
+Import the mod first
+	먼저 모드를 가져오세요
+Remove HD Textures
+	HD 텍스처 제거
+Could not delete the HD textures (a file in use?).
+	HD 텍스처를 삭제할 수 없습니다(사용 중인 파일?).
+HD Fonts and GUI removed: the game's own textures. HD Textures is Off.
+	HD Fonts and GUI 제거됨: 게임 원래 텍스처. HD 텍스처 꺼짐.
+Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's
+	받기: 모드 페이지 열기(Nexus Mods: MANUAL INSTALL ZIP 다운로드). ZIP 가져오기…: 텍스처(약 0.7 GB)를 게임 옆에 풀기
+Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged
+	%s에서 가져옴(%s개 파일): 더 선명한 글꼴, 메뉴, 지도, 초상화. 게임 원래 파일은 그대로
+The game is running: import once it has closed
+	게임 실행 중: 종료한 뒤 가져오세요
+The game uses the HD Fonts & GUI textures (the next time it starts)
+	게임이 HD Fonts & GUI 텍스처를 사용합니다(다음 실행부터)
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.
+	%s은(는) 이 런처가 가져오는 모드가 아닙니다. LIGHTNING RETURNS용: HD Fonts and GUI 모드 압축 파일(받기, %s) 또는 번역 팩.
+Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).
+	선택 사항입니다. 변환하지 않아도 컷신은 게임 자체의 Bink 2 파일로 재생됩니다. 아직 MP4가 없는 컷신 %d개를 변환합니다. 느린 컴퓨터용입니다(취소했다가 나중에 이어서 할 수 있습니다).

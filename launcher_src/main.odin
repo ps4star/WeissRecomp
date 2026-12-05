@@ -560,7 +560,7 @@ draw_home :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	if running {
 		if button(g, cancel_r, "Cancel") {task_cancel()}
 	}
-	conv_tip := busy != "" ? busy : !gs.ok ? "Needs the game." : !conv_ok ? conv_why : gs.to_convert == 0 ? "Every movie is converted." : fmt.tprintf("Converts the %d cutscenes that have no MP4 yet (it can be cancelled and continued later).", gs.to_convert)
+	conv_tip := busy != "" ? busy : !gs.ok ? "Needs the game." : !conv_ok ? conv_why : gs.to_convert == 0 ? "Every movie is converted." : fmt.tprintf("Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).", gs.to_convert)
 	tooltip_zone(g, "clear", clear_r, busy != "" ? busy : playing ? "Close the game first." : "Deletes what earlier Builds left in the data folder (unpacked sources, compiled objects, tools), so the next Build starts over and compiles everything. Saves and settings stay.")
 	tooltip_zone(g, "convert", conv_r, conv_tip)
 	disc_tip := busy != "" ? busy : !gs.ok ? "Needs the game." : gs.discardable == 0 ? "Nothing to discard: no Bink movie has its MP4 yet." : fmt.tprintf("Frees %.1f GB: the Bink movies that have their MP4.", f64(gs.free_bytes) / 1e9)
@@ -738,7 +738,7 @@ draw_task :: proc(g: ^Gui, r: ui.Rect, running: bool) {
 }
 
 // ---------------------------------------------------------------------------------------------- Options
-MOVIE_FILES_TIP :: "LIGHTNING RETURNS FINAL FANTASY XIII's cutscenes are Bink 2 videos (in the movie archives of weiss_data/movie, and maybe a few in weiss_data/zone). LR's Bink library is newer than the one this port can run, so the cutscenes play from MP4s: Convert Movies on the Home tab makes them, once (it uses the game's own Bink library on Windows, or through Wine).\n\nMP4: played by FFmpeg (Windows, Linux, macOS) or the system's decoder (Android); a cutscene without its MP4 is skipped. Discard Movies cuts the movie archives down afterwards to free their space.\n\nNo MP4s yet: every cutscene is skipped. Movie archives discarded without their MP4s: have Steam verify the game's files to get them back."
+MOVIE_FILES_TIP :: "LIGHTNING RETURNS FINAL FANTASY XIII's cutscenes are Bink 2 videos (in the movie archives of weiss_data/movie, and maybe a few in weiss_data/zone).\n\nBink2: the game's own videos, played by its own Bink library (translated along with the game): nothing to convert, the original picture and sound.\n\nMP4: optional. Convert Movies on the Home tab makes them, once (it uses the game's Bink library on Windows, or through Wine); FFmpeg plays them (the system's decoder on Android), which is lighter for a slow computer. Discard Movies cuts the movie archives down afterwards to free their space; those cutscenes then play only from their MP4s.\n\nMovie archives discarded without their MP4s: have Steam verify the game's files to get them back."
 
 // the options' scroll position (pixels from the top) and its scroll bar's drag
 opt_scroll: [2]int // (per tab: [0] Game Options, [1] Build Options)

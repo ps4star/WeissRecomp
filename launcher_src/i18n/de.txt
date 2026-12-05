@@ -1073,3 +1073,25 @@ Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING R
 	Hauptmenü > Outerworld: die Schnappschuss-Kamera speichert Fotos in Pictures\LIGHTNING RETURNS Outerworld
 Off: no Outerworld in the main menu, as in the PC game
 	Aus: kein Outerworld im Hauptmenü, wie in der PC-Version
+Import Again…
+	Erneut importieren…
+Import the mod first
+	Zuerst die Mod importieren
+Remove HD Textures
+	HD-Texturen entfernen
+Could not delete the HD textures (a file in use?).
+	Die HD-Texturen konnten nicht gelöscht werden (eine Datei in Benutzung?).
+HD Fonts and GUI removed: the game's own textures. HD Textures is Off.
+	HD Fonts and GUI entfernt: die eigenen Texturen des Spiels. HD-Texturen ist aus.
+Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's
+	„Abrufen“ öffnet die Seite der Mod (Nexus Mods: ihre MANUAL-INSTALL-ZIP herunterladen); „ZIP importieren…“ entpackt ihre Texturen (etwa 0,7 GB) neben die des Spiels
+Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged
+	Importiert aus %s (%s Dateien): schärfere Schriften, Menüs, Karten und Porträts; die Dateien des Spiels bleiben unverändert
+The game is running: import once it has closed
+	Das Spiel läuft: nach dem Beenden importieren
+The game uses the HD Fonts & GUI textures (the next time it starts)
+	Das Spiel nutzt die HD-Fonts-&-GUI-Texturen (beim nächsten Start)
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.
+	%s ist keine Mod, die dieser Launcher importiert: für LIGHTNING RETURNS das Archiv der HD-Fonts-and-GUI-Mod (Abrufen, %s) oder ein Übersetzungspaket.
+Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).
+	Optional: Die Zwischensequenzen laufen auch ohne dies aus den Bink-2-Dateien des Spiels. Wandelt die %d Zwischensequenzen ohne MP4 um, für einen langsamen Computer (kann abgebrochen und später fortgesetzt werden).

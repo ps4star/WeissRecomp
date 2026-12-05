@@ -254,7 +254,7 @@ runtime_option_flags :: proc(spec: Build_Spec = {}) -> []string {
 }
 
 // Resolution: the game's own -Width= / -Height= (what it renders at: its back buffer and full-screen targets; the
-// window is resizable and the picture scaled to fit it). 1280x720 (RES_DEFAULT) passes neither, as before; 854x480 and
+// window is resizable and the picture scaled to fit it). Always passed, 1280x720 (RES_DEFAULT) too (game_args); 854x480 and
 // 960x540 below it for slow GPUs. Then the ultrawide ones (21:9, 32:9; RES_ULTRAWIDE on): the runtime draws the 3D across
 // the whole width instead of the game's 16:9 pillarbox (xrc_widescreen, hle_d3d9.c: the 13UW mod's patches, Hor+, the HUD
 // centred; F5 / F6 / F7 the field of view). 1280x540 first: an ultrawide picture with fewer pixels than 720p (691,200), for
@@ -346,7 +346,9 @@ game_args :: proc(s: Settings = settings) -> string {
 	args := fmt.tprintf("-Shadow=%d -MSAA=%d", s.shadow_res == 0 ? 512 : s.shadow_res, msaa)
 	res := RESOLUTIONS
 	r := res[clamp(s.resolution, 0, len(res) - 1)]
-	if r.w != 1280 || r.h != 720 {args = fmt.tprintf("%s -Width=%d -Height=%d", args, r.w, r.h)}
+	// (always, 1280x720 too: the runtime -- hle_weiss.c lr_resolution -- then holds the game to it, so the resolution saved by
+	// LR's own SETTINGS in Configuration.ini never decides it; nothing has to be changed outside this launcher -- issue #5)
+	args = fmt.tprintf("%s -Width=%d -Height=%d", args, r.w, r.h)
 	// (WeissRecomp: no -VoiceJPMode -- LR's voice is XRC_VOICE, build_game.odin cfg_game_lines)
 	return args
 }

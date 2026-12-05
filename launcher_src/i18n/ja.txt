@@ -1097,3 +1097,25 @@ Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING R
 	メインメニュー > アウターワールド: カメラの写真は Pictures\LIGHTNING RETURNS Outerworld に保存されます
 Off: no Outerworld in the main menu, as in the PC game
 	オフ: PC版と同じく、メインメニューにアウターワールドはありません
+Import Again…
+	再インポート…
+Import the mod first
+	先にMODをインポートしてください
+Remove HD Textures
+	HDテクスチャを削除
+Could not delete the HD textures (a file in use?).
+	HDテクスチャを削除できませんでした（使用中のファイル？）。
+HD Fonts and GUI removed: the game's own textures. HD Textures is Off.
+	HD Fonts and GUIを削除しました：ゲーム本来のテクスチャ。HDテクスチャはオフです。
+Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's
+	「入手」でMODのページを開きます（Nexus Mods：MANUAL INSTALL のZIPをダウンロード）。「ZIP をインポート…」でテクスチャ（約0.7 GB）をゲームの隣に展開します
+Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged
+	%s からインポート済み（%s ファイル）：フォント、メニュー、マップ、顔グラフィックがより鮮明に。ゲーム本来のファイルは変更されません
+The game is running: import once it has closed
+	ゲーム実行中：終了後にインポートしてください
+The game uses the HD Fonts & GUI textures (the next time it starts)
+	ゲームは HD Fonts & GUI のテクスチャを使用します（次回起動時から）
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.
+	%s はこのランチャーがインポートするMODではありません。LIGHTNING RETURNS 用は HD Fonts and GUI MODのアーカイブ（入手、%s）または翻訳パックです。
+Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).
+	任意です。変換しなくても、カットシーンはゲーム本来の Bink 2 ファイルから再生されます。まだ MP4 がない %d 本のカットシーンを変換します。低スペックのコンピューター向けです（キャンセルして後で続きから再開できます）。

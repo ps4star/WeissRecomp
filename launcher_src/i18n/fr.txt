@@ -1097,3 +1097,25 @@ Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING R
 	Menu principal > Outerworld : l'appareil photo enregistre les photos dans Pictures\LIGHTNING RETURNS Outerworld
 Off: no Outerworld in the main menu, as in the PC game
 	Désactivé : pas d'Outerworld dans le menu principal, comme dans la version PC
+Import Again…
+	Importer à nouveau…
+Import the mod first
+	Importez d'abord le mod
+Remove HD Textures
+	Supprimer les textures HD
+Could not delete the HD textures (a file in use?).
+	Impossible de supprimer les textures HD (un fichier en cours d'utilisation ?).
+HD Fonts and GUI removed: the game's own textures. HD Textures is Off.
+	HD Fonts and GUI supprimé : les textures d'origine du jeu. Textures HD est désactivé.
+Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's
+	Obtenir ouvre la page du mod (Nexus Mods : téléchargez son ZIP MANUAL INSTALL) ; Importer le ZIP… décompresse ses textures (environ 0,7 Go) à côté de celles du jeu
+Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged
+	Importé depuis %s (%s fichiers) : polices, menus, cartes et portraits plus nets ; les fichiers du jeu restent inchangés
+The game is running: import once it has closed
+	Le jeu est en cours : importez une fois qu'il est fermé
+The game uses the HD Fonts & GUI textures (the next time it starts)
+	Le jeu utilise les textures HD Fonts & GUI (au prochain lancement)
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.
+	%s n'est pas un mod que ce lanceur importe : pour LIGHTNING RETURNS, l'archive du mod HD Fonts and GUI (Obtenir, %s) ou un pack de traduction.
+Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).
+	Facultatif : les cinématiques sont lues sans cela depuis les fichiers Bink 2 du jeu. Convertit les %d cinématiques qui n'ont pas encore de MP4, pour un ordinateur lent (peut être annulé et repris plus tard).

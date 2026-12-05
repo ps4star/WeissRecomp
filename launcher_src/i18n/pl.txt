@@ -1083,3 +1083,25 @@ Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING R
 	Menu główne > Outerworld: aparat zapisuje zdjęcia w Pictures\LIGHTNING RETURNS Outerworld
 Off: no Outerworld in the main menu, as in the PC game
 	Wył.: brak Outerworld w menu głównym, jak w wersji PC
+Import Again…
+	Importuj ponownie…
+Import the mod first
+	Najpierw zaimportuj moda
+Remove HD Textures
+	Usuń tekstury HD
+Could not delete the HD textures (a file in use?).
+	Nie można usunąć tekstur HD (plik w użyciu?).
+HD Fonts and GUI removed: the game's own textures. HD Textures is Off.
+	Usunięto HD Fonts and GUI: oryginalne tekstury gry. Tekstury HD są wyłączone.
+Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's
+	Pobierz otwiera stronę moda (Nexus Mods: pobierz jego ZIP MANUAL INSTALL); Importuj ZIP… rozpakowuje jego tekstury (ok. 0,7 GB) obok plików gry
+Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged
+	Zaimportowano z %s (%s plików): ostrzejsze czcionki, menu, mapy i portrety; pliki gry pozostają niezmienione
+The game is running: import once it has closed
+	Gra działa: importuj po jej zamknięciu
+The game uses the HD Fonts & GUI textures (the next time it starts)
+	Gra używa tekstur HD Fonts & GUI (od następnego uruchomienia)
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.
+	%s nie jest modem importowanym przez ten launcher: dla LIGHTNING RETURNS archiwum moda HD Fonts and GUI (Pobierz, %s) lub pakiet tłumaczenia.
+Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).
+	Opcjonalne: przerywniki i bez tego odtwarzają się z własnych plików Bink 2 gry. Konwertuje %d przerywników, które nie mają jeszcze MP4, dla wolnego komputera (można anulować i dokończyć później).

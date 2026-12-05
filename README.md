@@ -12,7 +12,7 @@ The core translation component (XRC; x86 -> C translator+re-compiler) is open so
 > WeissRecomp does **not** contain the game or any copyrighted game data or assets. You need a legitimate copy of LIGHTNING RETURNS: FINAL FANTASY XIII installed from Steam (the current Steam version).
 
 > [!NOTE]
-> This is the first release. The game has been played from the start through the opening: the intro movie, the opening cutscene, the first battle and the first field with its tutorials. Much of the game hasn't been played on the port yet, so please report anything that goes wrong (with the game's `WeissRecomp.log`, beside it).
+> The game has been played from the start through the opening: the intro movie, the opening cutscene, the first battle and the first field with its tutorials. Much of the game hasn't been played on the port yet, so please report anything that goes wrong (with the game's `WeissRecomp.log`, beside it).
 
 ## Download
 
@@ -33,10 +33,9 @@ Put the launcher in a folder of its own. **Build** creates the game beside it.
 
 1. **Start the launcher.** It finds the game through Steam. If it doesn't, press **Browse…** and pick the `LIGHTNING RETURNS FINAL FANTASY XIII` folder (the one containing `LRFF13.exe` and `weiss_data`).
 2. **Install what it says is missing.** Usually that's just a C compiler. The launcher offers to install one, and asks for administrator permission only for an install that needs it.
-3. **Convert Movies** (Home tab, once). See [Cutscenes](#cutscenes) below. Without it the game runs, but every cutscene movie is skipped.
-4. **Options** (optional). See [Options](#options) below.
-5. **Build.** This compiles the game, which takes a few minutes. The result is `WeissRecomp.exe` (Linux: `WeissRecomp`) beside the launcher, with `WeissRecomp.cfg` next to it, which records where your game and saves are.
-6. **Run** starts the game. You can also start `WeissRecomp.exe` directly.
+3. **Options** (optional). See [Options](#options) below. The cutscenes need nothing: they play from the game's own movie files (see [Cutscenes](#cutscenes)).
+4. **Build.** This compiles the game, which takes a few minutes. The result is `WeissRecomp.exe` (Linux: `WeissRecomp`) beside the launcher, with `WeissRecomp.cfg` next to it, which records where your game and saves are.
+5. **Run** starts the game. You can also start `WeissRecomp.exe` directly.
 
 **The launcher's language:** the drop-down at the top right of its window (English, 日本語, 繁體中文, 简体中文, 한국어, Русский, Deutsch, Français, Español, Português (Brasil), Italiano, Polski). It changes only the launcher's own text.
 
@@ -57,9 +56,9 @@ A **Build** compiles only what changed since the last one, so a second Build is 
 
 ## Cutscenes
 
-LIGHTNING RETURNS' movies are Bink 2 videos packed in `weiss_data/movie`. The game's own Bink library is a newer version than the one the port can run, so the movies play from MP4 files instead: **Convert Movies** on the Home tab makes them once, with the game's own `bink2w32.dll` (on Linux through Wine; the macOS app carries its own Wine). Both voice languages' movies are converted. It takes a while and needs a few GB of free space. A cutscene without its MP4 is skipped.
+LIGHTNING RETURNS' movies are Bink 2 videos packed in `weiss_data/movie`. They play as they are, through the game's own `bink2w32.dll` (translated along with the game): nothing to convert, the original picture and sound. **Cutscene Files** (Features & Mods > Cutscenes) shows **Bink2**.
 
-**Discard Movies** then cuts the movie archives down to free their space. Have Steam verify the game's files to get them back.
+**Convert Movies** (Home tab) is optional: it makes MP4 copies once, with the game's own `bink2w32.dll` (on Linux through Wine; the macOS app carries its own Wine), which FFmpeg plays with less work for a slow computer. Both voice languages' movies are converted; it takes a while and needs a few GB of free space. With MP4s there, **Cutscene Files** chooses between **MP4** and **Bink2**; a cutscene that won't open in one plays from the other. **Discard Movies** then cuts the movie archives down to free their space (those cutscenes play from their MP4s only). Have Steam verify the game's files to get them back.
 
 **Brightness**, **Contrast** and **Saturation** (Features & Mods > Cutscenes; percent, 100 as is) adjust the movies' picture. They take effect the next time a movie starts, with no Build needed.
 
@@ -83,13 +82,15 @@ The options are saved between sessions, on two tabs:
 
 Things that work differently from WhiteRecomp:
 
-- **Resolution:** LIGHTNING RETURNS picks its resolution itself, in its own **Settings** menu (16:9 resolutions). The game's window can be resized or maximized, and **F11** switches fullscreen on and off.
-- **Frame rate:** 30 FPS, the game's own.
-- **Anti-aliasing:** FXAA (default), MSAA, TAA, FSR 3.1 and FSR 4 (AMD) as in WhiteRecomp. The temporal methods are untested on this game: please report anything that looks wrong with them.
+- **Resolution:** the launcher's **Resolution** (and **Aspect Ratio**: 16:9, 16:10, ultrawide, 4:3) is what the game renders at, always. The resolution in LIGHTNING RETURNS' own **Settings** menu is not used, so there is nothing to set outside the launcher. The game's window can be resized or maximized, and **F11** switches fullscreen on and off.
+- **Frame rate:** **FPS** 30 (the game's own), 60 or more, with the game's clock kept at real time.
+- **Volume:** **Music**, **Sound Effects** and **Voices** sliders (Options > Audio & Controls), 0 to 200% each.
+- **Anti-aliasing:** FXAA (default), TAA, FSR 3.1, FSR 4 (AMD) and DLSS 4.5 (NVIDIA) as in WhiteRecomp; no MSAA (LIGHTNING RETURNS has none). Please report anything that looks wrong with the temporal methods.
 - **Voice:** English or Japanese (Features & Mods > Language), with **Subtitles & UI** in English, Japanese, French, German, Italian, Spanish, Korean or Traditional Chinese (all of them are in the game's files, the North America / Europe edition's included).
 - **Input Map:** controller and keyboard remapping as in WhiteRecomp. Controllers are read through SDL2 (Xbox, PlayStation, Switch and most others), presented to the game as an Xbox 360 controller; one SDL2 has no layout for is given a standard one.
 - **Steam Integration:** untested on this game so far.
-- **Not in this release:** HD texture mods, Boosters, aspect ratios other than 16:9, frame rates over 30, and the music / sound effect / voice volume sliders.
+- **HD Fonts & GUI:** the one HD mod for this game so far, Dendonflo's [HD Fonts and GUI](https://www.nexusmods.com/lightningreturnsfinalfantasy13/mods/33) (Features & Mods > HD Textures): **Get** opens its page (download its MANUAL INSTALL ZIP), **Import ZIP…** unpacks it beside the game's files (nothing in the game folder is changed), and the **HD Textures** switch turns it on or off. Its `version.dll` is never used: the port reads the textures itself.
+- **Not in this release:** Boosters.
 
 ## Cross-Compile
 

@@ -1107,3 +1107,25 @@ Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING R
 	主選單 > 外部世界：相機拍的照片儲存到 Pictures\LIGHTNING RETURNS Outerworld
 Off: no Outerworld in the main menu, as in the PC game
 	關閉：與 PC 版相同，主選單中沒有外部世界
+Import Again…
+	重新匯入…
+Import the mod first
+	請先匯入模組
+Remove HD Textures
+	移除高畫質材質
+Could not delete the HD textures (a file in use?).
+	無法刪除高畫質材質（檔案正在使用？）。
+HD Fonts and GUI removed: the game's own textures. HD Textures is Off.
+	已移除 HD Fonts and GUI：使用遊戲原有材質。高畫質材質已關閉。
+Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's
+	「取得」開啟模組頁面（Nexus Mods：下載其 MANUAL INSTALL ZIP）；「匯入 ZIP…」將其材質（約 0.7 GB）解壓到遊戲旁
+Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged
+	已從 %s 匯入（%s 個檔案）：更清晰的字型、選單、地圖和頭像；遊戲原有檔案不變
+The game is running: import once it has closed
+	遊戲正在執行：關閉後再匯入
+The game uses the HD Fonts & GUI textures (the next time it starts)
+	遊戲使用 HD Fonts & GUI 材質（下次啟動時）
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.
+	%s 不是此啟動器可匯入的模組：LIGHTNING RETURNS 可匯入 HD Fonts and GUI 模組的壓縮檔（取得，%s）或翻譯包。
+Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).
+	可選：不轉換時，過場動畫也會直接播放遊戲本身的 Bink 2 檔案。轉換尚無 MP4 的 %d 段過場動畫，適合效能較低的電腦（可以取消，之後繼續）。

@@ -66,7 +66,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	_, rest = ui.cut_top(rest, px(g, 8))
 	row_h := px(g, 50)
 	label_w, ctrl_w := px(g, 230), px(g, 270)
-	nrows := 2 + 4 + len(settings.save_dirs) + 1 // (Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…)
+	nrows := 2 + 4 + len(settings.save_dirs) + 1 + 2 // (Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…; HD Textures: 2)
 	// the card as tall as its rows; taller than the tab, it fills the tab and scrolls (the wheel over it, or its scroll
 	// bar), as the Options tab does
 	// (measured: the height the rows took last frame -- a count kept by hand fell behind the sections added since, and the
@@ -197,7 +197,44 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		if button(g, {ctrl.x, ctrl.y, px(g, 160), ctrl.h}, "Add Folder…", active) {browse_for_saves(w)}
 		note_text(g, "Folders with save files (.dat) for the game to take in, besides Steam's; the newest copy of each save wins", note, DIM)
 	}
-	// (WeissRecomp: no HD Textures, mods or Boosters -- WhiteRecomp's are FF13's: its HD Project, its battle code)
+	section(g, oi, &row, &first, "HD Textures")
+	{ // (the HD Fonts and GUI mod for LIGHTNING RETURNS: its hd_textures/ unpacked into weiss_data_hd/ beside the game's weiss_data -- hd.odin;
+	  // the runtime swaps the game's textures for its by their contents, as the mod's version.dll does -- hle_d3d9.c hdt_*)
+		playing := sync.atomic_load(&game_running) // (the game reads the textures while it runs: the import and Remove wait until it closes)
+		gui := hd_gui_ready()
+		importing := false
+		if running { 	// (the import's title, under the task's lock)
+			sync.mutex_lock(&task.mutex)
+			importing = task.name == "HD Textures" || task.name == "HD Fonts and GUI" || task.name == "Import"
+			sync.mutex_unlock(&task.mutex)
+		}
+		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "HD Fonts & GUI:")
+		gw := px(g, 70)
+		rw := px(g, 90)
+		if button(g, {ctrl.x, ctrl.y, ctrl.w - gw - rw - px(g, 16), ctrl.h}, gui ? "Import Again…" : "Import ZIP…", active && !playing) {browse_for_hd_zip(w)}
+		if button(g, {ctrl.x + ctrl.w - gw - rw - px(g, 8), ctrl.y, rw, ctrl.h}, "Remove", active && !playing && gui) {
+			task_start("Remove HD Textures", proc(t: ^Task) {
+				if hd_gui_remove() {log_line(t, "HD Fonts and GUI removed: the game's own textures. HD Textures is Off.")} else {log_line(t, "Could not delete the HD textures (a file in use?)."); t.failed = true}
+			})
+		}
+		if button(g, {ctrl.x + ctrl.w - gw, ctrl.y, gw, ctrl.h}, "Get") {hd_gui_open_page()}
+		gmsg := "Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's"
+		if importing {
+			sync.mutex_lock(&task.mutex)
+			gmsg = fmt.tprintf(tr("Importing: %s"), task.status)
+			sync.mutex_unlock(&task.mutex)
+		} else if gui {
+			gmsg = fmt.tprintf(tr("Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged"), hd_info("archive", gui = true), hd_info("files", gui = true))
+		} else if playing {
+			gmsg = "The game is running: import once it has closed"
+		}
+		note_text(g, gmsg, note, importing ? ACCENT : DIM)
+
+		ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "HD Textures:")
+		if on, ch := toggle(g, ctrl, gui && settings.hd_on, active && gui); ch && gui {settings.hd_on = on; changed = true}
+		note_text(g, !gui ? "Import the mod first" : settings.hd_on ? "The game uses the HD Fonts & GUI textures (the next time it starts)" : "The game's own textures", note, DIM)
+	}
+	// (WeissRecomp: no mods or Boosters -- WhiteRecomp's are FF13's: its battle code)
 	feat_h = row
 	if changed {
 		save_settings()

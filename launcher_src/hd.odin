@@ -34,10 +34,12 @@ HD_MARKER :: "weissrecomp_hd.txt"
 HD_NEEDS_BYTES :: u64(25e9) // (free space an import needs while it runs: the ZIP's textures, the game's archives unpacked and the new ones)
 HD_PROBE_TIMEOUT :: 3 * time.Minute // (ff13tool run once to see that it runs: seconds; Wine's first start on a slow Mac, a minute)
 HD_TOOL_TIMEOUT :: 30 * time.Minute // (any one run of the mod's tools: the longest take a few minutes -- one that runs this long is stuck)
-// the "HD Fonts and GUI" mod (Dendonflo's, Nexus Mods 67): its hd_textures/ folder (hash_database.txt and the .dds files)
-// unpacked into the same HD folder; the runtime swaps textures by their contents as the mod's version.dll does
-// (hle_d3d9.c hdt_*). One switch: HD Textures On uses every HD pack installed.
-HD_GUI_URL :: "https://www.nexusmods.com/finalfantasy13/mods/67"
+// the "HD Fonts and GUI" mod for LIGHTNING RETURNS (Dendonflo's, Nexus Mods lightningreturnsfinalfantasy13 33; its
+// "(MANUAL INSTALL)" ZIP: version.dll + weiss_data/hd_textures/): the hd_textures/ folder (hash_database.txt and the
+// .dds files) unpacked into the HD folder; the runtime swaps textures by their contents as the mod's version.dll does
+// (hle_d3d9.c hdt_*: FNV-1a 64 of level 0's rows, checked against the DLL 2026-12-04). The only HD pack WeissRecomp
+// imports (the HD Project above is FF13's): Features & Mods > HD Textures.
+HD_GUI_URL :: "https://www.nexusmods.com/lightningreturnsfinalfantasy13/mods/33"
 HD_GUI_MARKER :: "weissrecomp_hd_gui.txt"
 
 // the HD folder made by an import ("" if none: nothing imported) -- the HD Project's archives and/or the GUI mod's
@@ -1014,7 +1016,25 @@ hd_import_any :: proc(t: ^Task, path: string) {
 		}
 	}
 	os.close(f)
-	hd_import_task(t, path) // (the HD Project's ZIP, or not a mod at all: it says which)
+	// (WeissRecomp: no HD Project -- FF13's; anything else is not a mod this launcher knows)
+	logf(t, "%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.", filepath.base(path), HD_GUI_URL)
+	t.failed = true
+}
+
+// Features & Mods > HD Textures > Remove: the HD Fonts and GUI textures and their marker deleted (the HD folder too,
+// when nothing else is left in it), the switch Off; the game's own files were never changed
+hd_gui_remove :: proc() -> bool {
+	d := hd_dir()
+	if d == "" {return true}
+	if os.remove_all(pjoin({d, "hd_textures"}, context.temp_allocator)) != nil {return false}
+	_ = os.remove_all(pjoin({d, "hd_textures.new"}, context.temp_allocator)) // (a stopped import's)
+	_ = os.remove(pjoin({d, HD_GUI_MARKER}, context.temp_allocator))
+	if list, err := os.read_all_directory_by_path(d, context.temp_allocator); err == nil && len(list) == 0 {_ = os.remove(d)}
+	settings.hd_on = false
+	save_settings()
+	gdir := game_out_dir()
+	if file_exists(pjoin({gdir, GAME_NAME + ".cfg"}, context.temp_allocator)) {_ = write_cfg(gdir)}
+	return true
 }
 
 @(private = "file")

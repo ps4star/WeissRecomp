@@ -1073,3 +1073,25 @@ Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING R
 	Menu principale > Outerworld: la fotocamera salva le foto in Pictures\LIGHTNING RETURNS Outerworld
 Off: no Outerworld in the main menu, as in the PC game
 	Disattivato: niente Outerworld nel menu principale, come nella versione PC
+Import Again…
+	Importa di nuovo…
+Import the mod first
+	Importa prima la mod
+Remove HD Textures
+	Rimuovi texture HD
+Could not delete the HD textures (a file in use?).
+	Impossibile eliminare le texture HD (un file in uso?).
+HD Fonts and GUI removed: the game's own textures. HD Textures is Off.
+	HD Fonts and GUI rimosso: le texture originali del gioco. Texture HD è disattivato.
+Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's
+	Ottieni apre la pagina della mod (Nexus Mods: scarica il suo ZIP MANUAL INSTALL); Importa ZIP… estrae le sue texture (circa 0,7 GB) accanto a quelle del gioco
+Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged
+	Importato da %s (%s file): caratteri, menu, mappe e ritratti più nitidi; i file del gioco restano invariati
+The game is running: import once it has closed
+	Il gioco è in esecuzione: importa dopo averlo chiuso
+The game uses the HD Fonts & GUI textures (the next time it starts)
+	Il gioco usa le texture HD Fonts & GUI (al prossimo avvio)
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.
+	%s non è una mod che questo launcher importa: per LIGHTNING RETURNS, l'archivio della mod HD Fonts and GUI (Ottieni, %s) o un pacchetto di traduzione.
+Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).
+	Facoltativo: i filmati vengono riprodotti anche senza dai file Bink 2 del gioco. Converte i %d filmati che non hanno ancora un MP4, per un computer lento (si può annullare e riprendere più tardi).

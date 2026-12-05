@@ -1089,3 +1089,25 @@ Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING R
 	Главное меню > Outerworld: камера сохраняет снимки в Pictures\LIGHTNING RETURNS Outerworld
 Off: no Outerworld in the main menu, as in the PC game
 	Выкл.: Outerworld нет в главном меню, как в версии для ПК
+Import Again…
+	Импортировать снова…
+Import the mod first
+	Сначала импортируйте мод
+Remove HD Textures
+	Удалить HD-текстуры
+Could not delete the HD textures (a file in use?).
+	Не удалось удалить HD-текстуры (файл используется?).
+HD Fonts and GUI removed: the game's own textures. HD Textures is Off.
+	HD Fonts and GUI удалён: исходные текстуры игры. HD-текстуры выключены.
+Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's
+	«Скачать» открывает страницу мода (Nexus Mods: скачайте ZIP MANUAL INSTALL); «Импортировать ZIP…» распаковывает его текстуры (около 0,7 ГБ) рядом с файлами игры
+Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged
+	Импортировано из %s (%s файлов): более чёткие шрифты, меню, карты и портреты; файлы игры не изменены
+The game is running: import once it has closed
+	Игра запущена: импортируйте после её закрытия
+The game uses the HD Fonts & GUI textures (the next time it starts)
+	Игра использует текстуры HD Fonts & GUI (со следующего запуска)
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.
+	%s — не мод, который импортирует этот лаунчер: для LIGHTNING RETURNS — архив мода HD Fonts and GUI («Скачать», %s) или пакет перевода.
+Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).
+	Необязательно: ролики и без этого воспроизводятся из собственных файлов Bink 2 игры. Преобразует %d роликов, у которых ещё нет MP4, — для медленного компьютера (можно отменить и продолжить позже).

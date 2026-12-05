@@ -38,7 +38,7 @@ if ! command -v wslpath > /dev/null 2>&1 || ! command -v cmd.exe > /dev/null 2>&
 	exit 1
 fi
 cd "$(dirname "$0")/.." || exit 1
-GEN=${LAUNCHER_GEN:-build/gen_v10} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
+GEN=${LAUNCHER_GEN:-build/gen_v12} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
 # (LR's own Bink translation must be in it -- tools/xrc_bink_gen.sh; a gen of before 2026-12-04 has FINAL FANTASY XIII's
 # stand-in pages, page_1004.c among them, which the runtime refuses: no Bink2 cutscenes)
 if [ -f "$GEN/src/page_1004.c" ] || [ ! -f "$GEN/src/overrides/ovr_bink_table.c" ]; then

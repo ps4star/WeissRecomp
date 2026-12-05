@@ -1085,3 +1085,25 @@ Main Menu > Outerworld: the snapshot camera saves photos to Pictures\LIGHTNING R
 	Menu principal > Outerworld: a câmera salva as fotos em Pictures\LIGHTNING RETURNS Outerworld
 Off: no Outerworld in the main menu, as in the PC game
 	Desligado: sem Outerworld no menu principal, como na versão de PC
+Import Again…
+	Importar novamente…
+Import the mod first
+	Importe o mod primeiro
+Remove HD Textures
+	Remover texturas HD
+Could not delete the HD textures (a file in use?).
+	Não foi possível excluir as texturas HD (um arquivo em uso?).
+HD Fonts and GUI removed: the game's own textures. HD Textures is Off.
+	HD Fonts and GUI removido: as texturas originais do jogo. Texturas HD está desligado.
+Get opens the mod's page (Nexus Mods: download its MANUAL INSTALL ZIP); Import ZIP… unpacks its textures (about 0.7 GB) beside the game's
+	Obter abre a página do mod (Nexus Mods: baixe o ZIP MANUAL INSTALL); Importar ZIP… extrai as texturas (cerca de 0,7 GB) ao lado das do jogo
+Imported from %s (%s files): sharper fonts, menus, maps and portraits; the game's own files are unchanged
+	Importado de %s (%s arquivos): fontes, menus, mapas e retratos mais nítidos; os arquivos do jogo não mudam
+The game is running: import once it has closed
+	O jogo está em execução: importe depois que ele fechar
+The game uses the HD Fonts & GUI textures (the next time it starts)
+	O jogo usa as texturas do HD Fonts & GUI (na próxima vez que iniciar)
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.
+	%s não é um mod que este launcher importa: para LIGHTNING RETURNS, o arquivo do mod HD Fonts and GUI (Obter, %s) ou um pacote de tradução.
+Optional: the cutscenes play from the game's own Bink 2 files without it. Converts the %d cutscenes that have no MP4 yet, for a slow computer (it can be cancelled and continued later).
+	Opcional: as cenas já são reproduzidas a partir dos próprios arquivos Bink 2 do jogo. Converte as %d cenas que ainda não têm MP4, para um computador lento (pode ser cancelado e continuado depois).
