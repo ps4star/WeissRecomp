@@ -38,7 +38,7 @@ if ! command -v wslpath > /dev/null 2>&1 || ! command -v cmd.exe > /dev/null 2>&
 	exit 1
 fi
 cd "$(dirname "$0")/.." || exit 1
-GEN=${LAUNCHER_GEN:-build/gen_v12} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
+GEN=${LAUNCHER_GEN:-build/gen_xm6} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
 # (LR's own Bink translation must be in it -- tools/xrc_bink_gen.sh; a gen of before 2026-12-04 has FINAL FANTASY XIII's
 # stand-in pages, page_1004.c among them, which the runtime refuses: no Bink2 cutscenes)
 if [ -f "$GEN/src/page_1004.c" ] || [ ! -f "$GEN/src/overrides/ovr_bink_table.c" ]; then
@@ -95,9 +95,9 @@ for T in $TARGETS; do
 	if [ -z "${LAUNCHER_NO_BUNDLE:-}" ] || [ ! -f "$STAGE/launcher/bundle.bin" ]; then
 		# the bundle: the translated code (GEN, with LR's own translated bink2w32.dll pages: tools/xrc_bink_gen.sh, xrc_build.sh 1b),
 		# the runtime, FFmpeg, Vulkan's headers, the FSR libraries, Convert Movies' converter and its ffmpeg.exe, the Steam
-		# helpers (ff13decomp2's: the same program for every game), Linux ARM64's cross-compile files. No PGO profile yet,
-		# no Android files (Cross-Compile Android says so)
-		for f in $GEN/xrc_table.c $GEN/src/page_1000.c $FF/build/bink2mp4.exe $FF/build/steamhelper.exe $FF/build/steamhelper_linux_x64 third_party/ffmpeg/lib/$FFP/libavcodec.a \
+		# helpers (ff13decomp2's: the same program for every game), Linux ARM64's cross-compile files, the PGO profile
+		# (build/pgo/weiss.profdata: tools/xrc_build.sh XRC_PGO says how). No Android files (Cross-Compile Android says so)
+		for f in $GEN/xrc_table.c $GEN/src/page_1000.c $FF/build/bink2mp4.exe $FF/build/steamhelper.exe $FF/build/steamhelper_linux_x64 third_party/ffmpeg/lib/$FFP/libavcodec.a build/pgo/weiss.profdata \
 			third_party/appimage/runtime-x86_64 third_party/appimage/runtime-aarch64 $FF/build/bundle.exe \
 			$FF/build/arm64_tools/sysroot_min/usr/lib/aarch64-linux-gnu/libc.so third_party/ffmpeg/lib/linux_arm64/libavcodec.a; do
 			[ -f "$f" ] || { echo "launcher: $f is missing (build it first)"; exit 1; }
@@ -112,6 +112,7 @@ for T in $TARGETS; do
 			"$(M third_party/ffmpeg/COPYING.LGPLv2.1.txt)=ffmpeg/COPYING.LGPLv2.1.txt" \
 			"$(M third_party/ffmpeg/README.md)=ffmpeg/README.md" \
 			"$(M third_party/vulkan/include)=vulkan/include" \
+			"$(M build/pgo/weiss.profdata)=pgo/weiss.profdata" \
 			"$(M third_party/appimage)=appimage" \
 			"$(M $FF/third_party/ffx_dll/amd_fidelityfx_vk.dll)=tools/amd_fidelityfx_vk.dll" "$(M $FF/third_party/ffx_dll/LICENSE.txt)=tools/amd_fidelityfx-LICENSE.txt" \
 			"$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_x86_64.so)=tools/libamd_fidelityfx_vk_x86_64.so" "$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_aarch64.so)=tools/libamd_fidelityfx_vk_aarch64.so" \

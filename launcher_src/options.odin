@@ -52,7 +52,7 @@
 //                             original exe gets (not large-address-aware): XRC_GUEST_2GB=1 in WeissRecomp.cfg, no
 //                             Build needed (src/runtime/xrc_rt.h's layout)
 //   Experimental Optimizations -DXRC_EXPERIMENTAL: less-tested optimizations that may break things (xrc_rt.h)
-//   Profile-Guided Optimization  (Clang) -fprofile-instr-use=<the bundle's pgo/ff13.profdata> on every unit: the profile
+//   Profile-Guided Optimization  (Clang) -fprofile-instr-use=<the bundle's pgo/weiss.profdata> on every unit: the profile
 //                             of a play of the game (the project's tools/xrc_build.sh XRC_PGO: how it is made), so
 //                             the compiler lays out and inlines the code for how the game runs (~6% less main-thread
 //                             time a frame). Checked first on a small file (an older Clang may not read the profile's
