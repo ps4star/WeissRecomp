@@ -85,7 +85,7 @@ Things that work differently from WhiteRecomp:
 - **Resolution:** the launcher's **Resolution** (and **Aspect Ratio**: 16:9, 16:10, ultrawide, 4:3) is what the game renders at, always. The resolution in LIGHTNING RETURNS' own **Settings** menu is not used, so there is nothing to set outside the launcher. The game's window can be resized or maximized, and **F11** switches fullscreen on and off.
 - **Frame rate:** **FPS** 30 (the game's own), 60 or more, with the game's clock kept at real time.
 - **Volume:** **Music**, **Sound Effects** and **Voices** sliders (Options > Audio & Controls), 0 to 200% each.
-- **Anti-aliasing:** FXAA (default), TAA, FSR 3.1, FSR 4 (AMD), DLSS 4.5 and DLSS 4.0 (NVIDIA) as in WhiteRecomp; no MSAA (LIGHTNING RETURNS has none). Please report anything that looks wrong with the temporal methods.
+- **Anti-aliasing:** FXAA (default), TAA, FSR 3.1, FSR 4.1 (AMD; FSR 4.1 Lite on Ryzen AI and handheld APUs), DLSS 4.5 and DLSS 4.0 (NVIDIA) as in WhiteRecomp; no MSAA (LIGHTNING RETURNS has none). Please report anything that looks wrong with the temporal methods.
 - **Voice:** English or Japanese (Features & Mods > Language), with **Subtitles & UI** in English, Japanese, French, German, Italian, Spanish, Korean or Traditional Chinese (all of them are in the game's files, the North America / Europe edition's included).
 - **Input Map:** controller and keyboard remapping as in WhiteRecomp. Controllers are read through SDL2 (Xbox, PlayStation, Switch and most others), presented to the game as an Xbox 360 controller; one SDL2 has no layout for is given a standard one.
 - **Steam Integration:** untested on this game so far.

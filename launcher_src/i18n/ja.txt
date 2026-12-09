@@ -969,8 +969,8 @@ A Build Option changed since the game was built (or DLSS was picked, which is co
 	ゲームのビルド後にビルドオプションが変更されました（または組み込みが必要な DLSS が選ばれました）。それを反映してゲームを再ビルドし、起動します。
 NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)
 	ネイティブ解像度の NVIDIA DLSS 4.5（RTX GPU。組み込み式：次のビルドで NVIDIA のファイルをダウンロード。他の GPU では TAA）
-AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)
-	ネイティブ解像度の AMD FSR 4（AMD が対応する Radeon。AMD のファイルを一度だけダウンロード。他の GPU では FSR 3.1）
+AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)
+	ネイティブ解像度の AMD FSR 4.1（Radeon RX 6000 / 7000 / 9000。Ryzen AI と携帯機の APU では FSR 4.1 Lite。AMD のファイルは一度だけダウンロード。その他の GPU では FSR 3.1）
 Builds the game with the Build Options (the Game Options need no Build).
 	ビルドオプションでゲームをビルドします（ゲームオプションにはビルド不要）。
 Builds the game for another kind of computer, with the Game Options and Build Options. It runs there, not here.
@@ -1177,3 +1177,5 @@ Still not there: removing winget's record of it, then installing it again.
 	まだ見つかりません：winget の記録を削除してから再インストールします。
 NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5
 	ネイティブ解像度の NVIDIA DLSS 4.0（最初の Transformer モデル。RTX 20／30 シリーズでは軽め）。DLSS 4.5 と同じファイル
+it makes Windows Store (UWP) apps, not desktop programs: choose x86_64-w64-mingw32-clang.exe in the same folder
+	Windows ストア（UWP）アプリ用で、デスクトップ プログラムを作れません：同じフォルダーの x86_64-w64-mingw32-clang.exe を選んでください

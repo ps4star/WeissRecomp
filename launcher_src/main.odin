@@ -229,6 +229,7 @@ main :: proc() {
 			os.exit(task.failed ? 1 : 0)
 		}
 		if a == "--clear-cache" { 	// (the Home tab's Clear Cache, without a window: wipe_data_dir)
+			wipe_settings_ok = settings_file_exact()
 			task_start("Clear Cache", proc(t: ^Task) {if !wipe_data_dir(t) {t.failed = true}})
 			thread_join_task()
 			for l in task.log {fmt.println(l)}
@@ -527,7 +528,10 @@ draw_home :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	gs := get_game()
 	exe := built_game()
 	playing := sync.atomic_load(&game_running)
-	if played_last && !playing {cfg_import()} // (the game ended: what its in-game menu changed -- options.odin)
+	if played_last && !playing { // (the game ended: what its in-game menu changed -- options.odin --, then what the launcher changed meanwhile)
+		cfg_import()
+		if cfg_pending {if d := game_out_dir(); d != "" {_ = write_cfg(d)}}
+	}
 	played_last = playing
 	// (Build to Run done: the game started once its Build succeeded)
 	if sync.atomic_load(&run_after_build) && !running {
@@ -555,6 +559,7 @@ draw_home :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	// Clear Cache: all stored state cleared (wipe_data_dir: all but the saves, the Android key and settings this version
 	// writes itself), so the next Build unpacks and compiles everything again
 	if button(g, clear_r, "Clear Cache", !running && !playing) {
+		wipe_settings_ok = settings_file_exact() // (here, on the window's thread: it swaps the settings for a moment)
 		task_start("Clear Cache", proc(t: ^Task) {if !wipe_data_dir(t) {t.failed = true}})
 	}
 	if running {
@@ -977,7 +982,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 			// (FSR off Windows: build_game.odin fsr_so_build; DLSS: dlss.odin, Windows / Linux x86-64)
 			// (FSR 4: fsr4.odin, Windows)
 			Aa_M :: enum {MSAA, FXAA, TAA, FSR, FSR4, DLSS, DLSS40}
-			AA_NAMES := [Aa_M]string{.MSAA = "MSAA", .FXAA = "FXAA (Default)", .TAA = "TAA", .FSR = "FSR 3.1", .FSR4 = "FSR 4 (AMD)", .DLSS = "DLSS 4.5 (NVIDIA)", .DLSS40 = "DLSS 4.0 (NVIDIA)"}
+			AA_NAMES := [Aa_M]string{.MSAA = "MSAA", .FXAA = "FXAA (Default)", .TAA = "TAA", .FSR = "FSR 3.1", .FSR4 = "FSR 4.1 (AMD)", .DLSS = "DLSS 4.5 (NVIDIA)", .DLSS40 = "DLSS 4.0 (NVIDIA)"}
 			ms := make([dynamic]Aa_M, context.temp_allocator)
 			// (WeissRecomp: no MSAA -- LIGHTNING RETURNS has none, its multisampled path unused (the exe's "MSAA後の描画(未使用)"),
 			// and it ignores -MSAA=: a setting of MSAA, which never did anything there, is FXAA)
@@ -998,7 +1003,7 @@ draw_options :: proc(g: ^Gui, r: ui.Rect, build: bool) {
 				changed = true; game_changed = true
 				if m == .FSR4 && FSR4_PLATFORM && !fsr4_have() {fsr4_fetch_start()} // (AMD's files now, not at a Build)
 			}
-			note_text(g, settings.aa_dlss && DLSS_PLATFORM && settings.dlss_40 ? "NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5" : settings.aa_dlss && DLSS_PLATFORM ? "NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)" : settings.aa_fsr4 && FSR4_PLATFORM ? "AMD FSR 4 at native resolution (the Radeons AMD supports; AMD's files downloaded once; FSR 3.1 on other GPUs)" : settings.aa_fsr && ODIN_OS == .Windows ? "AMD FSR 3.1 at native resolution (temporal; AMD's DLL)" : settings.aa_fsr && ODIN_OS == .Linux ? "AMD FSR 3.1 at native resolution (temporal)" : settings.aa_taa ? "Temporal: smooth edges and less shimmer, a little softer" : settings.aa_fxaa ? "A cheap filter on the 3D image (not the HUD)" : "Multisampling: costly on integrated GPUs", note, DIM)
+			note_text(g, settings.aa_dlss && DLSS_PLATFORM && settings.dlss_40 ? "NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at native resolution; the same files as DLSS 4.5" : settings.aa_dlss && DLSS_PLATFORM ? "NVIDIA DLSS 4.5 at native resolution (RTX GPUs; compiled in: the next Build downloads NVIDIA's files; TAA elsewhere)" : settings.aa_fsr4 && FSR4_PLATFORM ? "AMD FSR 4.1 at native resolution (Radeon RX 6000 / 7000 / 9000; FSR 4.1 Lite on Ryzen AI and handheld APUs; AMD's files downloaded once; FSR 3.1 on other GPUs)" : settings.aa_fsr && ODIN_OS == .Windows ? "AMD FSR 3.1 at native resolution (temporal; AMD's DLL)" : settings.aa_fsr && ODIN_OS == .Linux ? "AMD FSR 3.1 at native resolution (temporal)" : settings.aa_taa ? "Temporal: smooth edges and less shimmer, a little softer" : settings.aa_fxaa ? "A cheap filter on the 3D image (not the HUD)" : "Multisampling: costly on integrated GPUs", note, DIM)
 		}
 		if custom && !settings.aa_taa {
 			_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Anti-alias Quality:", IND)
@@ -1312,6 +1317,7 @@ draw_update :: proc(g: ^Gui) {
 	busy := sync.atomic_load(&task.running) || sync.atomic_load(&game_running)
 	if button(g, yes, "Clear Cache and Build", !busy, primary = true) {
 		update_dialog = 0
+		wipe_settings_ok = settings_file_exact()
 		task_start("Clear Cache and Build", proc(t: ^Task) {
 			if !wipe_data_dir(t) {t.failed = true; return}
 			build_task(t)
