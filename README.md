@@ -1,5 +1,7 @@
 # WeissRecomp
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 Re-compilation of LIGHTNING RETURNS: FINAL FANTASY XIII, currently targeting x64 Windows, x64/ARM64 Linux and macOS.
 
 WeissRecomp builds a native port of **LIGHTNING RETURNS: FINAL FANTASY XIII** on your own computer. It uses your own Steam version of the game to do this. It is the third of the series, after [WhiteRecomp](https://github.com/ps4star/WhiteRecomp) (FINAL FANTASY XIII) and [AlbaRecomp](https://github.com/ps4star/AlbaRecomp) (FINAL FANTASY XIII-2), and is built with the same translator, runtime and launcher.
@@ -28,6 +30,8 @@ Get the launcher for your system from the [Releases page](https://github.com/ps4
 There is no Android build of WeissRecomp.
 
 Put the launcher in a folder of its own. **Build** creates the game beside it.
+
+The `WeissRecomp-vN-windows-x64.zip`, `-linux-x64.tar.gz` and `-linux-arm64.tar.gz` files on the same page are these launchers packed for [RecompLauncher](https://recomplauncher.com), with its `recomplauncher.json`: there you pick your LIGHTNING RETURNS: FINAL FANTASY XIII folder, RecompLauncher has WeissRecomp build the game, and Play starts it.
 
 ## Quick start
 
@@ -83,14 +87,29 @@ The options are saved between sessions, on two tabs:
 Things that work differently from WhiteRecomp:
 
 - **Resolution:** the launcher's **Resolution** (and **Aspect Ratio**: 16:9, 16:10, ultrawide, 4:3) is what the game renders at, always. The resolution in LIGHTNING RETURNS' own **Settings** menu is not used, so there is nothing to set outside the launcher. The game's window can be resized or maximized, and **F11** switches fullscreen on and off.
+  - **Aspect Ratio** includes 48:9 (three displays side by side), and every shape goes down to about as many pixels as 640 x 360, for slow GPUs.
+- **Internal Resolution** (shown when the Anti-alias Method is FSR or DLSS): the height the game draws at before FSR or DLSS upscales the picture to the resolution above (the **Output Resolution**). **Native** (default) draws at the output resolution, so FSR or DLSS only anti-aliases; a lower one (360p up to 4320p, with its share of the output shown) is faster on the GPU and a little softer. No Build needed.
+- **Brightness**, **Contrast**, **Saturation:** the game's own picture, in percent: **100%** (default) leaves it exactly as the game draws it. Brightness (50 to 150%) is a gain, so black stays black; Contrast (50 to 150%) works about mid-grey; Saturation (0 to 200%) is the colour strength, above 100% for richer colours and 0% for black and white. They cover everything the game draws, the HUD and menus included, but not the cutscene movies, which keep their own sliders; the in-game F1 menu is not affected either. No Build needed, and they apply at once: also in the in-game menu (Graphics: **GAME BRIGHTNESS**, **GAME CONTRAST**, **GAME SATURATION**).
+- **Display:** the display the game opens on, for a computer with more than one: **Primary** (default) is the system's main display; **Display 1** to **Display 4** open on that display (on the primary one if it isn't connected), fullscreen there too; **Last Used** opens where the window was when the game last closed. In the game, the in-game menu's **DISPLAY** row (shown with two or more displays) moves it to another display at once. No Build needed.
+- **Keep Mouse in Window** (Windows and Linux): **On** keeps the pointer inside the game's window while it has the focus (Alt+Tab still works); **Off** (default) lets it move to other displays. No Build needed; also in the in-game menu.
+- **Effects Resolution:** the resolution the light-adding effects are drawn at: **Half** (default) costs about a quarter of the GPU time of **Full** and looks a little softer; **Full** is as sharp as the rest; **Quarter** costs about a sixteenth, visibly softer, for the weakest GPUs. No Build needed.
 - **Frame rate:** **FPS** 30 (the game's own), 60 or more, with the game's clock kept at real time.
 - **Volume:** **Music**, **Sound Effects** and **Voices** sliders (Options > Audio & Controls), 0 to 200% each.
-- **Anti-aliasing:** FXAA (default), TAA, FSR 3.1, FSR 4.1 (AMD; FSR 4.1 Lite on Ryzen AI and handheld APUs), DLSS 4.5 and DLSS 4.0 (NVIDIA) as in WhiteRecomp; no MSAA (LIGHTNING RETURNS has none). Please report anything that looks wrong with the temporal methods.
+- **Anti-aliasing:** FXAA (default), TAA, FSR 3.1, FSR 4.1 (AMD; FSR 4.1 Lite on Ryzen AI and handheld APUs), DLSS 4 (J, K) and DLSS 4.5 (L, M) (NVIDIA), at native resolution or upscaling from the Internal Resolution, as in WhiteRecomp; no MSAA (LIGHTNING RETURNS has none). Please report anything that looks wrong with the temporal methods.
 - **Voice:** English or Japanese (Features & Mods > Language), with **Subtitles & UI** in English, Japanese, French, German, Italian, Spanish, Korean or Traditional Chinese (all of them are in the game's files, the North America / Europe edition's included).
 - **Input Map:** controller and keyboard remapping as in WhiteRecomp. Controllers are read through SDL2 (Xbox, PlayStation, Switch and most others), presented to the game as an Xbox 360 controller; one SDL2 has no layout for is given a standard one.
 - **Steam Integration:** untested on this game so far.
 - **HD Fonts & GUI:** the one HD mod for this game so far, Dendonflo's [HD Fonts and GUI](https://www.nexusmods.com/lightningreturnsfinalfantasy13/mods/33) (Features & Mods > HD Textures): **Get** opens its page (download its MANUAL INSTALL ZIP), **Import ZIP…** unpacks it beside the game's files (nothing in the game folder is changed), and the **HD Textures** switch turns it on or off. Its `version.dll` is never used: the port reads the textures itself.
-- **Not in this release:** Boosters.
+- **Field of View:** the 3D view's field of view as a share of the game's own, **80%** to **150%** (**100%**, the default, is exactly the game's); the HUD, menus and movies are untouched. **F5** / **F6** in the game step it by 5%, **F7** puts it back to 100%. No Build needed; also in the in-game menu (Graphics).
+- **Boosters** (Features & Mods > Boosters, off by default; no Build needed): with it on, these keys turn each one on and off in the game. All start off, and each change shows the states at the top left for a few seconds. They are also in the in-game menu (F1). A save made while one is on holds your real values.
+  - **F1 menu, Game Speed:** 1x to 8x in steps of 0.25x (the Doomsday clock runs that much faster too).
+  - **F1 menu, Time Hack:** the Doomsday clock's speed, 0x to 4x (1x is the game's). At 0x the clock stands still, with no Chronostasis needed. Chronostasis itself and the game's own waits (resting) keep their speed.
+  - **F2, Max Stats:** Lightning's HP, Strength and Magic at the game's caps. What quests give goes to your real values meanwhile; off, they come back.
+  - **F3, Max Gil:** 999,999,999 gil; spending is free, and your own gil (plus what you earn) comes back when it's off.
+  - **F4, One-Hit Kills:** any hit defeats the enemy it lands on (an enemy a scene needs alive keeps the HP it must).
+  - **F8, Max EP:** EP always full, so abilities cost nothing; EP you gain goes to your real EP.
+  - **F9, Quest Rewards:** x1, x2, x4, x8: the stat bonuses quests give (HP, Strength, Magic, ATB, EP) multiplied. What was given stays when it's turned off.
+  - **F10, Invincible:** Lightning takes no damage in battle.
 
 ## Cross-Compile
 

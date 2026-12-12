@@ -19,6 +19,10 @@
 # launcher/release/macos-launcher.yml): GitHub's Mac runner builds WeissRecompLauncher_macos.zip, adds it to the
 # release and deletes bundle_macos.bin from it (a few minutes later: the repo's Actions tab).
 # Each launcher builds the game beside itself (WeissRecomp(.exe) and WeissRecomp.cfg: the repo's .gitignore).
+# RecompLauncher (https://recomplauncher.com) installs from archives with launcher/release/recomplauncher.json beside the
+# launcher: `release` and `update` also upload WeissRecomp-TAG-windows-x64.zip, -linux-x64.tar.gz and -linux-arm64.tar.gz
+# (made by archives below), and the macOS workflow adds the file to WeissRecompLauncher_macos.zip. RecompLauncher
+# knows a release by its tag only: a build replaced with `update` never reaches its players -- a new tag does.
 # The sources step does not commit: git status / git commit in the repo.
 set -eu
 cd "$(dirname "$0")/.."
@@ -49,6 +53,27 @@ macos_start() {
 		"https://api.github.com/repos/$GH_REPO/actions/workflows/macos-launcher.yml/dispatches" -d "{\"ref\":\"main\",\"inputs\":{\"tag\":\"$1\"}}")
 	[ "$CODE" = 204 ] || { echo "publish: starting the macOS workflow failed ($CODE): is .github/workflows/macos-launcher.yml pushed?"; exit 1; }
 	echo "macOS launcher: building on GitHub (https://github.com/$GH_REPO/actions); it adds WeissRecompLauncher_macos.zip to $1"
+}
+
+# archives: build/WeissRecomp-$TAG-windows-x64.zip, -linux-x64.tar.gz and -linux-arm64.tar.gz -- each launcher with
+# recomplauncher.json beside it, for RecompLauncher (Windows' own tar.exe makes the zip: WSL has no zip)
+archives() {
+	J=launcher/release/recomplauncher.json
+	[ -f "$J" ] || { echo "publish: $J is missing"; exit 1; }
+	for s in "linux-x64 WeissRecompLauncher_linux" "linux-arm64 WeissRecompLauncher_linux_arm64"; do
+		set -- $s
+		D=$(mktemp -d)
+		cp "build/$2" "$J" "$D/" && chmod 755 "$D/$2"
+		tar -C "$D" --owner=0 --group=0 --numeric-owner -czf "build/WeissRecomp-$TAG-$1.tar.gz" "$2" recomplauncher.json
+		rm -rf "${D:?}"
+	done
+	W=/mnt/c/Users/psivstar/AppData/Local/Temp/weiss_rl_zip
+	rm -rf "${W:?}" && mkdir -p "$W"
+	cp build/WeissRecompLauncher_windows.exe "$J" "$W/"
+	(cd "$W" && /mnt/c/Windows/System32/tar.exe -a -c -f out.zip WeissRecompLauncher_windows.exe recomplauncher.json) || { echo "publish: making the Windows zip failed"; exit 1; }
+	cp "$W/out.zip" "build/WeissRecomp-$TAG-windows-x64.zip"
+	rm -rf "${W:?}"
+	ARCHIVES="build/WeissRecomp-$TAG-windows-x64.zip build/WeissRecomp-$TAG-linux-x64.tar.gz build/WeissRecomp-$TAG-linux-arm64.tar.gz"
 }
 # asset_url RELEASE_ID NAME: the API URL of the release's asset NAME ("" if it has none)
 asset_url() {
@@ -81,9 +106,10 @@ if [ "${1:-}" = update ]; then
 		"https://api.github.com/repos/$GH_REPO/git/refs/tags/$TAG" -d "{\"sha\":\"$SHA\",\"force\":true}")
 	[ "$CODE" = 200 ] || { echo "publish: moving tag $TAG to $SHA failed ($CODE)"; exit 1; }
 	echo "tag $TAG -> $SHA"
+	archives
 	# each launcher: the new one uploaded under a temporary name, the old one deleted, the new one renamed (the
 	# download is missing only between those two calls)
-	for f in build/WeissRecompLauncher_windows.exe build/WeissRecompLauncher_linux build/WeissRecompLauncher_linux_arm64; do
+	for f in build/WeissRecompLauncher_windows.exe build/WeissRecompLauncher_linux build/WeissRecompLauncher_linux_arm64 $ARCHIVES; do
 		n=$(basename "$f")
 		old=$(asset_url "$ID" "$n.new"); [ -z "$old" ] || curl -s -o /dev/null -X DELETE -H "Authorization: Bearer $TOKEN" "$old"
 		OUT=$(mktemp)
@@ -135,11 +161,12 @@ if [ "${1:-}" = release ]; then
 	OUT=$(mktemp)
 	CODE=$(curl -s -o "$OUT" -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
 		"https://api.github.com/repos/$GH_REPO/releases" \
-		-d "{\"tag_name\":\"$TAG\",\"target_commitish\":\"$SHA\",\"name\":\"WeissRecomp $TAG\",\"body\":\"Download the launcher for your system: WeissRecompLauncher_windows.exe (Windows) or WeissRecompLauncher_linux (Linux x86-64) or WeissRecompLauncher_linux_arm64 (Linux ARM64; chmod +x either). Put it in a folder of its own: Build makes the game beside it. See README.md.\"}")
+		-d "{\"tag_name\":\"$TAG\",\"target_commitish\":\"$SHA\",\"name\":\"WeissRecomp $TAG\",\"body\":\"Download the launcher for your system: WeissRecompLauncher_windows.exe (Windows) or WeissRecompLauncher_linux (Linux x86-64) or WeissRecompLauncher_linux_arm64 (Linux ARM64; chmod +x either) or WeissRecompLauncher_macos.zip (macOS, Apple silicon or Intel; experimental, not signed: right-click the app and choose Open the first time). Put it in a folder of its own: Build makes the game beside it. The WeissRecomp-TAG-*.zip / .tar.gz files are the same launchers for RecompLauncher (with its recomplauncher.json). See README.md.\"}")
 	[ "$CODE" = 201 ] || { echo "publish: creating release $TAG failed ($CODE):"; cat "$OUT"; rm -f "$OUT"; exit 1; }
 	ID=$(sed -n 's/^  "id": \([0-9]*\),$/\1/p' "$OUT" | head -1)
 	rm -f "$OUT"
-	for f in build/WeissRecompLauncher_windows.exe build/WeissRecompLauncher_linux build/WeissRecompLauncher_linux_arm64; do
+	archives
+	for f in build/WeissRecompLauncher_windows.exe build/WeissRecompLauncher_linux build/WeissRecompLauncher_linux_arm64 $ARCHIVES; do
 		n=$(basename "$f")
 		CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/octet-stream" \
 			--data-binary "@$f" "https://uploads.github.com/repos/$GH_REPO/releases/$ID/assets?name=$n")
@@ -153,6 +180,7 @@ fi
 REPO=${1:-/mnt/c/Users/psivstar/Documents/proj/WeissRecomp-repo}
 mkdir -p "$REPO/launcher_src"
 cp launcher/release/README.md "$REPO/README.md"
+cp launcher/release/recomplauncher.json "$REPO/recomplauncher.json" # (RecompLauncher's file: in the release archives too)
 rm -f "$REPO/README.txt" # (the plain-text one before README.md)
 sed 's/\r*$/\r/' launcher/release/THIRD_PARTY_LICENSES.txt > "$REPO/THIRD_PARTY_LICENSES.txt"
 rsync -a --delete --exclude bundle.bin --exclude shared --exclude README.md launcher/ "$REPO/launcher_src/"

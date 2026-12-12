@@ -47,6 +47,7 @@ Pick_Kind :: enum {
 	Saves,
 	Zip,
 	Export,
+	Data, // (Options > Data Folder: where the data folder goes, datadir.odin)
 }
 @(private = "file")
 pick_kind: Pick_Kind
@@ -61,6 +62,8 @@ pick_title :: proc() -> string {
 		return "Choose a mod's archive (a translation's .zip)"
 	case .Export:
 		return "Choose a folder for the game's text (Export Text: a translation pack to start from)"
+	case .Data:
+		return "Choose where the launcher's data folder goes (an empty folder, or one to make it in)"
 	case .Game:
 	}
 	return "Choose the LIGHTNING RETURNS FINAL FANTASY XIII folder"
@@ -70,6 +73,7 @@ browse_for_game :: proc(w: ^platform.Window) {pick_kind = .Game; pick_saves = fa
 browse_for_saves :: proc(w: ^platform.Window) {pick_kind = .Saves; pick_saves = true; browse(w)}
 browse_for_hd_zip :: proc(w: ^platform.Window) {pick_kind = .Zip; pick_saves = false; browse(w)}
 browse_for_export :: proc(w: ^platform.Window) {pick_kind = .Export; pick_saves = false; browse(w)}
+browse_for_data :: proc(w: ^platform.Window) {pick_kind = .Data; pick_saves = false; browse(w)}
 
 // where a ZIP is looked for first: Downloads, else home
 zip_start_dir :: proc() -> string {
@@ -109,6 +113,8 @@ use_picked :: proc(p: string) {
 		hd_import_start(p) // (hd.odin)
 	case .Export:
 		tl_export_start(p) // (translation.odin)
+	case .Data:
+		data_move_start(p) // (datadir.odin)
 	case .Game:
 		use_game_folder(p)
 	}
@@ -292,7 +298,7 @@ draw_browser :: proc(g: ^Gui, wheel: int) {
 	note := here ? "LIGHTNING RETURNS FINAL FANTASY XIII is in this folder." : "Open the folder LIGHTNING RETURNS FINAL FANTASY XIII is installed in (the one with weiss_data)."
 	if pick_saves {
 		n := count_dat(browser.dir)
-		note = n > 0 ? fmt.tprintf("%d .dat file%s in this folder.", n, n == 1 ? "" : "s") : "No .dat files in this folder (only its own files are looked at, not its subfolders')."
+		note = n == 1 ? "1 .dat file in this folder." : n > 0 ? trf("%d .dat files in this folder.", n) : "No .dat files in this folder (only its own files are looked at, not its subfolders')."
 	}
 	label(g, g.small, note, {in_.x, btns.y - px(g, 22), in_.w, px(g, 18)}, here ? GOOD : DIM)
 	if button(g, ui.columns(btns, 0, 2, px(g, 8)), "Choose this folder", here, primary = true) {

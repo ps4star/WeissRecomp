@@ -21,8 +21,8 @@ APPIMAGE_ICON :: #load("appimage_icon.png")
 
 // whether a Build makes an AppImage: the Home tab's switch (Linux launchers), the Cross-Compile tab's (Linux targets)
 appimage_on :: proc(spec: Build_Spec = {}) -> bool {
-	if x := spec.cross; x != nil {return !x.android && settings.cross_appimage}
-	return ODIN_OS == .Linux && settings.appimage
+	if x := spec.cross; x != nil {return !x.android && !x.ios && settings.cross_appimage}
+	return ODIN_OS == .Linux && settings.appimage && !recomplauncher() // (RecompLauncher: the plain game -- its game page edits WeissRecomp.cfg, not the AppImage's)
 }
 
 // the runtime's CPU name: the target's (aarch64-linux-gnu -> aarch64), else this computer's

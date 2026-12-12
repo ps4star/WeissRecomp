@@ -38,7 +38,7 @@ if ! command -v wslpath > /dev/null 2>&1 || ! command -v cmd.exe > /dev/null 2>&
 	exit 1
 fi
 cd "$(dirname "$0")/.." || exit 1
-GEN=${LAUNCHER_GEN:-build/gen_xm6} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
+GEN=${LAUNCHER_GEN:-build/gen_xm8} # (the translated code packed: tools/xrc_build.sh's XRC_GEN)
 # (LR's own Bink translation must be in it -- tools/xrc_bink_gen.sh; a gen of before 2026-12-04 has FINAL FANTASY XIII's
 # stand-in pages, page_1004.c among them, which the runtime refuses: no Bink2 cutscenes)
 if [ -f "$GEN/src/page_1004.c" ] || [ ! -f "$GEN/src/overrides/ovr_bink_table.c" ]; then
@@ -96,14 +96,27 @@ for T in $TARGETS; do
 		# the bundle: the translated code (GEN, with LR's own translated bink2w32.dll pages: tools/xrc_bink_gen.sh, xrc_build.sh 1b),
 		# the runtime, FFmpeg, Vulkan's headers, the FSR libraries, Convert Movies' converter and its ffmpeg.exe, the Steam
 		# helpers (ff13decomp2's: the same program for every game), Linux ARM64's cross-compile files, the PGO profile
-		# (build/pgo/weiss.profdata: tools/xrc_build.sh XRC_PGO says how). No Android files (Cross-Compile Android says so)
+		# (build/pgo/weiss.profdata: tools/xrc_build.sh XRC_PGO says how), Android ARM64's (2026-12-11: ff13decomp2's
+		# build/android_sysroot -- tools/android_sysroot.sh there -- and this game's APK template, tools/android_apk_template.sh)
 		for f in $GEN/xrc_table.c $GEN/src/page_1000.c $FF/build/bink2mp4.exe $FF/build/steamhelper.exe $FF/build/steamhelper_linux_x64 third_party/ffmpeg/lib/$FFP/libavcodec.a build/pgo/weiss.profdata \
 			third_party/appimage/runtime-x86_64 third_party/appimage/runtime-aarch64 $FF/build/bundle.exe \
-			$FF/build/arm64_tools/sysroot_min/usr/lib/aarch64-linux-gnu/libc.so third_party/ffmpeg/lib/linux_arm64/libavcodec.a; do
+			$FF/build/arm64_tools/sysroot_min/usr/lib/aarch64-linux-gnu/libc.so third_party/ffmpeg/lib/linux_arm64/libavcodec.a \
+			$FF/build/android_sysroot/sysroot/glue/android_native_app_glue.c build/android_apk/AndroidManifest.xml; do
 			[ -f "$f" ] || { echo "launcher: $f is missing (build it first)"; exit 1; }
 		done
 		BLK="$STAGE/bundle_blocks"
 		rm -rf "$BLK"
+		# (iOS, the Cross-Compile tab's iOS / iPadOS: MoltenVK and the app's icons as cross/ios_arm64/ -- launcher/ios_build.odin --
+		# when tools/ios_toolchain.sh has put MoltenVK in build/ios_tools; the icons made here once, from the game's)
+		IOSD=""
+		if [ -f build/ios_tools/MoltenVK/MoltenVK.framework/MoltenVK ]; then
+			IOSD=$(readlink -f build/ios_tools/MoltenVK)
+			mkdir -p build/ios_icons
+			for ic in 120:60x60@2x 180:60x60@3x 152:76x76@2x~ipad 167:83.5x83.5@2x~ipad; do
+				f="build/ios_icons/AppIcon${ic#*:}.png"
+				[ -f "$f" ] || convert res/weissrecomp_icon.png -resize "${ic%%:*}x${ic%%:*}" -background black -alpha remove -alpha off "PNG24:$f" || exit 1
+			done
+		fi
 		"$FF/build/bundle.exe" --stage "$(M "$BLK")" \
 			"$(M $GEN/src)=gen/src" "$(M $GEN/xrc_table.c)=gen/xrc_table.c" \
 			${GENMATCH:+"$(M $GEN/match)=gen/match"} \
@@ -117,8 +130,10 @@ for T in $TARGETS; do
 			"$(M $FF/third_party/ffx_dll/amd_fidelityfx_vk.dll)=tools/amd_fidelityfx_vk.dll" "$(M $FF/third_party/ffx_dll/LICENSE.txt)=tools/amd_fidelityfx-LICENSE.txt" \
 			"$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_x86_64.so)=tools/libamd_fidelityfx_vk_x86_64.so" "$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_aarch64.so)=tools/libamd_fidelityfx_vk_aarch64.so" \
 			"$(M $FF/build/bink2mp4.exe)=tools/bink2mp4.exe" "$(M $FF/build/steamhelper.exe)=tools/steamhelper.exe" "$(M $FF/build/steamhelper_linux_x64)=tools/steamhelper_linux_x64" \
+			${IOSD:+"$(M "$IOSD/MoltenVK.framework")=cross/ios_arm64/MoltenVK.framework" "$(M "$IOSD/LICENSE")=cross/ios_arm64/MoltenVK-LICENSE.txt" "$(M build/ios_icons)=cross/ios_arm64/icons"} \
 			${FFEXE:+"$(M $FFEXE/ffmpeg.exe)=$FFDST/ffmpeg.exe" "$(M $FFEXE/LICENSE)=$FFDST/ffmpeg-LICENSE.txt" "$(M $FFEXE/README.txt)=$FFDST/ffmpeg-README.txt"} \
 			"$(M $FF/build/arm64_tools/sysroot_min)=cross/linux_arm64/sysroot" "$(M third_party/ffmpeg/lib/linux_arm64)=cross/linux_arm64/ffmpeg/lib" \
+			"$(M $FF/build/android_sysroot/sysroot)=cross/android_arm64/sysroot" "$(M build/android_apk)=cross/android_arm64/apk" \
 			${SDLW:+"$(M $SDLW/libSDL2.a)=sdl2/libSDL2.a" "$(M $SDLW/README-SDL.txt)=sdl2/README-SDL.txt"} || exit 1
 		# each block compressed by xz (LZMA, its dictionary the whole block), cached by its contents in build/bundle_cache:
 		# the targets share most blocks (the translated code), and a rebuild compresses only the blocks that changed
@@ -134,9 +149,14 @@ for T in $TARGETS; do
 			cp "$c" "${r%.raw}.lzma"' _ || { echo "launcher: compressing the bundle failed"; exit 1; }
 		"$FF/build/bundle.exe" --pack "$(M "$BLK")" --out "$(M "$STAGE/launcher/bundle.bin")" || exit 1
 	fi
+	# the bundle must hold its FFmpeg program (Convert Movies: tools/ffmpeg.exe, or tools/wine/ under Wine; none for
+	# linux_arm64) -- ff13decomp2's tools/bundle_verify, built if missing (2026-12-11)
+	[ -x "$FF/build/bundle_verify.exe" ] || (cd "$FF" && sh tools/bundle_verify/build.sh) || exit 1
+	NOFF=--no-ffmpeg; [ -n "$FFEXE" ] && NOFF=""
+	"$FF/build/bundle_verify.exe" "$(M "$STAGE/launcher/bundle.bin")" ${FFEXE:+--require "$FFDST/ffmpeg.exe"} $NOFF || { echo "launcher: the bundle is incomplete (above)"; exit 1; }
 	case $T in
 	windows)
-		(cd "$STAGE" && "$ODIN" build launcher -out:WeissRecompLauncher_windows.exe -collection:shared=shared -subsystem:windows -o:speed $VDEF "$@") || exit 1
+		(cd "$STAGE" && "$ODIN" build launcher -out:WeissRecompLauncher_windows.exe -collection:shared=shared -subsystem:windows -resource:launcher/launcher_icon.res -o:speed $VDEF "$@") || exit 1
 		cp "$STAGE/WeissRecompLauncher_windows.exe" build/WeissRecompLauncher_windows.exe
 		ls -la build/WeissRecompLauncher_windows.exe
 		;;

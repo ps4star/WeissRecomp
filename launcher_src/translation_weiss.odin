@@ -31,7 +31,6 @@ tl_game_file :: proc(rel: string) -> string {
 	return pjoin({settings.game_dir, "weiss_data", rel}, context.temp_allocator)
 }
 
-@(private = "file")
 tl_list :: proc(list_rel: string) -> (l: Fl2_List, why: string) {
 	lp := tl_game_file(list_rel)
 	raw, rerr := os.read_entire_file(lp, context.temp_allocator)
@@ -81,27 +80,41 @@ tl_make :: proc(log: ^strings.Builder) -> bool {
 	manifest := pjoin({dir, "xrc_mods.txt"}, context.temp_allocator)
 	keyf := pjoin({dir, "xrc_mods.key"}, context.temp_allocator)
 	_, on := tl_chosen()
-	if !on || settings.game_dir == "" {_ = os.remove(manifest); _ = os.remove(keyf); return false}
+	kz := kz_files() // (Kaizo, dev launchers only -- else none: kaizo.odin; its tables edited here too, the same overlay)
+	if (!on && len(kz) == 0) || settings.game_dir == "" {_ = os.remove(manifest); _ = os.remove(keyf); return false}
 	key := strings.builder_make(context.temp_allocator)
 	fmt.sbprintf(&key, "translation 1 hd %v\n", settings.hd_on)
-	tl_cache_key(&key)
+	if on {tl_cache_key(&key)}
+	for _, f in kz {
+		fi, err := os.stat(f, context.temp_allocator)
+		if err != nil {fmt.sbprintf(&key, "kaizo %s -\n", f)} else {fmt.sbprintf(&key, "kaizo %s %d %d\n", f, fi.size, time.to_unix_nanoseconds(fi.modification_time))}
+	}
 	for r in ([2]string{"a", "v"}) {
-		for rel in ([2]string{fmt.tprintf("sys/filelist2%s.win32.bin", r), fmt.tprintf("sys/white_img2%s.win32.bin", r)}) {
+		for la in kz_archives(r) {for rel in la {
+			if len(kz) == 0 && !strings.contains(rel, "2") {continue} // (translations: the white_img2 archives' lists alone)
 			p := tl_game_file(rel)
 			fi, err := os.stat(p, context.temp_allocator)
 			if err != nil {fmt.sbprintf(&key, "%s -\n", p)} else {fmt.sbprintf(&key, "%s %d %d\n", p, fi.size, time.to_unix_nanoseconds(fi.modification_time))}
-		}
+		}}
 	}
 	if old, err := os.read_entire_file(keyf, context.temp_allocator); err == nil && string(old) == strings.to_string(key) && file_exists(manifest) {return true}
 	_ = os.remove(manifest)
 	_ = os.remove(keyf)
-	tl, ok := tl_load(log)
-	if !ok {return false}
+	tl: Tl_Text
+	if on {
+		ok: bool
+		tl, ok = tl_load(log)
+		if !ok {return false}
+	}
 	m := strings.builder_make(context.temp_allocator)
 	for r in ([2]string{"a", "v"}) {
-		list_rel, arc_rel := fmt.tprintf("sys/filelist2%s.win32.bin", r), fmt.tprintf("sys/white_img2%s.win32.bin", r)
-		if !file_exists(tl_game_file(list_rel)) || !file_exists(tl_game_file(arc_rel)) {continue}
-		if !tl_archive(log, &m, &tl, dir, list_rel, arc_rel) {return false}
+		for la in kz_archives(r) {
+			list_rel, arc_rel := la[0], la[1]
+			text := on && list_rel == fmt.tprintf("sys/filelist2%s.win32.bin", r) // (the text: the white_img2 archives')
+			if !text && len(kz) == 0 {continue}
+			if !file_exists(tl_game_file(list_rel)) || !file_exists(tl_game_file(arc_rel)) {continue}
+			if !tl_archive(log, &m, &tl, dir, list_rel, arc_rel, text, kz) {return false}
+		}
 	}
 	if strings.builder_len(m) == 0 {return false}
 	if !make_dirs(dir) || os.write_entire_file(manifest, m.buf[:]) != nil {fmt.sbprintf(log, "translation: cannot write in %s\n", dir); return false}
@@ -111,7 +124,7 @@ tl_make :: proc(log: ^strings.Builder) -> bool {
 
 // one archive's list and .xrcext (as AlbaRecomp's megapatch.odin mp_archive)
 @(private = "file")
-tl_archive :: proc(log, m: ^strings.Builder, tl: ^Tl_Text, dir, list_rel, arc_rel: string) -> bool {
+tl_archive :: proc(log, m: ^strings.Builder, tl: ^Tl_Text, dir, list_rel, arc_rel: string, text: bool, kz: map[string]string) -> bool {
 	l, why := tl_list(list_rel)
 	if why != "" {fmt.sbprintf(log, "translation: %s\n", why); return false}
 	ap := tl_game_file(arc_rel)
@@ -126,7 +139,16 @@ tl_archive :: proc(log, m: ^strings.Builder, tl: ^Tl_Text, dir, list_rel, arc_re
 	n := 0
 	for &e in l.entries {
 		data: []u8
-		if src, has := tl.files[e.path]; has {
+		if kzf, has_kz := kz[e.path]; has_kz { 	// (Kaizo's tables: kaizo.odin)
+			old, dok := tl_entry(f, e)
+			if !dok {fmt.sbprintf(log, "Kaizo: cannot read %s from %s\n", e.path, arc_rel); return false}
+			t, terr := os.read_entire_file(kzf, context.temp_allocator)
+			if terr != nil {fmt.sbprintf(log, "Kaizo: cannot read %s\n", kzf); return false}
+			if !kz_apply(e.path, string(t), old, log) {return false}
+			data = old
+		} else if !text {
+			continue
+		} else if src, has := tl.files[e.path]; has {
 			d, rerr := os.read_entire_file(src, context.temp_allocator)
 			if rerr != nil {fmt.sbprintf(log, "translation: cannot read %s\n", src); return false}
 			data = d
@@ -156,7 +178,7 @@ tl_archive :: proc(log, m: ^strings.Builder, tl: ^Tl_Text, dir, list_rel, arc_re
 		return false
 	}
 	fmt.sbprintf(m, "%s %s %d\n", list_rel, arc_rel, base)
-	fmt.sbprintf(log, "translation %s: %d files in %s\n", tl.pack.name, n, arc_rel)
+	if text {fmt.sbprintf(log, "translation %s: %d files in %s\n", tl.pack.name, n, arc_rel)} else {fmt.sbprintf(log, "Kaizo: %d tables in %s\n", n, arc_rel)}
 	return true
 }
 
@@ -166,4 +188,5 @@ tl_cfg_line :: proc(b: ^strings.Builder) {
 	ok := tl_make(&log)
 	if strings.builder_len(log) > 0 {fmt.eprint(strings.to_string(log))}
 	if ok {fmt.sbprintf(b, "XRC_MOD_DIR=%s\n", tl_mods_dir())}
+	when KAIZO_DEV {if kz_active() {fmt.sbprintf(b, "XRC_KAIZO_MODE=1\n")}} // (Kaizo, dev launchers: the runtime's gating -- kaizo.odin)
 }

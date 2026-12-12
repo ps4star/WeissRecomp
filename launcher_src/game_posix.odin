@@ -6,6 +6,24 @@ import "core:strings"
 import "core:sync"
 import "core:thread"
 
+// the game started and waited for (RecompLauncher's Play: recomplauncher.odin): its exit code
+run_game_wait :: proc(exe, dir: string) -> (code: int, ok: bool) {
+	env: []string // (an AppImage without FUSE unpacks itself first, as start_game's)
+	if strings.has_suffix(exe, ".AppImage") && !os.exists("/dev/fuse") {
+		if cur, eerr := os.environ(context.temp_allocator); eerr == nil {
+			e := make([dynamic]string, context.temp_allocator)
+			append(&e, ..cur)
+			append(&e, "APPIMAGE_EXTRACT_AND_RUN=1")
+			env = e[:]
+		}
+	}
+	p, err := os.process_start({command = {exe}, working_dir = dir, env = env})
+	if err != nil {return 0, false}
+	st, werr := os.process_wait(p)
+	if werr != nil {return 1, true}
+	return st.exit_code, true
+}
+
 // Starts the built game in its folder (its output: the launcher's); game_running until it ends.
 start_game :: proc(exe, dir: string) -> bool {
 	// (an AppImage opens itself through FUSE; without it, APPIMAGE_EXTRACT_AND_RUN has it unpack itself to /tmp first)

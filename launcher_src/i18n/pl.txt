@@ -1165,3 +1165,1099 @@ NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at 
 	NVIDIA DLSS 4.0 (jego pierwszy model transformer, lżejszy dla GPU RTX 20 i 30) w natywnej rozdzielczości; te same pliki co DLSS 4.5
 it makes Windows Store (UWP) apps, not desktop programs: choose x86_64-w64-mingw32-clang.exe in the same folder
 	tworzy aplikacje Windows Store (UWP), a nie programy desktopowe: wybierz x86_64-w64-mingw32-clang.exe w tym samym folderze
+%s, packed by mksquashfs
+	%s, spakowane przez mksquashfs
+%s cannot be used: %s.
+	Nie można użyć %s: %s.
+%s system files: %s (%d files changed)
+	Pliki systemowe %s: %s (zmienione pliki: %d)
+FSR 4: AMD FidelityFX SDK %s DLLs in %s (AMD's license: license.md there)
+	FSR 4: biblioteki DLL AMD FidelityFX SDK %s w %s (licencja AMD: plik license.md w tym folderze)
+FSR 4: AMD's files could not be fetched: FSR 3.1 instead -- Build again to retry.
+	FSR 4: nie udało się pobrać plików AMD: zamiast tego FSR 3.1 -- zbuduj ponownie, aby spróbować jeszcze raz.
+DLSS: not in this build: %s (TAA instead).
+	DLSS: brak w tej kompilacji: %s (zamiast niego TAA).
+DLSS: not in this build (TAA instead): NVIDIA's files could not be fetched -- Build again to retry.
+	DLSS: brak w tej kompilacji (zamiast niego TAA): nie udało się pobrać plików NVIDIA -- zbuduj ponownie, aby spróbować jeszcze raz.
+DLSS: NVIDIA DLSS %s in this build (NVIDIA's license: %s)
+	DLSS: NVIDIA DLSS %s w tej kompilacji (licencja NVIDIA: %s)
+%s does not compile:
+	%s nie kompiluje się:
+Cannot write %s (%s): the link needs it. Is the disk full, or the folder blocked by an antivirus?
+	Nie można zapisać %s (%s): dowiązanie go wymaga. Czy dysk jest pełny albo folder blokuje antywirus?
+Cleared the cache (%d items deleted; the saves, settings, imported Button Icons / Hard Mode files and the Android key stay).
+	Wyczyszczono cache (usunięto elementów: %d; zapisy, ustawienia, zaimportowane pliki ikon przycisków / trybu trudnego i klucz Androida zostają).
+Cleared the cache (%d items deleted; the saves, imported Button Icons / Hard Mode files and the Android key stay).
+	Wyczyszczono cache (usunięto elementów: %d; zapisy, zaimportowane pliki ikon przycisków / trybu trudnego i klucz Androida zostają).
+%s's system.win32.%s is %d bytes, not %d: not the version this launcher knows (v2.0). Get it with Get.
+	W %s plik system.win32.%s ma %d bajtów, a nie %d: to nie jest wersja znana temu launcherowi (v2.0). Pobierz ją przyciskiem Pobierz.
+Cannot unpack %s from the ZIP: %s.
+	Nie można rozpakować %s z ZIP: %s.
+system.win32.%s does not hold button icons where the launcher expects them.
+	system.win32.%s nie zawiera ikon przycisków tam, gdzie launcher ich oczekuje.
+%s: the %s icons
+	%s: ikony %s
+Better Button Icons imported into %s. It is On: with no controller the game shows the keyboard's keys, with a PlayStation controller its buttons, with any other the Xbox 360 ones.
+	Zaimportowano lepsze ikony przycisków do %s. Są włączone: bez kontrolera gra pokazuje klawisze klawiatury, z kontrolerem PlayStation jego przyciski, z każdym innym przyciski Xbox 360.
+Cross-Compile Settings
+	Ustawienia kompilacji skrośnej
+Beside the launcher: %s
+	Obok launchera: %s
+Chosen: %s
+	Wybrano: %s
+From an earlier version: %s (Change... moves it)
+	Z wcześniejszej wersji: %s (Zmień... go przenosi)
+The launcher's folder cannot be written, so: %s
+	Nie można zapisywać w folderze launchera, więc: %s
+RecompLauncher's: %s
+	Z RecompLaunchera: %s
+Move Data Folder
+	Przenieś folder danych
+Cannot read %s (%s).
+	Nie można odczytać %s (%s).
+Cannot make the link %s again (-> %s): skipped.
+	Nie można ponownie utworzyć dowiązania %s (-> %s): pominięto.
+Cannot copy %s to %s (%s).
+	Nie można skopiować %s do %s (%s).
+Copying: %.1f of %.1f GB
+	Kopiowanie: %.1f z %.1f GB
+The data folder could not be moved.
+	Nie udało się przenieść folderu danych.
+Close the game first: it uses the data folder (its saves).
+	Najpierw zamknij grę: używa folderu danych (swoich zapisów).
+RecompLauncher chooses this folder: change it there.
+	Ten folder wybiera RecompLauncher: zmień go tam.
+The data folder is already %s.
+	Folder danych to już %s.
+Nothing to move
+	Nic do przeniesienia
+%s is inside the data folder itself: choose a folder outside %s.
+	%s znajduje się w samym folderze danych: wybierz folder poza %s.
+%s is not empty: choose an empty folder, or one to put a new %s folder in.
+	%s nie jest pusty: wybierz pusty folder albo taki, w którym ma powstać nowy folder %s.
+Cannot write in %s (no permission there?).
+	Nie można zapisywać w %s (brak uprawnień?).
+Moving the data folder (%d files, %.1f GB) from %s to %s.
+	Przenoszenie folderu danych (pliki: %d, %.1f GB) z %s do %s.
+Moved (renamed).
+	Przeniesiono (zmiana nazwy).
+The data folder stays at %s.
+	Folder danych pozostaje w %s.
+Cancelled: the data folder stays at %s.
+	Anulowano: folder danych pozostaje w %s.
+The copy does not match (%d files, %d bytes; the folder has %d, %d): the data folder stays at %s.
+	Kopia się nie zgadza (pliki: %d, bajty: %d; folder ma %d, %d): folder danych pozostaje w %s.
+Copied %d files (%.1f GB) and checked them.
+	Skopiowano pliki: %d (%.1f GB) i sprawdzono je.
+Could not write %s beside the launcher (or in %s): the launcher would not find the new folder. Moving back.
+	Nie można zapisać %s obok launchera (ani w %s): launcher nie znalazłby nowego folderu. Przenoszenie z powrotem.
+%d settings that named files in it now name the new place.
+	Ustawienia wskazujące pliki w nim (%d) wskazują teraz nowe miejsce.
+%s rewritten: the game finds its saves and imports in the new place.
+	Przepisano %s: gra znajdzie swoje zapisy i importy w nowym miejscu.
+Could not rewrite %s: Build once to update it.
+	Nie można przepisać %s: zbuduj raz, aby go zaktualizować.
+The old folder %s could not be deleted entirely (a file in use?): delete it yourself once the game runs fine. The launcher uses the new one.
+	Nie udało się całkowicie usunąć starego folderu %s (plik w użyciu?): usuń go samodzielnie, gdy gra będzie działać poprawnie. Launcher używa nowego.
+The old folder %s is deleted.
+	Usunięto stary folder %s.
+The data folder is now %s.
+	Folder danych to teraz %s.
+Data folder moved
+	Przeniesiono folder danych
+%s: GCC (the game is built with Clang here)
+	%s: GCC (tutaj gra jest budowana z Clang)
+%s (it has no H.264 encoder: it cannot convert the movies)
+	%s (brak kodera H.264: nie może konwertować filmów)
+Running: %s
+	Uruchamianie: %s
+(it asks for administrator permission first: answer that prompt -- it may be behind this window)
+	(najpierw pojawi się prośba o uprawnienia administratora: odpowiedz na nią -- może być schowana za tym oknem)
+(this can take several minutes: the download is large. Cancel stops it.)
+	(to może potrwać kilka minut: pobieranie jest duże. Anuluj je przerywa.)
+Administrator permission was not given, so nothing was installed.
+	Nie przyznano uprawnień administratora, więc nic nie zostało zainstalowane.
+%s could not be started.
+	Nie można uruchomić %s.
+The install failed: %s
+	Instalacja nie powiodła się: %s
+It is already installed: looking for it again.
+	Jest już zainstalowany: ponowne wyszukiwanie.
+It is there anyway: found it.
+	I tak jest na miejscu: znaleziono go.
+The install finished, but the launcher still cannot find a working %s.
+	Instalacja zakończyła się, ale launcher nadal nie znajduje działającego programu: %s.
+%s It found: %s
+	%s Znaleziono: %s
+(this winget is older: trying again without --disable-interactivity)
+	(ten winget jest starszy: ponowna próba bez --disable-interactivity)
+%s did not finish in time and was stopped (no internet connection, a very slow download, or it waited for something). Try again, or install it yourself.
+	%s: nie zakończono na czas, zatrzymano (brak połączenia z internetem, bardzo wolne pobieranie albo oczekiwanie na coś). Spróbuj ponownie albo zainstaluj samodzielnie.
+The disk is full: free some space (the compiler needs about 1 GB), then try again.
+	Dysk jest pełny: zwolnij trochę miejsca (kompilator potrzebuje ok. 1 GB), a potem spróbuj ponownie.
+The download failed: no internet connection, or a firewall, proxy or antivirus blocked it. Check the connection, then try again.
+	Pobieranie nie powiodło się: brak połączenia z internetem albo zablokowała je zapora, serwer proxy lub antywirus. Sprawdź połączenie, a potem spróbuj ponownie.
+winget could not download LLVM-MinGW (no internet connection, or a firewall, proxy or antivirus blocked it). Try again, or install it yourself.
+	winget nie zdołał pobrać LLVM-MinGW (brak połączenia z internetem albo zablokowała je zapora, serwer proxy lub antywirus). Spróbuj ponownie albo zainstaluj go samodzielnie.
+The downloaded file was damaged or changed on the way (its checksum is wrong) -- often an antivirus or proxy. Try again, or install it yourself.
+	Pobrany plik został uszkodzony lub zmieniony po drodze (jego suma kontrolna się nie zgadza) -- często przez antywirus lub proxy. Spróbuj ponownie albo zainstaluj go samodzielnie.
+winget could not find the LLVM-MinGW package. Its package list may be out of date: in a terminal run  winget source update  then try again, or install it yourself.
+	winget nie znalazł pakietu LLVM-MinGW. Jego lista pakietów może być nieaktualna: w terminalu uruchom  winget source update , a potem spróbuj ponownie albo zainstaluj go samodzielnie.
+winget's package sources are missing or broken. In a terminal run  winget source reset --force  (as administrator), then try again, or install it yourself.
+	Brak źródeł pakietów winget lub są uszkodzone. W terminalu uruchom  winget source reset --force  (jako administrator), a potem spróbuj ponownie albo zainstaluj go samodzielnie.
+winget found no LLVM-MinGW download for this computer. Install it yourself.
+	winget nie znalazł LLVM-MinGW do pobrania dla tego komputera. Zainstaluj go samodzielnie.
+The install was interrupted.
+	Instalacja została przerwana.
+winget failed (code 0x%08X). Updating App Installer from the Microsoft Store often fixes winget; or install LLVM-MinGW yourself.
+	winget zawiódł (kod 0x%08X). Aktualizacja Instalatora aplikacji ze sklepu Microsoft Store często naprawia winget; możesz też zainstalować LLVM-MinGW samodzielnie.
+Access was denied while installing (an antivirus, or a folder the account cannot write). Install it yourself.
+	Podczas instalacji odmówiono dostępu (antywirus albo folder, w którym konto nie może zapisywać). Zainstaluj go samodzielnie.
+winget failed (code 0x%08X: see the log above for what it said). Install it yourself.
+	winget zawiódł (kod 0x%08X: jego komunikat jest w dzienniku powyżej). Zainstaluj go samodzielnie.
+%s could not run (%s).
+	Nie można uruchomić %s (%s).
+Administrator permission was not given (the password prompt was cancelled or the password was wrong), so nothing was installed.
+	Nie przyznano uprawnień administratora (okno hasła anulowano lub hasło było błędne), więc nic nie zostało zainstalowane.
+Another program is installing software right now (Software Updater, Discover, or automatic updates) and holds the package manager's lock. Wait for it to finish (or restart the computer), then try again.
+	Inny program właśnie instaluje oprogramowanie (Software Updater, Discover lub automatyczne aktualizacje) i trzyma blokadę menedżera pakietów. Poczekaj, aż skończy (albo uruchom komputer ponownie), a potem spróbuj ponownie.
+An earlier install was interrupted. In a terminal run  sudo dpkg --configure -a  then try again.
+	Wcześniejsza instalacja została przerwana. W terminalu uruchom  sudo dpkg --configure -a , a potem spróbuj ponownie.
+The package manager does not know the package (its package lists are old, or a needed repository -- e.g. universe on Ubuntu -- is off). Enable it, run  sudo apt update , then try again.
+	Menedżer pakietów nie zna tego pakietu (jego listy pakietów są stare albo potrzebne repozytorium -- np. universe w Ubuntu -- jest wyłączone). Włącz je, uruchom  sudo apt update , a potem spróbuj ponownie.
+pacman's database is locked: another pacman is running, or an earlier one left /var/lib/pacman/db.lck behind. Wait for it (or remove that file if nothing is installing), then try again.
+	Baza danych pacmana jest zablokowana: działa inny pacman albo wcześniejszy zostawił /var/lib/pacman/db.lck. Poczekaj na niego (lub usuń ten plik, jeśli nic się nie instaluje), a potem spróbuj ponownie.
+The packages' signatures could not be checked (pacman's keyring is out of date). In a terminal run  sudo pacman -Sy archlinux-keyring  then try again.
+	Nie udało się sprawdzić podpisów pakietów (keyring pacmana jest nieaktualny). W terminalu uruchom  sudo pacman -Sy archlinux-keyring , a potem spróbuj ponownie.
+The system's files are read-only (SteamOS: steamos-readonly). Install it yourself in Desktop Mode's Konsole.
+	Pliki systemowe są tylko do odczytu (SteamOS: steamos-readonly). Zainstaluj go samodzielnie w programie Konsole w trybie pulpitu.
+%s ended with code %d. What it printed is in the log above.
+	%s: zakończono z kodem %d. Wypisane komunikaty są w dzienniku powyżej.
+Contents
+	Zawartość
+the launcher's Wine needs Rosetta 2 (Apple's, for Intel programs), which is not installed
+	Wine launchera wymaga Rosetty 2 (od Apple, dla programów na procesory Intel), która nie jest zainstalowana
+Install Rosetta 2
+	Zainstaluj Rosettę 2
+DLSS is for Windows and Linux on x86-64
+	DLSS jest dla Windows i Linuksa na x86-64
+DLSS is for the game built for this computer only
+	DLSS jest tylko dla gry zbudowanej na ten komputer
+it needs LLVM's linker (lld) beside Clang, and there is none
+	wymaga linkera LLVM (lld) obok Clang, a go nie ma
+DLSS: no curl on this computer to download NVIDIA's files with%s.
+	DLSS: na tym komputerze brak curl do pobrania plików NVIDIA%s.
+Downloading NVIDIA DLSS
+	Pobieranie NVIDIA DLSS
+DLSS: downloading NVIDIA's DLSS %s files (about %d MB, once) from github.com/NVIDIA/DLSS -- NVIDIA's license: %s
+	DLSS: pobieranie plików NVIDIA DLSS %s (ok. %d MB, jednorazowo) z github.com/NVIDIA/DLSS -- licencja NVIDIA: %s
+DLSS: downloading %s failed.
+	DLSS: pobieranie %s nie powiodło się.
+DLSS: %s is not the file expected (its size or SHA-256 differs): not used.
+	DLSS: %s to nie jest oczekiwany plik (różni się rozmiar lub SHA-256): nie zostanie użyty.
+DLSS: cannot write %s.
+	DLSS: nie można zapisać %s.
+DLSS: cannot read %s.
+	DLSS: nie można odczytać %s.
+Game speed: 1x to 8x in steps of 0.25x (F1 opens the menu, F1 again picks the slider, Left / Right change it)
+	Prędkość gry: od 1x do 8x co 0,25x (F1 otwiera menu, ponowne F1 wybiera suwak, Lewo / Prawo go zmieniają)
+Time Hack
+	Manipulacja czasem
+In the F1 menu: the Doomsday clock's speed, 0x to 4x in steps of 0.25x; 0x stops it with no Chronostasis effect
+	W menu F1: prędkość zegara Doomsday, od 0x do 4x co 0,25x; 0x zatrzymuje go bez efektu Chronostasis
+Max stats on / off: Lightning's HP, Strength and Magic at the game's caps; your own come back when off
+	Maksymalne statystyki wł. / wył.: HP, Siła i Magia Lightning na limitach gry; po wyłączeniu wracają Twoje własne
+Max gil on / off: 999,999,999 gil; your own gil comes back when off
+	Maksymalny gil wł. / wył.: 999 999 999 gil; po wyłączeniu wraca Twój własny gil
+One-hit kills on / off
+	Zabijanie jednym ciosem wł. / wył.
+Max EP on / off: EP always full, abilities cost nothing; your own EP comes back when off
+	Maksymalne EP wł. / wył.: EP zawsze pełne, zdolności nic nie kosztują; po wyłączeniu wracają Twoje własne EP
+Quest rewards: the stat bonuses quests give (HP, Strength, Magic, ATB, EP) 1x, 2x, 4x, 8x, then back to 1x
+	Nagrody za zadania: premie do statystyk z zadań (HP, Siła, Magia, ATB, EP) 1x, 2x, 4x, 8x, potem znowu 1x
+Invincible on / off: Lightning takes no damage in battle
+	Nieśmiertelność wł. / wył.: Lightning nie otrzymuje obrażeń w walce
+The Translation's below
+	Tłumaczenie: ustawienie poniżej
+Translation:
+	Tłumaczenie:
+%d .dat files
+	Pliki .dat: %d
+Folders with save files (.dat) for the game to take in too; the newest copy of each save wins
+	Foldery z plikami zapisu (.dat), które gra również wczyta; wygrywa najnowsza kopia każdego zapisu
+Boosters
+	Wzmocnienia
+Boosters:
+	Wzmocnienia:
+In the game these keys turn each one on and off (all start off; the state shows at the top left; saves keep your real values):
+	W grze te klawisze włączają i wyłączają każdą z funkcji (na starcie wszystkie są wyłączone; stan widać w lewym górnym rogu; zapisy zachowują Twoje prawdziwe wartości):
+Off: F2-F4 and F8-F10 do what the game makes them do
+	Wył.: F2-F4 i F8-F10 działają tak, jak przewiduje gra
+not an encrypted file list
+	to nie jest zaszyfrowana lista plików
+a damaged file list (its size)
+	uszkodzona lista plików (jej rozmiar)
+a file list that does not decrypt (another game version?)
+	lista plików, której nie da się odszyfrować (inna wersja gry?)
+a damaged file list
+	uszkodzona lista plików
+a damaged file list (its header)
+	uszkodzona lista plików (jej nagłówek)
+a damaged file list (its chunk table)
+	uszkodzona lista plików (jej tablica fragmentów)
+a damaged file list (a chunk)
+	uszkodzona lista plików (fragment)
+a damaged file list (a chunk does not decompress)
+	uszkodzona lista plików (fragment się nie dekompresuje)
+a damaged file list (an entry)
+	uszkodzona lista plików (wpis)
+a damaged file list (entry '%s')
+	uszkodzona lista plików (wpis '%s')
+a file list chunk would be too big
+	fragment listy plików byłby zbyt duży
+Choose a mod's archive (a translation's .zip)
+	Wybierz archiwum moda (.zip tłumaczenia)
+Choose a folder for the game's text (Export Text: a translation pack to start from)
+	Wybierz folder na tekst gry (Eksportuj tekst: punkt wyjścia dla pakietu tłumaczenia)
+Choose where the launcher's data folder goes (an empty folder, or one to make it in)
+	Wybierz miejsce na folder danych launchera (pusty folder albo taki, w którym ma go utworzyć)
+%d .dat file%s in this folder.
+	Pliki .dat w tym folderze: %d%s.
+FSR 4: AMD's files could not be fetched: FSR 3.1 instead -- pick FSR 4 again to retry.
+	FSR 4: nie udało się pobrać plików AMD: zamiast tego FSR 3.1 -- wybierz ponownie FSR 4, aby spróbować jeszcze raz.
+FSR 4: no curl on this computer to download AMD's files with.
+	FSR 4: na tym komputerze brak curl do pobrania plików AMD.
+FSR 4: downloading AMD's FidelityFX SDK %s Vulkan DLLs (about 36 MB, once) from github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK -- AMD's license: %s
+	FSR 4: pobieranie bibliotek DLL Vulkan z AMD FidelityFX SDK %s (ok. 36 MB, jednorazowo) z github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK -- licencja AMD: %s
+FSR 4: downloading %s failed.
+	FSR 4: pobieranie %s nie powiodło się.
+FSR 4: %s is not the file expected (its size or SHA-256 differs): not used.
+	FSR 4: %s to nie jest oczekiwany plik (różni się rozmiar lub SHA-256): nie zostanie użyty.
+FSR 4: cannot write %s.
+	FSR 4: nie można zapisać %s.
+a different version of the game or a modified copy, SHA-256 %s…. This launcher needs the Steam release's own %s: in Steam, Properties > Installed Files > Verify integrity of game files
+	inna wersja gry lub zmodyfikowana kopia, SHA-256 %s…. Ten launcher potrzebuje oryginalnego %s z wydania Steam: w Steam Właściwości > Zainstalowane pliki > Zweryfikuj spójność plików gry
+%s could not start: %s
+	Nie można uruchomić %s: %s
+This Mac/PC's graphics driver (Vulkan; on macOS MoltenVK) refused what the launcher needs. Please report it with this text (also in %s).
+	Sterownik grafiki tego Maca/PC (Vulkan; w macOS MoltenVK) odrzucił to, czego potrzebuje launcher. Zgłoś to, dołączając ten tekst (jest też w %s).
+cannot unpack
+	nie można rozpakować
+unknown error
+	nieznany błąd
+Unpacking the ZIP
+	Rozpakowywanie ZIP
+%s: %d of %d files (%.1f of %.1f GB)
+	%s: %d z %d plików (%.1f z %.1f GB)
+the ZIP ends early (at %d of the %d bytes needed): it is not whole -- download it again
+	ZIP kończy się przedwcześnie (na %d z %d potrzebnych bajtów): jest niekompletny -- pobierz go ponownie
+the ZIP cannot be read at byte %d (%v): is the disk or drive it is on still there?
+	nie można odczytać ZIP w bajcie %d (%v): czy dysk lub napęd, na którym się znajduje, jest nadal podłączony?
+cannot make the folder %s
+	nie można utworzyć folderu %s
+cannot write %s (%v)
+	nie można zapisać %s (%v)
+cannot write %s (%v): is the disk full?
+	nie można zapisać %s (%v): czy dysk jest pełny?
+its contents do not match the ZIP's checksum: the ZIP is damaged -- download it again
+	jego zawartość nie zgadza się z sumą kontrolną ZIP: ZIP jest uszkodzony -- pobierz go ponownie
+cannot rename %s (%v)
+	nie można zmienić nazwy %s (%v)
+it is compressed in a way this launcher does not read (method %d): make the ZIP again with plain ZIP compression
+	jest skompresowany metodą, której ten launcher nie odczytuje (metoda %d): utwórz ZIP ponownie ze zwykłą kompresją ZIP
+the ZIP is damaged where this file starts -- download it again
+	ZIP jest uszkodzony w miejscu, gdzie zaczyna się ten plik -- pobierz go ponownie
+it is too big to unpack compressed (%d MB): make the ZIP again storing the big files uncompressed
+	jest za duży, by rozpakować go skompresowanego (%d MB): utwórz ZIP ponownie, zapisując duże pliki bez kompresji
+it cannot be decompressed: the ZIP is damaged -- download it again
+	nie można go zdekompresować: ZIP jest uszkodzony -- pobierz go ponownie
+the ZIP's sizes for it do not agree: the ZIP is damaged -- download it again
+	rozmiary tego pliku w ZIP się nie zgadzają: ZIP jest uszkodzony -- pobierz go ponownie
+%s(exit %d)
+	%s(kod wyjścia %d)
+%s is not a ZIP file (or it is damaged).
+	%s nie jest plikiem ZIP (lub jest uszkodzony).
+%s is not the FF XIII HD Project's ZIP (it has no %s). Get it with Get, from %s.
+	%s nie jest plikiem ZIP z FF XIII HD Project (brak w nim %s). Pobierz go przyciskiem Pobierz, z %s.
+Not enough room: the import needs about %.0f GB free on the disk of %s while it runs, and there are %.1f GB. Free some space and Import again.
+	Za mało miejsca: import wymaga w trakcie ok. %.0f GB wolnego miejsca na dysku %s, a jest %.1f GB. Zwolnij trochę miejsca i zaimportuj ponownie.
+The files unpacked from the ZIP were kept in %s: the next Import goes on from them (delete that folder to free the space).
+	Pliki rozpakowane z ZIP zachowano w %s: następny import będzie od nich kontynuowany (usuń ten folder, aby zwolnić miejsce).
+The ZIP has a file outside its folder (%s): not the mod's ZIP.
+	ZIP zawiera plik spoza swojego folderu (%s): to nie jest ZIP moda.
+Unpacked the ZIP: %d files (%.1f GB)
+	Rozpakowano ZIP: pliki: %d (%.1f GB)
+Unpacked the ZIP: %d files.
+	Rozpakowano ZIP: pliki: %d.
+%d of the ZIP's %d files were already unpacked (an earlier import's): kept.
+	%d z %d plików ZIP było już rozpakowanych (przez wcześniejszy import): zachowano je.
+ZIP: %d files, %d unpacked before
+	ZIP: pliki: %d, wcześniej rozpakowane: %d
+Checking that the mod's tools run%s
+	Sprawdzanie, czy narzędzia moda działają%s
+What it said: %s
+	Komunikat: %s
+%.1f GB freed
+	Zwolniono %.1f GB
+%d of the game's original archives that the HD Project's copies replace are deleted%s, freeing %.1f GB. The game then uses the HD textures only (HD Textures stays On), and the original game cannot start without them. To get them back, verify the game's files in Steam (Properties > Installed Files > Verify integrity of game files).
+	Oryginalne archiwa gry, które zastępują kopie z HD Project, zostaną usunięte: %d%s; zwolni to %.1f GB. Gra będzie wtedy używać wyłącznie tekstur HD (Tekstury HD pozostają Wł.), a oryginalna gra bez nich się nie uruchomi. Aby je odzyskać, zweryfikuj pliki gry w Steam (Właściwości > Zainstalowane pliki > Zweryfikuj spójność plików gry).
+%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged).
+	%s to archiwum RAR, którego ten launcher nie potrafi odczytać (zaszyfrowane, wieloczęściowe lub uszkodzone).
+%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and make a ZIP of it, or get the mod again.
+	%s to stare archiwum RAR (RAR 4): rozpakuj je programem 7-Zip lub WinRAR i utwórz z tego ZIP albo pobierz moda ponownie.
+%s is not the HD Fonts and GUI mod (it has no hd_textures/hash_database.txt). Get it with Get, from %s.
+	%s nie jest modem HD Fonts and GUI (brak w nim hd_textures/hash_database.txt). Pobierz go przyciskiem Pobierz, z %s.
+Not enough room: the textures need about %.1f GB free on the disk of %s, and there are %.1f GB.
+	Za mało miejsca: tekstury wymagają ok. %.1f GB wolnego miejsca na dysku %s, a jest %.1f GB.
+The files unpacked so far were kept in %s: the next Import goes on from them.
+	Dotąd rozpakowane pliki zachowano w %s: następny import będzie od nich kontynuowany.
+Unpacking
+	Rozpakowywanie
+Cannot write %s: %s.
+	Nie można zapisać %s: %s.
+Unpacked %d files (%.1f GB)
+	Rozpakowano pliki: %d (%.1f GB)
+%d of the %d files were already unpacked (an earlier import's): kept.
+	%d z %d plików było już rozpakowanych (przez wcześniejszy import): zachowano je.
+Cannot read %s: %v
+	Nie można odczytać %s: %v
+Could not delete %s (is the game running?).
+	Nie udało się usunąć %s (czy gra działa?).
+Uninstall stopped: Uninstall again to delete the rest.
+	Odinstalowywanie przerwane: odinstaluj ponownie, aby usunąć resztę.
+Deleted the HD Project's files in %s (its HD Fonts & GUI textures kept)
+	Usunięto pliki HD Project w %s (tekstury HD Fonts & GUI zachowano)
+Left:
+	Pozostało:
+Deleted:
+	Usunięto:
+High Quality
+	Wysoka jakość
+Costume Weapons
+	Broń w kostiumach
+High Quality, Normal Hair
+	Wysoka jakość, normalne włosy
+Ultimate, Normal Hair
+	Ultimate, normalne włosy
+Bandaged (Estheim Residence)
+	Zabandażowany (rezydencja Estheimów)
+Bare Chest
+	Nagi tors
+Fang's Ragnarok
+	Ragnarok (Fang)
+Deportee Robe
+	Szata deportowanego
+, weapon hidden
+	, broń ukryta
+, weapon shown
+	, broń widoczna
+Importing %s
+	Importowanie %s
+Unpacking %s
+	Rozpakowywanie %s
+%s has no Data/%s: not the HD Models+ version this launcher knows (4.1.7).
+	W %s brak Data/%s: to nie jest wersja HD Models+ znana temu launcherowi (4.1.7).
+%s has no SupportFiles/FF XIII HD Models.exe.
+	W %s brak SupportFiles/FF XIII HD Models.exe.
+HD Models+ imported. Pick each character's model on Features & Mods, then Apply HD Models.
+	Zaimportowano HD Models+. Wybierz model każdej postaci na karcie Funkcje i mody, a potem kliknij Zastosuj HD Models.
+HD Models+ imported
+	Zaimportowano HD Models+
+Import HD Models+'s ZIP first.
+	Najpierw zaimportuj ZIP HD Models+.
+Copying the mod's files
+	Kopiowanie plików moda
+Reading the game's models
+	Odczytywanie modeli gry
+Cannot read the game's weiss_data/sys/filelist_scr%s.win32.bin.
+	Nie można odczytać pliku gry weiss_data/sys/filelist_scr%s.win32.bin.
+Cannot open the game's white_scr%s.win32.bin.
+	Nie można otworzyć pliku gry white_scr%s.win32.bin.
+Cannot read %s from the game's white_scr%s.
+	Nie można odczytać %s z pliku gry white_scr%s.
+Reading the game's models (%d)
+	Odczytywanie modeli gry (%d)
+The game's %s is not the original one (another mod's model, put into the game's files?). HD Models+ starts from the original models: restore the game's files (Steam: Verify integrity of game files) and Apply again.
+	Plik gry %s nie jest oryginalny (model innego moda wstawiony do plików gry?). HD Models+ zaczyna od oryginalnych modeli: przywróć pliki gry (Steam: „Zweryfikuj spójność plików gry”) i zastosuj ponownie.
+The models tool is a Windows program: install Wine (Home tab: Check) and Apply again.
+	Narzędzie modeli to program dla Windows: zainstaluj Wine (karta Start: Sprawdź) i zastosuj ponownie.
+The mod's Data/%s is missing: import its ZIP again.
+	Brak pliku moda Data/%s: zaimportuj ponownie jego ZIP.
+The models tool could not make %s's %s model (Data\%s: exit %d). Log: %s
+	Narzędzie modeli nie zdołało utworzyć dla postaci %s modelu %s (Data\%s: kod wyjścia %d). Dziennik: %s
+The models tool made no %s for %s. Log: %s
+	Narzędzie modeli nie utworzyło %s dla %s. Dziennik: %s
+Every character is Original: the game's own models are used.
+	Każda postać ma ustawienie Oryginalne: używane są własne modele gry.
+HD Models+ applied to %d characters. The game uses them the next time it starts.
+	Zastosowano HD Models+ dla postaci: %d. Gra użyje ich przy następnym uruchomieniu.
+HD Models+ applied
+	Zastosowano HD Models+
+Cannot copy %s (is there room?).
+	Nie można skopiować %s (czy jest miejsce?).
+Compiler
+	Kompilator
+Optimization
+	Optymalizacja
+Debugging
+	Debugowanie
+Graphics Driver
+	Sterownik grafiki
+Button Icons
+	Ikony przycisków
+Hard Mode
+	Tryb trudny
+Console DLC
+	DLC z konsoli
+A (Cross)
+	A (Krzyżyk)
+B (Circle)
+	B (Kółko)
+X (Square)
+	X (Kwadrat)
+Y (Triangle)
+	Y (Trójkąt)
+Left Stick Click (L3)
+	Wciśnięcie lewej gałki (L3)
+Right Stick Click (R3)
+	Wciśnięcie prawej gałki (R3)
+D-Pad Up
+	Krzyżak w górę
+D-Pad Down
+	Krzyżak w dół
+D-Pad Left
+	Krzyżak w lewo
+D-Pad Right
+	Krzyżak w prawo
+Key %d
+	Klawisz %d
+Each of the game's buttons, and the button on your controller that presses it
+	Każdy przycisk gry i przycisk Twojego kontrolera, który go naciska
+Each of the game's buttons, and the button on your controller that presses it (no controller connected now)
+	Każdy przycisk gry i przycisk Twojego kontrolera, który go naciska (teraz nie podłączono kontrolera)
+Reset Controller
+	Resetuj kontroler
+The game's prompts keep showing its own buttons. Two inputs never share a button: picking one that's taken swaps them.
+	Podpowiedzi gry nadal pokazują jej własne przyciski. Dwa wejścia nigdy nie dzielą przycisku: wybranie zajętego zamienia je miejscami.
+Keys that act as other keys of the game
+	Klawisze działające jak inne klawisze gry
+acts as
+	działa jak
+Undo
+	Cofnij
+Remap a Key…
+	Zmień przypisanie klawisza…
+No keys remapped: every key is the game's own
+	Brak zmienionych klawiszy: każdy klawisz działa jak w grze
+Press a key, then the key of the game it is to act as
+	Naciśnij klawisz, a potem klawisz gry, jak który ma działać
+Press the key to change…
+	Naciśnij klawisz do zmiany…
+Now press the key of the game that %s is to act as…
+	Teraz naciśnij klawisz gry, jak który ma działać %s…
+Reset Keyboard
+	Resetuj klawiaturę
+The game's prompts keep showing its own keys. The Boosters' F-keys, F11 (fullscreen) and F12 stay where they are.
+	Podpowiedzi gry nadal pokazują jej własne klawisze. Klawisze F Wzmocnień, F11 (pełny ekran) i F12 pozostają bez zmian.
+Scan Saves
+	Skanuj zapisy
+Import Saves
+	Importuj zapisy
+Install
+	Instalacja
+Export Text
+	Eksportuj tekst
+Translation
+	Tłumaczenie
+%s written
+	Zapisano %s
+no renderer works on this computer
+	żaden renderer nie działa na tym komputerze
+its fonts could not be made (the renderer makes no textures)
+	nie udało się utworzyć jego czcionek (renderer nie tworzy tekstur)
+Input Map
+	Mapowanie sterowania
+Show the menu as icons only
+	Pokaż menu tylko jako ikony
+Show the menu with its names
+	Pokaż menu z nazwami
+Game Recompilation & Modernization Suite
+	Pakiet do rekompilacji i modernizacji gier
+Running
+	Uruchomiona
+Built; a Build Option changed since: Build to Run builds it again
+	Zbudowana; od tego czasu zmieniono opcję budowania: Zbuduj i uruchom zbuduje ją ponownie
+Built by another version of this launcher: Build it again
+	Zbudowana przez inną wersję tego launchera: zbuduj ją ponownie
+Build the game first.
+	Najpierw zbuduj grę.
+%s (asks for admin)
+	%s (wymaga uprawnień administratora)
+%s   (%d:%02d on this step)
+	%s   (%d:%02d na tym etapie)
+LIGHTNING RETURNS FINAL FANTASY XIII's cutscenes are Bink 2 videos (in the movie archives of weiss_data/movie, and maybe a few in weiss_data/zone).
+	Przerywniki LIGHTNING RETURNS FINAL FANTASY XIII to filmy Bink 2 (w archiwach filmów weiss_data/movie i może kilka w weiss_data/zone).
+Bink2: the game's own videos, played by its own Bink library (translated along with the game): nothing to convert, the original picture and sound.
+	Bink2: własne filmy gry odtwarzane przez jej własną bibliotekę Bink (przekompilowaną razem z grą): nic do konwersji, oryginalny obraz i dźwięk.
+MP4: optional. Convert Movies on the Home tab makes them, once (it uses the game's Bink library on Windows, or through Wine); FFmpeg plays them (the system's decoder on Android), which is lighter for a slow computer. Discard Movies cuts the movie archives down afterwards to free their space; those cutscenes then play only from their MP4s.
+	MP4: opcjonalne. Konwertuj filmy na karcie Start tworzy je jednorazowo (używa biblioteki Bink gry w Windows lub przez Wine); odtwarza je FFmpeg (w Androidzie systemowy dekoder), co jest lżejsze dla wolnego komputera. Usuń filmy przycina potem archiwa filmów, aby zwolnić miejsce; te przerywniki odtwarzają się wtedy tylko z MP4.
+Movie archives discarded without their MP4s: have Steam verify the game's files to get them back.
+	Archiwa filmów usunięto bez ich MP4: aby je odzyskać, każ Steam zweryfikować pliki gry.
+Saves
+	Zapisy
+Original Game's Saves:
+	Zapisy oryginalnej gry:
+Close the game first: it uses its save folder.
+	Najpierw zamknij grę: używa swojego folderu zapisów.
+Scan Saves counts the saves of the original game: Steam Cloud's and those in its own save folder. Import Saves copies them into this game's save folder; the originals are not changed. A save already here with the same name and contents is skipped; a newer one replaces this game's (kept first in a backup folder).
+	Skanuj zapisy liczy zapisy oryginalnej gry: te ze Steam Cloud i te w jej własnym folderze zapisów. Importuj zapisy kopiuje je do folderu zapisów tej gry; oryginały nie są zmieniane. Zapis, który już tu jest, o tej samej nazwie i zawartości, jest pomijany; nowszy zastępuje zapis tej gry (wcześniej zachowany w folderze kopii zapasowej).
+This Game's Saves:
+	Zapisy tej gry:
+Open Save Folder
+	Otwórz folder zapisów
+1 save, in the data folder
+	1 zapis w folderze danych
+%d saves, in the data folder
+	Zapisy w folderze danych: %d
+The only save folder the game reads and writes (in the data folder: Options > Launcher > Data Folder).
+	Jedyny folder zapisów, który gra odczytuje i zapisuje (w folderze danych: Opcje > Launcher > Folder danych).
+%d x %d (Default)
+	%d x %d (domyślnie)
+%d nits
+	%d nt
+This %s GPU, whatever the scores; no Build needed
+	Ten GPU %s, niezależnie od punktacji; budowanie niepotrzebne
+That GPU is not in this computer now: the game takes the best one
+	Tego GPU nie ma teraz w tym komputerze: gra wybiera najlepszy
+The best GPU: a dedicated one first, then the one with the most features; no Build needed
+	Najlepszy GPU: najpierw dedykowany, potem ten z największą liczbą funkcji; budowanie niepotrzebne
+%s; no Build needed
+	%s; budowanie niepotrzebne
+Music:
+	Muzyka:
+The soundtrack (and a cutscene's music and effects)
+	Ścieżka dźwiękowa (oraz muzyka i efekty przerywników)
+Sound Effects:
+	Efekty dźwiękowe:
+Effects, menus, footsteps and surroundings
+	Efekty, menu, kroki i otoczenie
+Voices:
+	Głosy:
+Speech: battle calls, field talk and cutscene dialogue
+	Mowa: okrzyki w walce, rozmowy w terenie i dialogi w przerywnikach
+Not converted
+	Nieskonwertowane
+Run Convert Movies (Home tab) for the cutscenes: LR's own Bink 2 files can't be played
+	Uruchom Konwertuj filmy (karta Start) dla przerywników: własnych plików Bink 2 z LR nie da się odtworzyć
+%d (Best)
+	%d (najlepiej)
+Data Folder:
+	Folder danych:
+Change…
+	Zmień…
+Open
+	Otwórz
+RecompLauncher chooses this folder.
+	Ten folder wybiera RecompLauncher.
+Close the game first: it uses this folder (its saves).
+	Najpierw zamknij grę: używa tego folderu (swoich zapisów).
+The launcher's own files: unpacked sources and compiled objects, tools, imported mods, and the game's saves and settings. Change… moves all of it to another folder.
+	Własne pliki launchera: rozpakowane źródła i skompilowane obiekty, narzędzia, zaimportowane mody oraz zapisy i ustawienia gry. Zmień… przenosi to wszystko do innego folderu.
+%s (Clang makes a faster game; no PGO with GCC)
+	%s (Clang tworzy szybszą grę; z GCC bez PGO)
+%d Bink movie archives (weiss_data/movie) whose cutscenes all have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.
+	Archiwa filmów Bink (weiss_data/movie), których wszystkie przerywniki mają MP4, przycięto do nagłówka (%d), zwalniając %.1f GB. Gra nadal odtwarza pliki MP4; aby odzyskać oryginały, zweryfikuj pliki gry w Steam.
+%s %d movies without an MP4 are kept whole.
+	%s Filmy bez MP4 (%d) zachowano w całości.
+2. Unzip it to a folder of your own, for example C:\llvm-mingw.
+	2. Rozpakuj go do własnego folderu, na przykład C:\llvm-mingw.
+3. Press Choose clang.exe… and pick bin\clang.exe in that folder (clang.exe, not clang++.exe).
+	3. Kliknij Wybierz clang.exe… i wskaż bin\clang.exe w tym folderze (clang.exe, nie clang++.exe).
+Open Terminal and run:  xcode-select --install  and follow Apple's installer. Or download "Command Line Tools for Xcode" from Apple's page (below; it needs an Apple account) and install it. Then press Check again.
+	Otwórz Terminal i uruchom:  xcode-select --install , a potem postępuj zgodnie z instalatorem Apple. Możesz też pobrać "Command Line Tools for Xcode" ze strony Apple (poniżej; wymaga konta Apple) i je zainstalować. Potem kliknij Sprawdź ponownie.
+Install it in a terminal, then press Check again:
+	Zainstaluj go w terminalu, a potem kliknij Sprawdź ponownie:
+Install Homebrew (brew.sh), then in Terminal:  brew install ffmpeg  -- then press Check again.
+	Zainstaluj Homebrew (brew.sh), a potem w Terminalu:  brew install ffmpeg  -- potem kliknij Sprawdź ponownie.
+Download a Windows build from the page below, unzip it, and put its bin folder on your PATH. Then press Check again.
+	Pobierz kompilację dla Windows ze strony poniżej, rozpakuj ją i dodaj jej folder bin do PATH. Potem kliknij Sprawdź ponownie.
+Install it in a terminal (e.g.  sudo apt install ffmpeg  or  sudo dnf install ffmpeg-free ), then press Check again.
+	Zainstaluj go w terminalu (np.  sudo apt install ffmpeg  lub  sudo dnf install ffmpeg-free ), a potem kliknij Sprawdź ponownie.
+Install Wine from the page below (the macOS builds), or with Homebrew:  brew install --cask wine-stable  -- then press Check again.
+	Zainstaluj Wine ze strony poniżej (kompilacje dla macOS) lub przez Homebrew:  brew install --cask wine-stable  -- potem kliknij Sprawdź ponownie.
+Install Wine from your system's package manager or the page below, then press Check again. (Only Convert Movies needs it.)
+	Zainstaluj Wine z menedżera pakietów systemu lub ze strony poniżej, a potem kliknij Sprawdź ponownie. (Potrzebny jest tylko do Konwertuj filmy.)
+%s could not be installed automatically
+	Nie można automatycznie zainstalować %s
+Install it yourself instead
+	Zamiast tego zainstaluj go samodzielnie
+Download Page
+	Strona pobierania
+Faster Enemy ATB:
+	Szybszy ATB przeciwników:
+Enemies' ATB gauges fill faster: they act more often
+	Paski ATB przeciwników napełniają się szybciej: przeciwnicy działają częściej
+Chain Bonus Limit:
+	Limit premii łańcucha:
+The chain gauge stops at 600% (not 999.9%); a stagger adds 60% (not 100%)
+	Pasek łańcucha zatrzymuje się na 600% (nie 999,9%); Stagger dodaje 60% (nie 100%)
+Enemy HP:
+	HP przeciwników:
++50% (Option 1)
+	+50% (opcja 1)
++75% (Option 2)
+	+75% (opcja 2)
+Mostly weak enemies (+50% / +75% under 100,000 HP); option 2 also +25% at 100,000, +10% from 1,000,000
+	Głównie słabi przeciwnicy (+50% / +75% poniżej 100 000 HP); opcja 2 także +25% przy 100 000 i +10% od 1 000 000
+Enemy Strength & Magic:
+	Siła i Magia przeciwników:
++20% (Option 1)
+	+20% (opcja 1)
++35% (Option 2)
+	+35% (opcja 2)
+Each enemy's favored stat (balanced ones: both, +15% / +25%)
+	Preferowana statystyka każdego przeciwnika (zrównoważeni: obie, +15% / +25%)
+Enemy Stagger Gauge:
+	Pasek Stagger przeciwników:
+Half Gain
+	Połowa przyrostu
+Each attack fills an enemy's stagger gauge half as much: staggers take longer
+	Każdy atak napełnia pasek Stagger przeciwnika o połowę słabiej: na Stagger trzeba dłużej pracować
+Stagger Time:
+	Czas Stagger:
+A stagger lasts at most 33.75 s (not 45)
+	Stagger trwa najwyżej 33,75 s (nie 45)
+Vercingetorix Poison:
+	Vercingetorix a Poison:
+More Resistant
+	Większa odporność
+Mission 64's Vercingetorix resists Poison more (not immune)
+	Vercingetorix z misji 64 jest bardziej odporny na Poison (ale nie całkowicie)
+Fewer Character HP:
+	Mniej HP postaci:
+About 20% less HP from Crystarium levels 1-8 (about 10% less by the end)
+	Ok. 20% mniej HP z poziomów Crystarium 1-8 (pod koniec ok. 10% mniej)
+Harder Normal
+	Trudniejszy normalny
+Easy Hard
+	Łatwy trudny
+Hard
+	Trudny
+Everything
+	Wszystko
+%s has no %s: not the Hard Mode version this launcher knows (1.16).
+	W %s brak %s: to nie jest wersja Hard Mode znana temu launcherowi (1.16).
+Hard Mode: %d files imported. Pick its options on Features & Mods; they apply the next time the game starts.
+	Hard Mode: zaimportowano pliki: %d. Wybierz jego opcje na karcie Funkcje i mody; obowiązują od następnego uruchomienia gry.
+Hard Mode imported
+	Zaimportowano Hard Mode
+Looking for cutscenes in %s (%d%%)
+	Szukanie przerywników w %s (%d%%)
+Looking for cutscenes in %d zone archives (%.1f GB, once)
+	Szukanie przerywników w archiwach stref: %d (%.1f GB, jednorazowo)
+Could not read %s: skipped
+	Nie można odczytać %s: pominięto
+Found %d cutscenes in the zone archives
+	Znaleziono przerywniki w archiwach stref: %d
+%d movies were discarded by an older launcher, which converted only the first of the cutscenes a movie file can hold: the others are gone from them. To get them back, have Steam verify the game's files (Properties > Installed Files > Verify integrity), then Convert Movies again.
+	Filmy usunięte przez starszy launcher: %d. Konwertował on tylko pierwszy z przerywników, które może zawierać plik filmu, a pozostałe z nich zniknęły. Aby je odzyskać, każ Steam zweryfikować pliki gry (Właściwości > Zainstalowane pliki > Zweryfikuj spójność), a potem ponownie użyj Konwertuj filmy.
+Could not write %s
+	Nie można zapisać %s
+Converting %d cutscenes (all of them, English and Japanese voices; it can be cancelled and continued later)
+	Konwertowanie przerywników: %d (wszystkie, z głosami angielskimi i japońskimi; można przerwać i kontynuować później)
+WeissRecomp needs SDL2 for its window, and SDL2 is not installed.
+	WeissRecomp potrzebuje SDL2 do swojego okna, a SDL2 nie jest zainstalowany.
+Install it now with %s? You will be asked for your password.
+	Zainstalować go teraz za pomocą %s? Pojawi się prośba o hasło.
+Install SDL2
+	Zainstaluj SDL2
+Installing SDL2 failed (%s exited with %d).
+	Instalacja SDL2 nie powiodła się (%s zakończył się kodem %d).
+Install it yourself, then start WeissRecomp again:
+	Zainstaluj go samodzielnie, a potem ponownie uruchom WeissRecomp:
+SDL2 is not installed. Install it, then start WeissRecomp again:
+	SDL2 nie jest zainstalowany. Zainstaluj go, a potem ponownie uruchom WeissRecomp:
+WeissRecomp could not open its window.
+	WeissRecomp nie mógł otworzyć swojego okna.
+Quit
+	Zakończ
+narrower than 16:9
+	węższe niż 16:9
+A newer version is available
+	Dostępna jest nowsza wersja
+%s is out on GitHub (this launcher is %s). Download the new launcher from the releases page, then Build again with it.
+	Wersja %s jest już dostępna na GitHub (ten launcher to %s). Pobierz nowy launcher ze strony wydań, a potem ponownie zbuduj grę za jego pomocą.
+Open Releases Page
+	Otwórz stronę wydań
+Not scanned yet: Scan Saves looks for the original game's saves (Steam Cloud's and its own save folder)
+	Jeszcze nie przeskanowano: Skanuj zapisy szuka zapisów oryginalnej gry (w Steam Cloud i w jej własnym folderze zapisów)
+No saves of the original game found (Steam Cloud's folders and its own save folder)
+	Nie znaleziono zapisów oryginalnej gry (foldery Steam Cloud i jej własny folder zapisów)
+Found %d saves: %d files in Steam Cloud's folders, %d in the original game's save folder
+	Znaleziono zapisy: %d (pliki w folderach Steam Cloud: %d, w folderze zapisów oryginalnej gry: %d)
+Cannot copy %s (%s).
+	Nie można skopiować %s (%s).
+The copy of %s does not match it: not imported.
+	Kopia %s nie zgadza się z oryginałem: nie zaimportowano.
+Cannot put %s in place (%s).
+	Nie można umieścić %s na miejscu (%s).
+Cannot make the game's save folder %s.
+	Nie można utworzyć folderu zapisów gry %s.
+The game's save folder: %s
+	Folder zapisów gry: %s
+No saves of the original game found.
+	Nie znaleziono zapisów oryginalnej gry.
+No saves to import
+	Brak zapisów do zaimportowania
+No saves of the original game found
+	Nie znaleziono zapisów oryginalnej gry
+Importing saves: %d of %d
+	Importowanie zapisów: %d z %d
+the original game's save folder
+	folder zapisów oryginalnej gry
+%s: an older copy (%s, %s) skipped: a newer one was just imported.
+	%s: pominięto starszą kopię (%s, %s): przed chwilą zaimportowano nowszą.
+%s: the game's is newer than %s's (%s): kept.
+	%s: plik gry jest nowszy niż z %s (%s): zachowano.
+%s: cannot keep the game's copy in %s first: not replaced.
+	%s: nie można najpierw zachować kopii gry w %s: nie zastąpiono.
+%s: replaced by %s's newer one (%s); the game's earlier one kept as %s.
+	%s: zastąpiono nowszym z %s (%s); wcześniejszy plik gry zachowano jako %s.
+%s: imported from %s (%s).
+	%s: zaimportowano z %s (%s).
+%d imported, %d replaced by newer ones, %d already here, %d kept (the game's newer), %d failed.
+	Zaimportowano: %d, zastąpiono nowszymi: %d, już obecne: %d, zachowano (nowsze w grze): %d, nieudane: %d.
+Last import: %d imported, %d replaced, %d already here, %d kept, %d failed
+	Ostatni import: zaimportowano: %d, zastąpiono: %d, już obecne: %d, zachowano: %d, nieudane: %d
+Some saves could not be imported
+	Nie udało się zaimportować niektórych zapisów
+Saves imported
+	Zaimportowano zapisy
+%s (%d folders looked in).
+	%s (sprawdzone foldery: %d).
+Saves scanned
+	Przeskanowano zapisy
+Saves of the original game found
+	Znaleziono zapisy oryginalnej gry
+%d saves: %d files in Steam Cloud's folders, %d in the original game's save folder.
+	Zapisy: %d (pliki w folderach Steam Cloud: %d, w folderze zapisów oryginalnej gry: %d).
+This game only uses its own save folder. Import copies these saves into it (the originals are not changed). You can import later too: Options > Saves.
+	Ta gra używa tylko własnego folderu zapisów. Import kopiuje do niego te zapisy (oryginały nie są zmieniane). Możesz też zaimportować je później: Opcje > Zapisy.
+Not Now
+	Nie teraz
+The data folder was not moved
+	Folder danych nie został przeniesiony
+It stays where it was: %s
+	Pozostaje tam, gdzie był: %s
+Normal Hair
+	Normalne włosy
+1 (Smaller)
+	1 (mniejsze)
+5 (As Is)
+	5 (bez zmian)
+9 (Larger)
+	9 (większe)
+1 (Shorter)
+	1 (krótsze)
+9 (Longer)
+	9 (dłuższe)
+Red
+	Czerwony
+Violet
+	Fioletowy
+Green
+	Zielony
+Pink
+	Różowy
+Blue (As Is)
+	Niebieski (bez zmian)
+Cyan
+	Cyjan
+Purple
+	Purpurowy
+Grey
+	Szary
+Silver
+	Srebrny
+White
+	Biały
+Light Natural
+	Jasny naturalny
+Lighter Natural
+	Jaśniejszy naturalny
+Natural (As Is)
+	Naturalny (bez zmian)
+Darker Natural
+	Ciemniejszy naturalny
+Dark Natural
+	Ciemny naturalny
+Black
+	Czarny
+Hips
+	Biodra
+Legs
+	Nogi
+Waist
+	Talia
+Butt
+	Pośladki
+Bust
+	Biust
+Biceps
+	Bicepsy
+Arms
+	Ramiona
+Neck
+	Szyja
+Skirt
+	Spódnica
+Sari Color
+	Kolor sari
+Fur Color
+	Kolor futra
+%s has no %s: not the Body Sculpting version this launcher knows (4.0.5).
+	W %s brak %s: to nie jest wersja Body Sculpting znana temu launcherowi (4.0.5).
+%s has no XIII_Sculpting.bin.
+	W %s brak XIII_Sculpting.bin.
+Body Sculpting imported. Pick the shapes on Features & Mods, then Apply Sculpting.
+	Zaimportowano Body Sculpting. Wybierz kształty na karcie Funkcje i mody, a potem kliknij Zastosuj rzeźbienie.
+Body Sculpting imported
+	Zaimportowano Body Sculpting
+an if the launcher does not read: %s %s %s
+	if, którego launcher nie odczytuje: %s %s %s
+the batch file does not end
+	plik wsadowy się nie kończy
+the model file %s is not there
+	brak pliku modelu %s
+an echo into another file: %q
+	echo do innego pliku: %q
+Default
+	Domyślny
+a goto without a label
+	goto bez etykiety
+a call without a label
+	call bez etykiety
+a call to a missing label :%s
+	call do brakującej etykiety :%s
+a question the launcher does not know: %q
+	pytanie, którego launcher nie zna: %q
+%q is not one of %q's keys
+	%q nie jest jednym z kluczy %q
+a set /A the launcher does not read: %q
+	set /A, którego launcher nie odczytuje: %q
+a set the launcher does not read: %q
+	set, którego launcher nie odczytuje: %q
+a command the launcher does not run: %q
+	polecenie, którego launcher nie uruchamia: %q
+a goto to a missing label :%s
+	goto do brakującej etykiety :%s
+Cannot read %s (import Body Sculpting again).
+	Nie można odczytać %s (zaimportuj ponownie Body Sculpting).
+%s has no :CONTSCULPT
+	W %s brak :CONTSCULPT
+%s: %s (is HD Models+ 4.1.7 imported?)
+	%s: %s (czy zaimportowano HD Models+ 4.1.7?)
+%s's HD Models+ Ultimate model could not be sculpted (its .txt has no SCULPTING line: HD Models+ older than the mod?).
+	Nie udało się wyrzeźbić modelu HD Models+ Ultimate dla %s (jego .txt nie ma wiersza SCULPTING: HD Models+ starsze niż mod?).
+Import Body Sculpting's ZIP first.
+	Najpierw zaimportuj ZIP Body Sculpting.
+Body Sculpting reshapes HD Models+'s Ultimate models: import HD Models+ (Features & Mods) first.
+	Body Sculpting zmienia kształt modeli Ultimate z HD Models+: najpierw zaimportuj HD Models+ (Funkcje i mody).
+Copying HD Models+'s files
+	Kopiowanie plików HD Models+
+HD Models+'s SupportFiles/FF XIII HD Models.exe is missing: import HD Models+ again.
+	Brak pliku SupportFiles/FF XIII HD Models.exe z HD Models+: zaimportuj ponownie HD Models+.
+Cannot copy XIII_Sculpting.bin into %s.
+	Nie można skopiować XIII_Sculpting.bin do %s.
+The game's white_scr%s does not have the main characters' models.
+	Plik gry white_scr%s nie zawiera modeli głównych postaci.
+The game's %s is not the original one (another mod's model, put into the game's files?). Body Sculpting starts from the original models: restore the game's files (Steam: Verify integrity of game files) and Apply again.
+	Plik gry %s nie jest oryginalny (model innego moda wstawiony do plików gry?). Body Sculpting zaczyna od oryginalnych modeli: przywróć pliki gry (Steam: „Zweryfikuj spójność plików gry”) i zastosuj ponownie.
+Sculpting %s
+	Rzeźbienie: %s
+HD Models+'s Data/%s is missing: import HD Models+ again.
+	Brak pliku Data/%s z HD Models+: zaimportuj ponownie HD Models+.
+The models tool could not make %s's model (Data\%s: exit %d). Log: %s
+	Narzędzie modeli nie zdołało utworzyć modelu postaci %s (Data\%s: kod wyjścia %d). Dziennik: %s
+Every choice is as is: HD Models+'s models (or the game's) are used.
+	Wszystkie wybory są bez zmian: używane są modele z HD Models+ (lub gry).
+Body Sculpting applied to %d characters (HD Models+'s Ultimate models, sculpted). The game uses them the next time it starts.
+	Zastosowano Body Sculpting dla postaci: %d (wyrzeźbione modele Ultimate z HD Models+). Gra użyje ich przy następnym uruchomieniu.
+Body Sculpting applied
+	Zastosowano Body Sculpting
+%s did not finish within %d minutes: stopped.
+	%s: nie zakończono w ciągu %d min: zatrzymano.
+%s did not finish within %d seconds: stopped.
+	%s: nie zakończono w ciągu %d s: zatrzymano.
+%s printed nothing for %d minutes (stalled?): stopped.
+	%s: brak komunikatów przez %d min (zawieszenie?): zatrzymano.
+%s printed nothing for %d seconds (stalled?): stopped.
+	%s: brak komunikatów przez %d s (zawieszenie?): zatrzymano.
+(%s is still running: %d min so far)
+	(%s nadal działa: dotąd %d min)
+%s could not be stopped (it may run as administrator): the launcher no longer waits for it.
+	Nie można zatrzymać %s (może działać jako administrator): launcher już na to nie czeka.
+%s did not finish in time: stopped.
+	%s: nie zakończono na czas: zatrzymano.
+Translation %s is for %s, not %s: its text may not fit this game.
+	Tłumaczenie %s jest dla %s, nie dla %s: jego tekst może nie pasować do tej gry.
+Translation %s%s imported (%d text files%s): it replaces the %s text. Chosen on Features & Mods > Language; it applies the next time the game starts.
+	Zaimportowano tłumaczenie %s%s (pliki tekstowe: %d%s): zastępuje tekst %s. Wybierz je w Funkcje i mody > Język; obowiązuje od następnego uruchomienia gry.
+, %d lines that cannot be used: see above
+	, nieużywalne wiersze: %d (zob. powyżej)
+%s: %d more
+	%s: jeszcze %d
+Cannot read translation.txt from the ZIP: %s.
+	Nie można odczytać translation.txt z ZIP: %s.
+%s: its translation.txt names no language it replaces (base = english, french, german, italian, spanish, japanese, koreana or tchinese).
+	%s: plik translation.txt nie wskazuje języka, który pakiet zastępuje (base = english, french, german, italian, spanish, japanese, koreana lub tchinese).
+Importing %s (%d files)
+	Importowanie %s (pliki: %d)
+Translation imported
+	Zaimportowano tłumaczenie
+%s has no translation.txt.
+	W %s brak translation.txt.
+%s: its translation.txt names no language it replaces.
+	%s: plik translation.txt nie wskazuje języka, który pakiet zastępuje.
+Cannot copy %s to %s.
+	Nie można skopiować %s do %s.
+Cannot write %s
+	Nie można zapisać %s
+No text in %s.
+	Brak tekstu w %s.
+Cannot write in %s
+	Nie można zapisywać w %s
+%d text files left out: not the game's text layout (placeholders such as "event test").
+	Pominięto pliki tekstowe niezgodne z układem tekstów gry: %d (wypełniacze, np. "event test").
+Exported %d text files of the %s text to %s.
+	Wyeksportowano pliki tekstowe: %d (tekst %s) do %s.
+Text exported
+	Wyeksportowano tekst
+None
+	Brak
+Export Text…
+	Eksportuj tekst…
+A pack of translated text (menus, subtitles, all of it): Export Text… writes the game's to start one
+	Pakiet przetłumaczonego tekstu (menu, napisy, wszystko): Eksportuj tekst… zapisuje tekst gry, aby od niego zacząć
+Replaces the %s text%s%s
+	Zastępuje tekst %s%s%s
+, by 
+	, autor: 
+cannot read %s
+	nie można odczytać %s
+Exporting the %s text (%d files)
+	Eksportowanie tekstu %s (pliki: %d)
+line %d: no tab after the ID
+	wiersz %d: brak tabulatora po ID
+line %d (%s): %q is not a character the game has (or a broken {..} code)
+	wiersz %d (%s): %q to nie jest znak, który gra posiada (lub uszkodzony kod {..})
+%d of %d
+	%d z %d
+Needs LLVM's linker, lld (e.g. brew install lld).
+	Wymaga linkera LLVM, lld (np. brew install lld).
+The game's brightness, not the cutscenes' (a gain: black stays black); no Build needed
+	Jasność gry, nie przerywników (wzmocnienie: czerń pozostaje czernią); budowanie niepotrzebne
+The game's contrast about mid-gray; no Build needed
+	Kontrast gry, wokół średniej szarości; budowanie niepotrzebne
+The game's color strength: above 100% for richer colors; no Build needed
+	Nasycenie kolorów gry: powyżej 100% dla żywszych barw; budowanie niepotrzebne
+Output Resolution:
+	Rozdzielczość wyjściowa:
+Internal Resolution:
+	Rozdzielczość wewnętrzna:
+Native (the Output Resolution)
+	Natywna (rozdzielczość wyjściowa)
+The game drawn at %d x %d, upscaled by %s to %d x %d: faster, a little softer; no Build needed
+	Gra rysowana w %d x %d, skalowana przez %s do %d x %d: szybciej, nieco miękciej; budowanie niepotrzebne
+DLSS / FSR at the Output Resolution: anti-aliasing only; lower is faster; no Build needed
+	DLSS / FSR w rozdzielczości wyjściowej: tylko wygładzanie krawędzi; niższa jest szybsza; budowanie niepotrzebne
+AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)
+	AMD FSR 4.1 na Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite na Ryzen AI 300 / 400 i handheldach Z2 (DLL AMD wybiera model według GPU; pliki pobierane raz; FSR 3.1 na innych GPU)
+AMD FSR 3.1 (temporal; AMD's DLL)
+	AMD FSR 3.1 (czasowy; DLL AMD)
+AMD FSR 3.1 (temporal)
+	AMD FSR 3.1 (czasowy)
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
+	NVIDIA DLSS 4, preset J: ten sam koszt co K, mniej smużenia w niektórych scenach
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
+	NVIDIA DLSS 4, preset K: domyślny DLSS 4, lżejszy dla GPU RTX 20 i 30
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
+	NVIDIA DLSS 4.5, preset L: najlepsza jakość, nieco bardziej kosztowny niż M
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
+	NVIDIA DLSS 4.5, preset M: bliski L mniejszym kosztem, może migotać w roślinności
+the build failed
+	budowanie nie powiodło się
+Display:
+	Ekran:
+Primary (Default)
+	Główny (domyślnie)
+Display 1
+	Ekran 1
+Display 2
+	Ekran 2
+Display 3
+	Ekran 3
+Display 4
+	Ekran 4
+Last Used
+	Ostatnio używany
+Opens where the window was when the game last closed
+	Otwiera się tam, gdzie było okno przy ostatnim zamknięciu gry
+Opens on that display (the primary if it is not connected); fullscreen there too
+	Otwiera się na tym ekranie (na głównym, jeśli nie jest podłączony); pełny ekran też tam
+Opens on the system's main display
+	Otwiera się na głównym ekranie systemu
+Keep Mouse in Window:
+	Trzymaj mysz w oknie:
+The pointer cannot leave the game's window while it has the focus (Alt+Tab still works)
+	Kursor nie może opuścić okna gry, gdy jest ono aktywne (Alt+Tab nadal działa)
+The pointer moves freely to other displays
+	Kursor swobodnie przechodzi na inne ekrany
+Field of View:
+	Pole widzenia:
+The 3D view's field of view, 100% being the game's own: higher shows more, lower zooms in
+	Pole widzenia 3D, 100% to widok gry: wyżej — szerszy obraz, niżej — przybliżenie
+Compiling %d of %d files, %d at a time (%d cores, but %d MB of memory free)
+	Kompilowanie %d z %d plików, po %d naraz (%d rdzeni, ale tylko %d MB wolnej pamięci)
+Files that stopped compiling without a message: %d -- compiling them again, one at a time
+	Pliki, których kompilacja zatrzymała się bez komunikatu: %d -- kompilowanie ponownie, po jednym
+Compiling again: %d of %d (%s)
+	Ponowna kompilacja: %d z %d (%s)
+The computer ran out of memory: close other programs, or make the page file larger, and Build again.
+	Zabrakło pamięci: zamknij inne programy lub powiększ plik stronicowania i zbuduj ponownie.
+The compiler crashed: Build again; if it keeps happening, Clear Cache and Build (it then installs the compiler again if needed).
+	Kompilator uległ awarii: zbuduj ponownie; jeśli to się powtarza, wyczyść pamięć podręczną i zbuduj (kompilator zostanie w razie potrzeby zainstalowany ponownie).
+A file the compiler needs is missing (a security program may have removed it): Clear Cache, then Build.
+	Brakuje pliku potrzebnego kompilatorowi (mógł go usunąć program zabezpieczający): wyczyść pamięć podręczną, a potem zbuduj.
+It was stopped (or could not be waited for). A security program may have stopped it: allow the launcher's folder, then Build again.
+	Został zatrzymany (lub nie dało się na niego poczekać). Mógł go zatrzymać program zabezpieczający: zezwól na folder launchera i zbuduj ponownie.
+Most likely the computer ran out of memory, or a security program stopped it: close other programs and Build again.
+	Najpewniej zabrakło pamięci albo zatrzymał go program zabezpieczający: zamknij inne programy i zbuduj ponownie.
+FFmpeg: unpacked the launcher's own again (%s): it was missing or changed
+	FFmpeg: wbudowany w launcher rozpakowano ponownie (%s): brakowało go lub był zmieniony
+FFmpeg: the launcher's own could not be written to %s. Is the disk full, or did a security program block it? Allow that folder in it, then try again.
+	FFmpeg: nie udało się zapisać wbudowanego w launcher do %s. Czy dysk jest pełny, czy zablokował go program zabezpieczający? Zezwól w nim na ten folder i spróbuj ponownie.
+FFmpeg: %s cannot do this (it lacks an encoder or decoder needed)
+	FFmpeg: %s tego nie zrobi (brakuje mu potrzebnego kodera lub dekodera)
+FFmpeg: using %s instead
+	FFmpeg: zamiast tego używany jest %s
+FFmpeg: none found. Install FFmpeg (Home > Requirements), then try again.
+	FFmpeg: nie znaleziono. Zainstaluj FFmpeg (Start > Wymagania) i spróbuj ponownie.
+FFmpeg: none of these could be used: %s. Install FFmpeg (Home > Requirements: Install it for me), or allow the launcher's folder in your security program, then try again.
+	FFmpeg: żadnego z nich nie dało się użyć: %s. Zainstaluj FFmpeg (Start > Wymagania: Zainstaluj automatycznie) lub zezwól na folder launchera w programie zabezpieczającym i spróbuj ponownie.
+FFmpeg could not be started: %s%s. If a security program (antivirus) blocked or removed it, allow that file or the launcher's folder, then try again.
+	Nie udało się uruchomić FFmpeg: %s%s. Jeśli program zabezpieczający (antywirus) go zablokował lub usunął, zezwól na ten plik lub folder launchera i spróbuj ponownie.
+FFmpeg (%s) stopped at once (exit code %d).
+	FFmpeg (%s) od razu się zakończył (kod wyjścia %d).
+FFmpeg (%s) stopped at once under Wine (exit code %d).
+	FFmpeg (%s) od razu się zakończył pod Wine (kod wyjścia %d).
+FFmpeg ready: %s
+	FFmpeg gotowy: %s
+Wine cannot run FFmpeg (%s; exit code %d).
+	Wine nie może uruchomić FFmpeg (%s; kod wyjścia %d).
+Saves per Steam Account: each account's Steam Cloud saves go into its own folder (steam_<account>) in %s
+	Zapisy dla każdego konta Steam: zapisy Steam Cloud każdego konta trafiają do jego folderu (steam_<konto>) w %s
+21:9, 32:9 and 48:9: the 3D drawn across the whole width
+	21:9, 32:9 i 48:9: grafika 3D na całą szerokość
+21:9, 32:9 and 48:9: the 3D across the whole width; the menus, HUD and movies keep their 16:9 shape in the middle
+	21:9, 32:9 i 48:9: grafika 3D na całą szerokość; menu, HUD i filmy zostają w 16:9 na środku

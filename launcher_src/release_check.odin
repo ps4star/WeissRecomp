@@ -51,6 +51,7 @@ version_newer :: proc(a, b: string) -> bool {
 }
 
 release_check_start :: proc() {
+	if recomplauncher() {return} // (RecompLauncher installs and updates the releases itself)
 	mine: [8]int
 	if _, ok := version_numbers(LAUNCHER_VERSION, &mine); !ok || LAUNCHER_GH_REPO == "" {return}
 	thread.create_and_start(proc() {

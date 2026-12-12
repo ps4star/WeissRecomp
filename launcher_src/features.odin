@@ -12,11 +12,13 @@
 //   Cutscenes
 //     Brightness, Contrast, Saturation  sliders, percent (100 = as is): XRC_MOVIE_BRIGHTNESS / _CONTRAST / _SATURATION, folded
 //                 into the movie's YCbCr matrix as each movie opens (src/runtime/hle_bink.c; LR has no Cutscene Colors row)
-//   Boosters    one switch: XRC_BOOST=1 (overrides/Final Fantasy XIII/ovr_game.c). In the game, F1-F4 and F8 then turn
-//               each booster on and off (all off at the start; the keys are not the game's then): F1 game speed 1x..8x by 0.25x (an F1 menu slider);
-//               F2 max stats (the party's battle HP, Strength and Magic); F3 max gil (999,999,999, the real gil put
-//               back when off); F4 one-hit kills; F8 max CP (every character at 999,999; the real CP, still
-//               earned, put back when off). Each change shows the boosters' states at the top left for a moment.
+//   Boosters    one switch: XRC_BOOST=1 (xrc_work overrides/Lightning Returns/ovr_weiss_boost.c). In the game, F2-F4 and
+//               F8-F10 then turn each booster on and off, and the F1 menu has them all (all off at the start; the keys are
+//               not the game's then): game speed 1x..8x by 0.25x and the time's speed (the Doomsday clock) 0x..4x by 0.25x
+//               (F1 menu sliders); F2 max stats (Lightning's HP, Strength, Magic at the game's caps); F3 max gil
+//               (999,999,999); F4 one-hit kills; F8 max EP (abilities free); F9 quest rewards x1/x2/x4/x8 (the stat
+//               bonuses); F10 invincible. The real values come back when off, and saves hold them. Each change shows the
+//               boosters' states at the top left for a moment.
 package launcher
 
 import "core:fmt"
@@ -27,15 +29,16 @@ import "shared:iv_system/platform"
 import "shared:iv_system/ren"
 import ui "shared:iv_ui"
 
-// the Boosters' keys in the game (ovr_game.c bst_keys), shown under the switch while it is on
-BOOST_KEYS := [7][2]string {
+// the Boosters' keys in the game (ovr_weiss_boost.c), shown under the switch while it is on
+BOOST_KEYS := [8][2]string {
 	{"F1", "Game speed: 1x to 8x in steps of 0.25x (F1 opens the menu, F1 again picks the slider, Left / Right change it)"},
-	{"F2", "Max stats on / off: in battle 99,999 HP and 9,999 Strength and Magic"},
+	{"Time Hack", "In the F1 menu: the Doomsday clock's speed, 0x to 4x in steps of 0.25x; 0x stops it with no Chronostasis effect"},
+	{"F2", "Max stats on / off: Lightning's HP, Strength and Magic at the game's caps; your own come back when off"},
 	{"F3", "Max gil on / off: 999,999,999 gil; your own gil comes back when off"},
 	{"F4", "One-hit kills on / off"},
-	{"F8", "Max CP on / off: every character at 999,999 CP; your own CP (still earned) comes back when off"},
-	{"F9", "CP multiplier: the CP battles give 1x, 2x, 4x, 8x, then back to 1x"},
-	{"F10", "Item drops: default, 100% common, 100% rare (an enemy with no rare item gives its common one)"},
+	{"F8", "Max EP on / off: EP always full, abilities cost nothing; your own EP comes back when off"},
+	{"F9", "Quest rewards: the stat bonuses quests give (HP, Strength, Magic, ATB, EP) 1x, 2x, 4x, 8x, then back to 1x"},
+	{"F10", "Invincible on / off: Lightning takes no damage in battle"},
 }
 
 LANGUAGES :: [2]string{"English", "Japanese"}
@@ -66,12 +69,12 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	_, rest = ui.cut_top(rest, px(g, 8))
 	row_h := px(g, 50)
 	label_w, ctrl_w := px(g, 230), px(g, 270)
-	nrows := 2 + 4 + len(settings.save_dirs) + 1 + 2 // (Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…; HD Textures: 2)
+	nrows := 2 + 4 + len(settings.save_dirs) + 1 + 2 + (settings.boost ? 1 + len(BOOST_KEYS) : 1) // (Language: 2; Cutscenes: 4; Save Folders: one a folder, and Add Folder…; HD Textures: 2; Boosters: the switch, and with it on the keys)
 	// the card as tall as its rows; taller than the tab, it fills the tab and scrolls (the wheel over it, or its scroll
 	// bar), as the Options tab does
 	// (measured: the height the rows took last frame -- a count kept by hand fell behind the sections added since, and the
 	// last ones, Boosters among them, could not be scrolled to; the count only for the first frame)
-	total := feat_h > 0 ? feat_h + px(g, 16) : px(g, 4) + 6 * px(g, 34) + 5 * px(g, 18) + nrows * row_h + px(g, 16)
+	total := feat_h > 0 ? feat_h + px(g, 16) : px(g, 4) + 7 * px(g, 34) + 6 * px(g, 18) + nrows * row_h + px(g, 16)
 	oc := rest
 	if total <= rest.h {oc, _ = ui.cut_top(rest, total)}
 	card(g, oc)
@@ -195,7 +198,7 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		if remove >= 0 {delete(settings.save_dirs[remove]); ordered_remove(&settings.save_dirs, remove); changed = true}
 		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, len(settings.save_dirs) == 0 ? "No folders added" : "")
 		if button(g, {ctrl.x, ctrl.y, px(g, 160), ctrl.h}, "Add Folder…", active) {browse_for_saves(w)}
-		note_text(g, "Folders with save files (.dat) for the game to take in, besides Steam's; the newest copy of each save wins", note, DIM)
+		note_text(g, "Folders with save files (.dat) for the game to take in too; the newest copy of each save wins", note, DIM)
 	}
 	section(g, oi, &row, &first, "HD Textures")
 	{ // (the HD Fonts and GUI mod for LIGHTNING RETURNS: its hd_textures/ unpacked into weiss_data_hd/ beside the game's weiss_data -- hd.odin;
@@ -234,7 +237,18 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		if on, ch := toggle(g, ctrl, gui && settings.hd_on, active && gui); ch && gui {settings.hd_on = on; changed = true}
 		note_text(g, !gui ? "Import the mod first" : settings.hd_on ? "The game uses the HD Fonts & GUI textures (the next time it starts)" : "The game's own textures", note, DIM)
 	}
-	// (WeissRecomp: no mods or Boosters -- WhiteRecomp's are FF13's: its battle code)
+	section(g, oi, &row, &first, "Boosters")
+	{ // (for a quicker or easier playthrough: XRC_BOOST=1 in the .cfg (build_game.odin); in the game F2-F4, F8-F10 and the F1 menu -- ovr_weiss_boost.c)
+		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Boosters:")
+		if on, ch := toggle(g, ctrl, settings.boost, active); ch {settings.boost = on; changed = true}
+		note_text(g, settings.boost ? "In the game these keys turn each one on and off (all start off; the state shows at the top left; saves keep your real values):" : "Off: F2-F4 and F8-F10 do what the game makes them do", note, DIM)
+		if settings.boost {
+			for k in BOOST_KEYS {
+				kc, kn := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, k[0])
+				label(g, g.font, k[1], {kc.x, kc.y, kc.w + kn.w + px(g, 16), kc.h}, TEXT)
+			}
+		}
+	}
 	feat_h = row
 	if changed {
 		save_settings()

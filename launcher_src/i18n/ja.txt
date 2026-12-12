@@ -1179,3 +1179,1159 @@ NVIDIA DLSS 4.0 (its first transformer model, lighter on RTX 20 and 30 GPUs) at 
 	ネイティブ解像度の NVIDIA DLSS 4.0（最初の Transformer モデル。RTX 20／30 シリーズでは軽め）。DLSS 4.5 と同じファイル
 it makes Windows Store (UWP) apps, not desktop programs: choose x86_64-w64-mingw32-clang.exe in the same folder
 	Windows ストア（UWP）アプリ用で、デスクトップ プログラムを作れません：同じフォルダーの x86_64-w64-mingw32-clang.exe を選んでください
+%s, packed by mksquashfs
+	%s、mksquashfs で圧縮
+%s cannot be used: %s.
+	%s は使用できません：%s。
+%s system files: %s (%d files changed)
+	%s のシステムファイル：%s（%d ファイルを変更）
+FSR 4: AMD FidelityFX SDK %s DLLs in %s (AMD's license: license.md there)
+	FSR 4：AMD FidelityFX SDK %s の DLL（%s 内。AMD のライセンス：同じ場所の license.md）
+FSR 4: AMD's files could not be fetched: FSR 3.1 instead -- Build again to retry.
+	FSR 4：AMD のファイルを取得できませんでした。代わりに FSR 3.1 を使用します -- 再試行するにはもう一度ビルドしてください。
+DLSS: not in this build: %s (TAA instead).
+	DLSS：このビルドには含まれていません：%s（代わりに TAA）。
+DLSS: not in this build (TAA instead): NVIDIA's files could not be fetched -- Build again to retry.
+	DLSS：このビルドには含まれていません（代わりに TAA）：NVIDIA のファイルを取得できませんでした -- 再試行するにはもう一度ビルドしてください。
+DLSS: NVIDIA DLSS %s in this build (NVIDIA's license: %s)
+	DLSS：このビルドには NVIDIA DLSS %s が含まれています（NVIDIA のライセンス：%s）
+%s does not compile:
+	%s はコンパイルできません：
+Cannot write %s (%s): the link needs it. Is the disk full, or the folder blocked by an antivirus?
+	%s を書き込めません（%s）：リンクに必要です。ディスクがいっぱいか、フォルダーがウイルス対策ソフトにブロックされていませんか？
+Cleared the cache (%d items deleted; the saves, settings, imported Button Icons / Hard Mode files and the Android key stay).
+	キャッシュを消去しました（%d 項目を削除。セーブ、設定、インポートしたボタンアイコン / ハードモードのファイル、Android の鍵は残ります）。
+Cleared the cache (%d items deleted; the saves, imported Button Icons / Hard Mode files and the Android key stay).
+	キャッシュを消去しました（%d 項目を削除。セーブ、インポートしたボタンアイコン / ハードモードのファイル、Android の鍵は残ります）。
+%s's system.win32.%s is %d bytes, not %d: not the version this launcher knows (v2.0). Get it with Get.
+	%s の system.win32.%s は %d バイトで、%d バイトではありません：このランチャーが対応するバージョン（v2.0）ではありません。「入手」で入手してください。
+Cannot unpack %s from the ZIP: %s.
+	ZIP から %s を展開できません：%s。
+system.win32.%s does not hold button icons where the launcher expects them.
+	system.win32.%s には、ランチャーが想定する場所にボタンアイコンがありません。
+%s: the %s icons
+	%s：%s のアイコン
+Better Button Icons imported into %s. It is On: with no controller the game shows the keyboard's keys, with a PlayStation controller its buttons, with any other the Xbox 360 ones.
+	ボタンアイコン改善を %s にインポートしました。オンになっています：コントローラーがなければキーボードのキー、PlayStation コントローラーではそのボタン、その他のコントローラーでは Xbox 360 のボタンが表示されます。
+Cross-Compile Settings
+	クロスコンパイル設定
+Beside the launcher: %s
+	ランチャーの隣：%s
+Chosen: %s
+	選択：%s
+From an earlier version: %s (Change... moves it)
+	以前のバージョンから：%s（「変更…」で移動します）
+The launcher's folder cannot be written, so: %s
+	ランチャーのフォルダーに書き込めないため：%s
+RecompLauncher's: %s
+	RecompLauncher のもの：%s
+Move Data Folder
+	データフォルダーを移動
+Cannot read %s (%s).
+	%s を読み込めません（%s）。
+Cannot make the link %s again (-> %s): skipped.
+	リンク %s を再作成できません（-> %s）：スキップ。
+Cannot copy %s to %s (%s).
+	%s を %s にコピーできません（%s）。
+Copying: %.1f of %.1f GB
+	コピー中：%.1f / %.1f GB
+The data folder could not be moved.
+	データフォルダーを移動できませんでした。
+Close the game first: it uses the data folder (its saves).
+	先にゲームを終了してください：ゲームがデータフォルダー（セーブ）を使用しています。
+RecompLauncher chooses this folder: change it there.
+	このフォルダーは RecompLauncher が選択します：変更はそちらで行ってください。
+The data folder is already %s.
+	データフォルダーはすでに %s です。
+Nothing to move
+	移動するものはありません
+%s is inside the data folder itself: choose a folder outside %s.
+	%s はデータフォルダー自体の中にあります：%s の外にあるフォルダーを選択してください。
+%s is not empty: choose an empty folder, or one to put a new %s folder in.
+	%s は空ではありません：空のフォルダーか、新しい %s フォルダーを作成するフォルダーを選択してください。
+Cannot write in %s (no permission there?).
+	%s に書き込めません（権限がありませんか？）。
+Moving the data folder (%d files, %.1f GB) from %s to %s.
+	データフォルダー（%d ファイル、%.1f GB）を %s から %s に移動中。
+Moved (renamed).
+	移動しました（名前の変更）。
+The data folder stays at %s.
+	データフォルダーは %s のままです。
+Cancelled: the data folder stays at %s.
+	キャンセルしました：データフォルダーは %s のままです。
+The copy does not match (%d files, %d bytes; the folder has %d, %d): the data folder stays at %s.
+	コピーが一致しません（%d ファイル、%d バイト。フォルダーは %d、%d）：データフォルダーは %s のままです。
+Copied %d files (%.1f GB) and checked them.
+	%d ファイル（%.1f GB）をコピーして確認しました。
+Could not write %s beside the launcher (or in %s): the launcher would not find the new folder. Moving back.
+	%s をランチャーの隣（または %s 内）に書き込めませんでした：ランチャーが新しいフォルダーを見つけられなくなるため、元に戻します。
+%d settings that named files in it now name the new place.
+	その中のファイルを指していた設定 %d 件を、新しい場所を指すように変更しました。
+%s rewritten: the game finds its saves and imports in the new place.
+	%s を書き換えました：ゲームは新しい場所でセーブとインポートしたファイルを見つけます。
+Could not rewrite %s: Build once to update it.
+	%s を書き換えられませんでした：更新するには一度ビルドしてください。
+The old folder %s could not be deleted entirely (a file in use?): delete it yourself once the game runs fine. The launcher uses the new one.
+	古いフォルダー %s を完全には削除できませんでした（使用中のファイル？）：ゲームが正常に動作したら手動で削除してください。ランチャーは新しいフォルダーを使用します。
+The old folder %s is deleted.
+	古いフォルダー %s を削除しました。
+The data folder is now %s.
+	データフォルダーは %s になりました。
+Data folder moved
+	データフォルダーを移動しました
+the host address 7fff0000 is taken
+	ホストアドレス 7fff0000 は使用中です
+%s: %s
+	%s：%s
+%s: GCC (the game is built with Clang here)
+	%s：GCC（ここではゲームは Clang でビルドされます）
+%s (it has no H.264 encoder: it cannot convert the movies)
+	%s（H.264 エンコーダーがありません：ムービーを変換できません）
+Running: %s
+	実行中：%s
+(it asks for administrator permission first: answer that prompt -- it may be behind this window)
+	（最初に管理者権限を求められます：そのプロンプトに応答してください -- このウィンドウの後ろに隠れている場合があります）
+(this can take several minutes: the download is large. Cancel stops it.)
+	（数分かかることがあります：ダウンロードが大きいためです。「キャンセル」で中止できます。）
+Administrator permission was not given, so nothing was installed.
+	管理者権限が与えられなかったため、何もインストールされませんでした。
+%s could not be started.
+	%s を起動できませんでした。
+The install failed: %s
+	インストールに失敗しました：%s
+It is already installed: looking for it again.
+	すでにインストールされています：もう一度検索します。
+It is there anyway: found it.
+	結果的にインストールされていました：見つかりました。
+The install finished, but the launcher still cannot find a working %s.
+	インストールは完了しましたが、ランチャーはまだ動作する %s を見つけられません。
+%s It found: %s
+	%s 検出されたもの：%s
+(this winget is older: trying again without --disable-interactivity)
+	（この winget は古いバージョンです：--disable-interactivity なしで再試行します）
+%s did not finish in time and was stopped (no internet connection, a very slow download, or it waited for something). Try again, or install it yourself.
+	%s が時間内に終了しなかったため停止しました（インターネット接続がない、ダウンロードが非常に遅い、または何かを待っていた可能性があります）。もう一度試すか、手動でインストールしてください。
+The disk is full: free some space (the compiler needs about 1 GB), then try again.
+	ディスクがいっぱいです：空き容量を確保してから（コンパイラーには約 1 GB 必要です）、もう一度お試しください。
+The download failed: no internet connection, or a firewall, proxy or antivirus blocked it. Check the connection, then try again.
+	ダウンロードに失敗しました：インターネットに接続されていないか、ファイアウォール、プロキシ、ウイルス対策ソフトによってブロックされました。接続を確認してから、もう一度お試しください。
+winget could not download LLVM-MinGW (no internet connection, or a firewall, proxy or antivirus blocked it). Try again, or install it yourself.
+	winget が LLVM-MinGW をダウンロードできませんでした（インターネットに接続されていないか、ファイアウォール、プロキシ、ウイルス対策ソフトによってブロックされました）。もう一度試すか、手動でインストールしてください。
+The downloaded file was damaged or changed on the way (its checksum is wrong) -- often an antivirus or proxy. Try again, or install it yourself.
+	ダウンロードしたファイルが途中で破損または改変されました（チェックサムが一致しません） -- 多くの場合、ウイルス対策ソフトかプロキシが原因です。もう一度試すか、手動でインストールしてください。
+winget could not find the LLVM-MinGW package. Its package list may be out of date: in a terminal run  winget source update  then try again, or install it yourself.
+	winget が LLVM-MinGW パッケージを見つけられませんでした。パッケージリストが古い可能性があります：ターミナルで  winget source update  を実行してからもう一度試すか、手動でインストールしてください。
+winget's package sources are missing or broken. In a terminal run  winget source reset --force  (as administrator), then try again, or install it yourself.
+	winget のパッケージソースが見つからないか壊れています。ターミナルで  winget source reset --force  を（管理者として）実行してからもう一度試すか、手動でインストールしてください。
+winget found no LLVM-MinGW download for this computer. Install it yourself.
+	winget はこのコンピューター向けの LLVM-MinGW のダウンロードを見つけられませんでした。手動でインストールしてください。
+The install was interrupted.
+	インストールが中断されました。
+winget failed (code 0x%08X). Updating App Installer from the Microsoft Store often fixes winget; or install LLVM-MinGW yourself.
+	winget が失敗しました（コード 0x%08X）。Microsoft Store から「アプリ インストーラー」を更新すると winget が直ることがよくあります。または LLVM-MinGW を手動でインストールしてください。
+Access was denied while installing (an antivirus, or a folder the account cannot write). Install it yourself.
+	インストール中にアクセスが拒否されました（ウイルス対策ソフト、またはアカウントが書き込めないフォルダー）。手動でインストールしてください。
+winget failed (code 0x%08X: see the log above for what it said). Install it yourself.
+	winget が失敗しました（コード 0x%08X：出力内容は上のログを参照）。手動でインストールしてください。
+%s could not run (%s).
+	%s を実行できませんでした（%s）。
+Administrator permission was not given (the password prompt was cancelled or the password was wrong), so nothing was installed.
+	管理者権限が与えられなかったため（パスワードの入力がキャンセルされたか、パスワードが間違っていました）、何もインストールされませんでした。
+Another program is installing software right now (Software Updater, Discover, or automatic updates) and holds the package manager's lock. Wait for it to finish (or restart the computer), then try again.
+	別のプログラムが現在ソフトウェアをインストール中で（ソフトウェアの更新、Discover、自動更新など）、パッケージマネージャーをロックしています。完了するまで待つか（またはコンピューターを再起動して）、もう一度お試しください。
+An earlier install was interrupted. In a terminal run  sudo dpkg --configure -a  then try again.
+	以前のインストールが中断されました。ターミナルで  sudo dpkg --configure -a  を実行してから、もう一度お試しください。
+The package manager does not know the package (its package lists are old, or a needed repository -- e.g. universe on Ubuntu -- is off). Enable it, run  sudo apt update , then try again.
+	パッケージマネージャーがそのパッケージを認識していません（パッケージリストが古いか、必要なリポジトリ -- 例：Ubuntu の universe -- が無効です）。それを有効にして  sudo apt update  を実行してから、もう一度お試しください。
+pacman's database is locked: another pacman is running, or an earlier one left /var/lib/pacman/db.lck behind. Wait for it (or remove that file if nothing is installing), then try again.
+	pacman のデータベースがロックされています：別の pacman が実行中か、以前の pacman が /var/lib/pacman/db.lck を残しています。終了を待つか（何もインストールしていなければそのファイルを削除して）、もう一度お試しください。
+The packages' signatures could not be checked (pacman's keyring is out of date). In a terminal run  sudo pacman -Sy archlinux-keyring  then try again.
+	パッケージの署名を確認できませんでした（pacman のキーリングが古くなっています）。ターミナルで  sudo pacman -Sy archlinux-keyring  を実行してから、もう一度お試しください。
+The system's files are read-only (SteamOS: steamos-readonly). Install it yourself in Desktop Mode's Konsole.
+	システムのファイルが読み取り専用です（SteamOS：steamos-readonly）。デスクトップモードの Konsole で手動でインストールしてください。
+%s ended with code %d. What it printed is in the log above.
+	%s はコード %d で終了しました。出力内容は上のログにあります。
+Contents
+	中身
+the launcher's Wine needs Rosetta 2 (Apple's, for Intel programs), which is not installed
+	ランチャーの Wine には Rosetta 2（Intel 向けプログラム用の Apple のソフトウェア）が必要ですが、インストールされていません
+Install Rosetta 2
+	Rosetta 2 をインストール
+%s (%s)
+	%s（%s）
+DLSS is for Windows and Linux on x86-64
+	DLSS は x86-64 の Windows と Linux 用です
+DLSS is for the game built for this computer only
+	DLSS はこのコンピューター向けにビルドしたゲームでのみ使用できます
+it needs LLVM's linker (lld) beside Clang, and there is none
+	Clang の隣に LLVM のリンカー（lld）が必要ですが、見つかりません
+DLSS: no curl on this computer to download NVIDIA's files with%s.
+	DLSS：このコンピューターには NVIDIA のファイルをダウンロードするための curl がありません%s。
+Downloading NVIDIA DLSS
+	NVIDIA DLSS をダウンロード中
+DLSS: downloading NVIDIA's DLSS %s files (about %d MB, once) from github.com/NVIDIA/DLSS -- NVIDIA's license: %s
+	DLSS：NVIDIA の DLSS %s のファイル（約 %d MB、初回のみ）を github.com/NVIDIA/DLSS からダウンロード中 -- NVIDIA のライセンス：%s
+DLSS: downloading %s failed.
+	DLSS：%s のダウンロードに失敗しました。
+DLSS: %s is not the file expected (its size or SHA-256 differs): not used.
+	DLSS：%s は想定したファイルではありません（サイズまたは SHA-256 が異なります）：使用しません。
+DLSS: cannot write %s.
+	DLSS：%s を書き込めません。
+DLSS: cannot read %s.
+	DLSS：%s を読み込めません。
+Game speed: 1x to 8x in steps of 0.25x (F1 opens the menu, F1 again picks the slider, Left / Right change it)
+	ゲーム速度：0.25x 刻みで 1x～8x（F1 でメニューを開き、もう一度 F1 でスライダーを選択、左 / 右で変更）
+Time Hack
+	タイムハック
+In the F1 menu: the Doomsday clock's speed, 0x to 4x in steps of 0.25x; 0x stops it with no Chronostasis effect
+	F1 メニューで：ドゥームズデイクロックの速度を 0x～4x の間で 0.25x 刻みに設定。0x で停止します（クロノスタシスの効果なし）
+Max stats on / off: Lightning's HP, Strength and Magic at the game's caps; your own come back when off
+	最大ステータス オン / オフ：ライトニングの HP、物理攻撃力、魔法攻撃力をゲームの上限に。オフにすると元の値に戻ります
+Max gil on / off: 999,999,999 gil; your own gil comes back when off
+	最大ギル オン / オフ：999,999,999 ギル。オフにすると元の所持ギルに戻ります
+One-hit kills on / off
+	一撃必殺 オン / オフ
+Max EP on / off: EP always full, abilities cost nothing; your own EP comes back when off
+	最大 EP オン / オフ：EP は常に満タン、アビリティのコストなし。オフにすると元の EP に戻ります
+Quest rewards: the stat bonuses quests give (HP, Strength, Magic, ATB, EP) 1x, 2x, 4x, 8x, then back to 1x
+	クエスト報酬：クエストで得られるステータスボーナス（HP、物理攻撃力、魔法攻撃力、ATB、EP）を 1 倍、2 倍、4 倍、8 倍、そして 1 倍に戻します
+Invincible on / off: Lightning takes no damage in battle
+	無敵 オン / オフ：ライトニングは戦闘でダメージを受けません
+The Translation's below
+	翻訳の設定は下にあります
+Translation:
+	翻訳：
+%d .dat files
+	.dat ファイル %d 個
+Folders with save files (.dat) for the game to take in too; the newest copy of each save wins
+	ゲームが取り込むセーブファイル（.dat）のあるフォルダー。各セーブは最も新しいコピーが優先されます
+Import
+	インポート
+Boosters
+	ブースター
+Boosters:
+	ブースター：
+In the game these keys turn each one on and off (all start off; the state shows at the top left; saves keep your real values):
+	ゲーム中、これらのキーでそれぞれをオン / オフします（すべてオフで開始。状態は左上に表示。セーブには本来の値が保存されます）：
+Off: F2-F4 and F8-F10 do what the game makes them do
+	オフ：F2～F4 と F8～F10 はゲーム本来の動作をします
+not an encrypted file list
+	暗号化されたファイルリストではありません
+a damaged file list (its size)
+	破損したファイルリスト（サイズ）
+a file list that does not decrypt (another game version?)
+	復号できないファイルリスト（別のバージョンのゲーム？）
+a damaged file list
+	破損したファイルリスト
+a damaged file list (its header)
+	破損したファイルリスト（ヘッダー）
+a damaged file list (its chunk table)
+	破損したファイルリスト（チャンクテーブル）
+a damaged file list (a chunk)
+	破損したファイルリスト（チャンク）
+a damaged file list (a chunk does not decompress)
+	破損したファイルリスト（チャンクを展開できない）
+a damaged file list (an entry)
+	破損したファイルリスト（エントリー）
+a damaged file list (entry '%s')
+	破損したファイルリスト（エントリー '%s'）
+a file list chunk would be too big
+	ファイルリストのチャンクが大きすぎます
+Choose a mod's archive (a translation's .zip)
+	Mod のアーカイブを選択（翻訳の .zip）
+Choose a folder for the game's text (Export Text: a translation pack to start from)
+	ゲームのテキスト用のフォルダーを選択（テキストをエクスポート：翻訳パック作成の出発点）
+Choose where the launcher's data folder goes (an empty folder, or one to make it in)
+	ランチャーのデータフォルダーの場所を選択（空のフォルダー、またはその中に作成するフォルダー）
+%d .dat file%s in this folder.
+	このフォルダーに .dat ファイル %d 個%s。
+FSR 4: AMD's files could not be fetched: FSR 3.1 instead -- pick FSR 4 again to retry.
+	FSR 4：AMD のファイルを取得できませんでした。代わりに FSR 3.1 を使用します -- 再試行するにはもう一度 FSR 4 を選択してください。
+FSR 4: no curl on this computer to download AMD's files with.
+	FSR 4：このコンピューターには AMD のファイルをダウンロードするための curl がありません。
+FSR 4: downloading AMD's FidelityFX SDK %s Vulkan DLLs (about 36 MB, once) from github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK -- AMD's license: %s
+	FSR 4：AMD の FidelityFX SDK %s の Vulkan DLL（約 36 MB、初回のみ）を github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK からダウンロード中 -- AMD のライセンス：%s
+FSR 4: downloading %s failed.
+	FSR 4：%s のダウンロードに失敗しました。
+FSR 4: %s is not the file expected (its size or SHA-256 differs): not used.
+	FSR 4：%s は想定したファイルではありません（サイズまたは SHA-256 が異なります）：使用しません。
+FSR 4: cannot write %s.
+	FSR 4：%s を書き込めません。
+a different version of the game or a modified copy, SHA-256 %s…. This launcher needs the Steam release's own %s: in Steam, Properties > Installed Files > Verify integrity of game files
+	別のバージョンのゲームか改変されたコピーです（SHA-256 %s…）。このランチャーには Steam 版本来の %s が必要です：Steam で プロパティ > インストール済みファイル > ゲームファイルの整合性を確認
+%s could not start: %s
+	%s を起動できませんでした：%s
+This Mac/PC's graphics driver (Vulkan; on macOS MoltenVK) refused what the launcher needs. Please report it with this text (also in %s).
+	この Mac/PC のグラフィックドライバー（Vulkan、macOS では MoltenVK）が、ランチャーに必要な機能を拒否しました。このテキスト（%s にもあります）を添えて報告してください。
+cannot unpack
+	展開できません
+unknown error
+	不明なエラー
+Unpacking the ZIP
+	ZIP を展開中
+%s: %d of %d files (%.1f of %.1f GB)
+	%s：%d / %d ファイル（%.1f / %.1f GB）
+the ZIP ends early (at %d of the %d bytes needed): it is not whole -- download it again
+	ZIP が途中で終わっています（%d / %d バイト）：完全ではありません -- もう一度ダウンロードしてください
+the ZIP cannot be read at byte %d (%v): is the disk or drive it is on still there?
+	ZIP をバイト %d で読み込めません（%v）：ZIP があるディスクやドライブはまだ接続されていますか？
+cannot make the folder %s
+	フォルダー %s を作成できません
+cannot write %s (%v)
+	%s を書き込めません（%v）
+cannot write %s (%v): is the disk full?
+	%s を書き込めません（%v）：ディスクがいっぱいではありませんか？
+its contents do not match the ZIP's checksum: the ZIP is damaged -- download it again
+	内容が ZIP のチェックサムと一致しません：ZIP が破損しています -- もう一度ダウンロードしてください
+cannot rename %s (%v)
+	%s の名前を変更できません（%v）
+it is compressed in a way this launcher does not read (method %d): make the ZIP again with plain ZIP compression
+	このランチャーが読み込めない方式で圧縮されています（方式 %d）：通常の ZIP 圧縮で ZIP を作り直してください
+the ZIP is damaged where this file starts -- download it again
+	このファイルの開始位置で ZIP が破損しています -- もう一度ダウンロードしてください
+it is too big to unpack compressed (%d MB): make the ZIP again storing the big files uncompressed
+	圧縮されたままでは大きすぎて展開できません（%d MB）：大きなファイルを無圧縮で格納して ZIP を作り直してください
+it cannot be decompressed: the ZIP is damaged -- download it again
+	解凍できません：ZIP が破損しています -- もう一度ダウンロードしてください
+the ZIP's sizes for it do not agree: the ZIP is damaged -- download it again
+	このファイルについての ZIP 内のサイズ情報が一致しません：ZIP が破損しています -- もう一度ダウンロードしてください
+%s(exit %d)
+	%s（終了コード %d）
+%s is not a ZIP file (or it is damaged).
+	%s は ZIP ファイルではありません（または破損しています）。
+%s is not the FF XIII HD Project's ZIP (it has no %s). Get it with Get, from %s.
+	%s は FF XIII HD Project の ZIP ではありません（%s がありません）。%s から「入手」で入手してください。
+Not enough room: the import needs about %.0f GB free on the disk of %s while it runs, and there are %.1f GB. Free some space and Import again.
+	空き容量が足りません：インポート中は約 %.0f GB の空きが %s のディスクに必要ですが、%.1f GB しかありません。空き容量を確保して、もう一度インポートしてください。
+The files unpacked from the ZIP were kept in %s: the next Import goes on from them (delete that folder to free the space).
+	ZIP から展開したファイルは %s に残してあります：次回のインポートはその続きから行います（容量を空けるにはそのフォルダーを削除してください）。
+The ZIP has a file outside its folder (%s): not the mod's ZIP.
+	ZIP のフォルダー外にファイルがあります（%s）：この Mod の ZIP ではありません。
+Unpacked the ZIP: %d files (%.1f GB)
+	ZIP を展開しました：%d ファイル（%.1f GB）
+Unpacked the ZIP: %d files.
+	ZIP を展開しました：%d ファイル。
+%d of the ZIP's %d files were already unpacked (an earlier import's): kept.
+	%d 個のファイル（ZIP 内の全 %d 個中）はすでに展開済みでした（以前のインポートによるもの）：保持します。
+ZIP: %d files, %d unpacked before
+	ZIP：%d ファイル、うち %d は展開済み
+Checking that the mod's tools run%s
+	Mod のツールが動作するか確認中%s
+What it said: %s
+	出力内容：%s
+%.1f GB freed
+	%.1f GB を解放
+%d of the game's original archives that the HD Project's copies replace are deleted%s, freeing %.1f GB. The game then uses the HD textures only (HD Textures stays On), and the original game cannot start without them. To get them back, verify the game's files in Steam (Properties > Installed Files > Verify integrity of game files).
+	HD Project のコピーで置き換えられるゲームの元のアーカイブ %d 個%sを削除し、%.1f GB を解放します。以降ゲームは HD テクスチャのみを使用し（HD テクスチャはオンのまま）、元のゲームはそれなしでは起動できません。元に戻すには、Steam でゲームのファイルを確認してください（プロパティ > インストール済みファイル > ゲームファイルの整合性を確認）。
+%s is a RAR archive this launcher cannot read (encrypted, multi-part, or damaged).
+	%s はこのランチャーで読めない RAR アーカイブです（暗号化、分割、または破損）。
+%s is an old RAR (RAR 4) archive: unpack it with 7-Zip or WinRAR and make a ZIP of it, or get the mod again.
+	%s は古い RAR（RAR 4）アーカイブです：7-Zip または WinRAR で展開して ZIP にするか、Mod をもう一度入手してください。
+%s is not the HD Fonts and GUI mod (it has no hd_textures/hash_database.txt). Get it with Get, from %s.
+	%s は HD Fonts and GUI Mod ではありません（hd_textures/hash_database.txt がありません）。%s から「入手」で入手してください。
+Not enough room: the textures need about %.1f GB free on the disk of %s, and there are %.1f GB.
+	空き容量が足りません：テクスチャには約 %.1f GB の空きが %s のディスクに必要ですが、%.1f GB しかありません。
+The files unpacked so far were kept in %s: the next Import goes on from them.
+	これまでに展開したファイルは %s に残してあります：次回のインポートはその続きから行います。
+Unpacking
+	展開中
+Cannot write %s: %s.
+	%s を書き込めません：%s。
+Unpacked %d files (%.1f GB)
+	%d ファイルを展開しました（%.1f GB）
+%d of the %d files were already unpacked (an earlier import's): kept.
+	%d 個のファイル（全 %d 個中）はすでに展開済みでした（以前のインポートによるもの）：保持します。
+Cannot read %s: %v
+	%s を読み込めません：%v
+Could not delete %s (is the game running?).
+	%s を削除できませんでした（ゲームが実行中ではありませんか？）。
+Uninstall stopped: Uninstall again to delete the rest.
+	アンインストールを中止しました：残りを削除するには、もう一度アンインストールしてください。
+Deleted the HD Project's files in %s (its HD Fonts & GUI textures kept)
+	%s 内の HD Project のファイルを削除しました（HD Fonts & GUI のテクスチャは保持）
+Left:
+	残存：
+Deleted:
+	削除：
+High Quality
+	高品質
+Ultimate
+	アルティメット
+Costume Weapons
+	衣装の武器
+Lightning
+	ライトニング
+High Quality, Normal Hair
+	高品質、通常の髪
+Ultimate, Normal Hair
+	アルティメット、通常の髪
+Serah Farron
+	セラ・ファロン
+Lebreau
+	レブロ
+Rygdea
+	リグディ
+Jihl Nabaat
+	ジル・ナバート
+Snow
+	スノウ
+Bandaged (Estheim Residence)
+	包帯姿（エストハイム邸）
+Bare Chest
+	上半身裸
+Fang's Ragnarok
+	ファングのラグナロク
+Cid Raines
+	シド・レインズ
+Yaag Rosch
+	ヤーグ・ロッシュ
+Sazh
+	サッズ
+Gadot
+	ガドー
+Hope
+	ホープ
+Deportee Robe
+	パージ対象者のローブ
+Maqui
+	マーキー
+Vanille
+	ヴァニラ
+Nora Estheim
+	ノラ・エストハイム
+Fang
+	ファング
+Amodar
+	アモダ
+Bartholomew Estheim
+	バルトロメイ・エストハイム
+Yuj
+	ユージュ
+, weapon hidden
+	、武器非表示
+, weapon shown
+	、武器表示
+Importing %s
+	%s をインポート中
+Unpacking %s
+	%s を展開中
+%s has no Data/%s: not the HD Models+ version this launcher knows (4.1.7).
+	%s に Data/%s がありません：このランチャーが対応する HD Models+ のバージョン（4.1.7）ではありません。
+%s has no SupportFiles/FF XIII HD Models.exe.
+	%s に SupportFiles/FF XIII HD Models.exe がありません。
+HD Models+ imported. Pick each character's model on Features & Mods, then Apply HD Models.
+	HD Models+ をインポートしました。「機能と Mod」で各キャラクターのモデルを選び、「HD Models を適用」を押してください。
+HD Models+ imported
+	HD Models+ をインポートしました
+Import HD Models+'s ZIP first.
+	先に HD Models+ の ZIP をインポートしてください。
+Copying the mod's files
+	Mod のファイルをコピー中
+Reading the game's models
+	ゲームのモデルを読み込み中
+Cannot read the game's weiss_data/sys/filelist_scr%s.win32.bin.
+	ゲームの weiss_data/sys/filelist_scr%s.win32.bin を読み込めません。
+Cannot open the game's white_scr%s.win32.bin.
+	ゲームの white_scr%s.win32.bin を開けません。
+Cannot read %s from the game's white_scr%s.
+	%s をゲームの white_scr%s から読み込めません。
+Reading the game's models (%d)
+	ゲームのモデルを読み込み中（%d）
+The game's %s is not the original one (another mod's model, put into the game's files?). HD Models+ starts from the original models: restore the game's files (Steam: Verify integrity of game files) and Apply again.
+	ゲームの %s がオリジナルではありません（別の Mod のモデルがゲームのファイルに入れられている？）。HD Models+ はオリジナルのモデルから作成します：ゲームのファイルを復元してから（Steam：ゲームファイルの整合性を確認）、もう一度適用してください。
+The models tool is a Windows program: install Wine (Home tab: Check) and Apply again.
+	モデルツールは Windows プログラムです：Wine をインストールして（「ホーム」タブの「再確認」）、もう一度適用してください。
+The mod's Data/%s is missing: import its ZIP again.
+	Mod の Data/%s がありません：ZIP を再インポートしてください。
+The models tool could not make %s's %s model (Data\%s: exit %d). Log: %s
+	モデルツールが %s の %s モデルを作成できませんでした（Data\%s：終了コード %d）。ログ：%s
+The models tool made no %s for %s. Log: %s
+	モデルツールは %s（%s 用）を作成しませんでした。ログ：%s
+Every character is Original: the game's own models are used.
+	すべてのキャラクターがオリジナルです：ゲーム本来のモデルを使用します。
+HD Models+ applied to %d characters. The game uses them the next time it starts.
+	HD Models+ を %d 人のキャラクターに適用しました。次回のゲーム起動時から使用されます。
+HD Models+ applied
+	HD Models+ を適用しました
+Cannot copy %s (is there room?).
+	%s をコピーできません（空き容量は足りていますか？）。
+Compiler
+	コンパイラー
+Optimization
+	最適化
+Debugging
+	デバッグ
+Graphics Driver
+	グラフィックドライバー
+Button Icons
+	ボタンアイコン
+Hard Mode
+	Hard Mode（ハードモード）
+Console DLC
+	コンソール版 DLC
+A (Cross)
+	A（×）
+B (Circle)
+	B（○）
+X (Square)
+	X（□）
+Y (Triangle)
+	Y（△）
+LB (L1)
+	LB（L1）
+RB (R1)
+	RB（R1）
+Back (Select)
+	Back（Select）
+Start (Options)
+	Start（Options）
+Left Stick Click (L3)
+	左スティック押し込み（L3）
+Right Stick Click (R3)
+	右スティック押し込み（R3）
+D-Pad Up
+	方向キー上
+D-Pad Down
+	方向キー下
+D-Pad Left
+	方向キー左
+D-Pad Right
+	方向キー右
+LT (L2)
+	LT（L2）
+RT (R2)
+	RT（R2）
+Key %d
+	キー %d
+Each of the game's buttons, and the button on your controller that presses it
+	ゲームの各ボタンと、それを押すコントローラーのボタン
+Each of the game's buttons, and the button on your controller that presses it (no controller connected now)
+	ゲームの各ボタンと、それを押すコントローラーのボタン（現在コントローラー未接続）
+Reset Controller
+	コントローラーをリセット
+The game's prompts keep showing its own buttons. Two inputs never share a button: picking one that's taken swaps them.
+	ゲーム内の表示はゲーム本来のボタンのままです。2 つの入力が同じボタンを共有することはありません：使用中のボタンを選ぶと入れ替わります。
+Keys that act as other keys of the game
+	ゲームの別のキーとして動作するキー
+acts as
+	→
+Undo
+	元に戻す
+Remap a Key…
+	キーを割り当て直す…
+No keys remapped: every key is the game's own
+	割り当てを変更したキーはありません：すべてのキーはゲーム本来のものです
+Press a key, then the key of the game it is to act as
+	キーを押してから、それに動作させるゲームのキーを押してください
+Press the key to change…
+	変更するキーを押してください…
+Now press the key of the game that %s is to act as…
+	次に、%s に動作させるゲームのキーを押してください…
+Reset Keyboard
+	キーボードをリセット
+The game's prompts keep showing its own keys. The Boosters' F-keys, F11 (fullscreen) and F12 stay where they are.
+	ゲーム内の表示はゲーム本来のキーのままです。ブースターの F キー、F11（フルスクリーン）、F12 は変わりません。
+Scan Saves
+	セーブをスキャン
+Import Saves
+	セーブをインポート
+Install
+	インストール
+Export Text
+	テキストをエクスポート
+Translation
+	翻訳
+%s written
+	%s を書き込みました
+no renderer works on this computer
+	このコンピューターで動作するレンダラーがありません
+its fonts could not be made (the renderer makes no textures)
+	フォントを作成できませんでした（レンダラーがテクスチャを作成しません）
+Input Map
+	入力マップ
+Show the menu as icons only
+	メニューをアイコンのみで表示
+Show the menu with its names
+	メニューを名前付きで表示
+Game Recompilation & Modernization Suite
+	ゲーム リコンパイル＆モダナイズ スイート
+Running
+	実行中
+Built; a Build Option changed since: Build to Run builds it again
+	ビルド済み。その後ビルドオプションが変更されました：「ビルドして実行」で再ビルドします
+Built by another version of this launcher: Build it again
+	別のバージョンのランチャーでビルドされています：再ビルドしてください
+Build the game first.
+	先にゲームをビルドしてください。
+%s (asks for admin)
+	%s（管理者権限が必要）
+%s   (%d:%02d on this step)
+	%s   （このステップ %d:%02d）
+LIGHTNING RETURNS FINAL FANTASY XIII's cutscenes are Bink 2 videos (in the movie archives of weiss_data/movie, and maybe a few in weiss_data/zone).
+	LIGHTNING RETURNS FINAL FANTASY XIII のカットシーンは Bink 2 動画です（weiss_data/movie のムービーアーカイブ内と、場合によっては一部 weiss_data/zone 内）。
+Bink2: the game's own videos, played by its own Bink library (translated along with the game): nothing to convert, the original picture and sound.
+	Bink2：ゲーム本来の動画を、ゲーム自身の Bink ライブラリ（ゲームと一緒に変換済み）で再生します：変換不要で、元の映像と音声のままです。
+MP4: optional. Convert Movies on the Home tab makes them, once (it uses the game's Bink library on Windows, or through Wine); FFmpeg plays them (the system's decoder on Android), which is lighter for a slow computer. Discard Movies cuts the movie archives down afterwards to free their space; those cutscenes then play only from their MP4s.
+	MP4：任意。「ホーム」タブの「ムービーを変換」で一度だけ作成します（Windows ではゲームの Bink ライブラリを使用、それ以外では Wine 経由）。FFmpeg（Android ではシステムのデコーダー）で再生するため、遅いコンピューターでは負荷が軽くなります。その後「ムービーを破棄」でムービーアーカイブを切り詰めて容量を解放できます。以降、それらのカットシーンは MP4 からのみ再生されます。
+Movie archives discarded without their MP4s: have Steam verify the game's files to get them back.
+	MP4 のないムービーアーカイブが破棄されています：元に戻すには、Steam でゲームのファイルを検証してください。
+Saves
+	セーブ
+Original Game's Saves:
+	元のゲームのセーブ：
+Close the game first: it uses its save folder.
+	先にゲームを終了してください：ゲームがセーブフォルダーを使用しています。
+Scan Saves counts the saves of the original game: Steam Cloud's and those in its own save folder. Import Saves copies them into this game's save folder; the originals are not changed. A save already here with the same name and contents is skipped; a newer one replaces this game's (kept first in a backup folder).
+	「セーブをスキャン」は元のゲームのセーブ（Steam Cloud のものと本来のセーブフォルダーにあるもの）を数えます。「セーブをインポート」はそれらをこのゲームのセーブフォルダーにコピーします。元のファイルは変更されません。名前と内容が同じセーブがすでにある場合はスキップし、新しいものはこのゲームのセーブを置き換えます（先にバックアップフォルダーに保存）。
+This Game's Saves:
+	このゲームのセーブ：
+Open Save Folder
+	セーブフォルダーを開く
+1 save, in the data folder
+	セーブ 1 件（データフォルダー内）
+%d saves, in the data folder
+	セーブ %d 件（データフォルダー内）
+The only save folder the game reads and writes (in the data folder: Options > Launcher > Data Folder).
+	ゲームが読み書きする唯一のセーブフォルダー（データフォルダー内：オプション > ランチャー > データフォルダー）。
+%d x %d (Default)
+	%d x %d（既定）
+This %s GPU, whatever the scores; no Build needed
+	スコアに関係なくこの %s GPU を使用。ビルド不要
+That GPU is not in this computer now: the game takes the best one
+	その GPU は現在このコンピューターにありません：最適な GPU が使用されます
+The best GPU: a dedicated one first, then the one with the most features; no Build needed
+	最適な GPU：専用 GPU を優先し、次に機能が最も多いもの。ビルド不要
+%s; no Build needed
+	%s。ビルド不要
+Music:
+	音楽：
+The soundtrack (and a cutscene's music and effects)
+	サウンドトラック（およびカットシーンの音楽と効果音）
+Sound Effects:
+	効果音：
+Effects, menus, footsteps and surroundings
+	効果音、メニュー、足音、環境音
+Voices:
+	ボイス：
+Speech: battle calls, field talk and cutscene dialogue
+	セリフ：戦闘中の掛け声、フィールドでの会話、カットシーンの台詞
+Not converted
+	未変換
+Run Convert Movies (Home tab) for the cutscenes: LR's own Bink 2 files can't be played
+	カットシーンには「ムービーを変換」（「ホーム」タブ）を実行してください：LR 本来の Bink 2 ファイルは再生できません
+%d (Best)
+	%d（最適）
+Launcher
+	ランチャー
+Data Folder:
+	データフォルダー：
+Change…
+	変更…
+Open
+	開く
+RecompLauncher chooses this folder.
+	このフォルダーは RecompLauncher が選択します。
+Close the game first: it uses this folder (its saves).
+	先にゲームを終了してください：ゲームがこのフォルダー（セーブ）を使用しています。
+The launcher's own files: unpacked sources and compiled objects, tools, imported mods, and the game's saves and settings. Change… moves all of it to another folder.
+	ランチャー自身のファイル：展開したソースとコンパイル済みオブジェクト、ツール、インポートした Mod、ゲームのセーブと設定。「変更…」でこれらすべてを別のフォルダーに移動します。
+%s (Clang makes a faster game; no PGO with GCC)
+	%s（Clang の方がゲームが速くなります。GCC では PGO なし）
+%d Bink movie archives (weiss_data/movie) whose cutscenes all have their MP4 are cut down to their header, freeing %.1f GB. The game keeps playing the MP4s; to get the originals back, verify the game's files in Steam.
+	すべてのカットシーンに MP4 がある Bink ムービーアーカイブ %d 個（weiss_data/movie）をヘッダーだけに切り詰め、%.1f GB を解放します。ゲームは引き続き MP4 を再生します。元に戻すには、Steam でゲームのファイルを検証してください。
+%s %d movies without an MP4 are kept whole.
+	%s MP4 のないムービー %d 本はそのまま残されます。
+2. Unzip it to a folder of your own, for example C:\llvm-mingw.
+	2. 任意のフォルダー（例：C:\llvm-mingw）に展開します。
+3. Press Choose clang.exe… and pick bin\clang.exe in that folder (clang.exe, not clang++.exe).
+	3. 「clang.exe を選択…」を押し、そのフォルダー内の bin\clang.exe を選びます（clang++.exe ではなく clang.exe）。
+Open Terminal and run:  xcode-select --install  and follow Apple's installer. Or download "Command Line Tools for Xcode" from Apple's page (below; it needs an Apple account) and install it. Then press Check again.
+	ターミナルを開いて  xcode-select --install  を実行し、Apple のインストーラーに従ってください。または Apple のページ（下記。Apple アカウントが必要）から "Command Line Tools for Xcode" をダウンロードしてインストールしてください。その後「再確認」を押してください。
+Install it in a terminal, then press Check again:
+	ターミナルでインストールしてから「再確認」を押してください：
+Install Homebrew (brew.sh), then in Terminal:  brew install ffmpeg  -- then press Check again.
+	Homebrew（brew.sh）をインストールし、ターミナルで  brew install ffmpeg  を実行してから、「再確認」を押してください。
+Download a Windows build from the page below, unzip it, and put its bin folder on your PATH. Then press Check again.
+	下のページから Windows 版ビルドをダウンロードして展開し、その bin フォルダーを PATH に追加してください。その後「再確認」を押してください。
+Install it in a terminal (e.g.  sudo apt install ffmpeg  or  sudo dnf install ffmpeg-free ), then press Check again.
+	ターミナルでインストールしてから（例： sudo apt install ffmpeg  または  sudo dnf install ffmpeg-free ）、「再確認」を押してください。
+Install Wine from the page below (the macOS builds), or with Homebrew:  brew install --cask wine-stable  -- then press Check again.
+	下のページ（macOS 版ビルド）または Homebrew（ brew install --cask wine-stable ）で Wine をインストールしてから、「再確認」を押してください。
+Install Wine from your system's package manager or the page below, then press Check again. (Only Convert Movies needs it.)
+	システムのパッケージマネージャーまたは下のページから Wine をインストールしてから、「再確認」を押してください。（「ムービーを変換」でのみ必要です。）
+%s could not be installed automatically
+	%s を自動でインストールできませんでした
+Install it yourself instead
+	代わりに手動でインストール
+Download Page
+	ダウンロードページ
+Faster Enemy ATB:
+	敵の ATB 高速化：
+Enemies' ATB gauges fill faster: they act more often
+	敵の ATB ゲージが速く溜まり、行動回数が増えます
+Chain Bonus Limit:
+	チェーンボーナス上限：
+The chain gauge stops at 600% (not 999.9%); a stagger adds 60% (not 100%)
+	チェーンゲージの上限は 600%（999.9% ではなく）。ブレイク時の加算は 60%（100% ではなく）
+Enemy HP:
+	敵の HP：
++50% (Option 1)
+	+50%（オプション 1）
++75% (Option 2)
+	+75%（オプション 2）
+Mostly weak enemies (+50% / +75% under 100,000 HP); option 2 also +25% at 100,000, +10% from 1,000,000
+	主に弱い敵（HP 100,000 未満は +50% / +75%）。オプション 2 では 100,000 で +25%、1,000,000 以上は +10% も加算
+Enemy Strength & Magic:
+	敵の物理・魔法攻撃力：
++20% (Option 1)
+	+20%（オプション 1）
++35% (Option 2)
+	+35%（オプション 2）
+Each enemy's favored stat (balanced ones: both, +15% / +25%)
+	各敵の得意なステータス（バランス型は両方に +15% / +25%）
+Enemy Stagger Gauge:
+	敵のブレイクゲージ：
+Half Gain
+	上昇量半分
+Each attack fills an enemy's stagger gauge half as much: staggers take longer
+	攻撃ごとの敵のブレイクゲージの上昇量が半分になり、ブレイクまで時間がかかります
+Stagger Time:
+	ブレイク時間：
+A stagger lasts at most 33.75 s (not 45)
+	ブレイクの持続時間は最大 33.75 秒（45 秒ではなく）
+Vercingetorix Poison:
+	ヴェルキンゲトリクスのポイズン：
+More Resistant
+	耐性強化
+Mission 64's Vercingetorix resists Poison more (not immune)
+	ミッション 64 のヴェルキンゲトリクスがポイズンに強くなります（無効ではありません）
+Fewer Character HP:
+	キャラクターの HP 減少：
+About 20% less HP from Crystarium levels 1-8 (about 10% less by the end)
+	クリスタリウムのレベル 1～8 で得られる HP が約 20% 減少（最終的には約 10% 減）
+Harder Normal
+	ノーマル（難しめ）
+Easy Hard
+	ハード（易しめ）
+Hard
+	ハード
+Everything
+	すべて
+%s has no %s: not the Hard Mode version this launcher knows (1.16).
+	%s に %s がありません：このランチャーが対応する Hard Mode のバージョン（1.16）ではありません。
+Hard Mode: %d files imported. Pick its options on Features & Mods; they apply the next time the game starts.
+	Hard Mode：%d ファイルをインポートしました。「機能と Mod」でオプションを選んでください。次回のゲーム起動時に適用されます。
+Hard Mode imported
+	Hard Mode をインポートしました
+Looking for cutscenes in %s (%d%%)
+	%s 内でカットシーンを検索中（%d%%）
+Looking for cutscenes in %d zone archives (%.1f GB, once)
+	ゾーンアーカイブ %d 個の中からカットシーンを検索中（%.1f GB、初回のみ）
+Could not read %s: skipped
+	%s を読み込めませんでした：スキップ
+Found %d cutscenes in the zone archives
+	ゾーンアーカイブ内にカットシーンが %d 本見つかりました
+%d movies were discarded by an older launcher, which converted only the first of the cutscenes a movie file can hold: the others are gone from them. To get them back, have Steam verify the game's files (Properties > Installed Files > Verify integrity), then Convert Movies again.
+	以前のランチャーで %d 本のムービーが破棄されました。そのランチャーは 1 つのムービーファイルに入っている複数のカットシーンのうち最初のものしか変換しなかったため、残りのカットシーンは失われています。元に戻すには、Steam でゲームのファイルを確認してから（プロパティ > インストール済みファイル > 整合性を確認）、もう一度「ムービーを変換」を行ってください。
+Could not write %s
+	%s を書き込めませんでした
+Converting %d cutscenes (all of them, English and Japanese voices; it can be cancelled and continued later)
+	カットシーン %d 本を変換中（英語音声と日本語音声のすべて。キャンセルして後で続きから再開できます）
+WeissRecomp needs SDL2 for its window, and SDL2 is not installed.
+	WeissRecomp はウィンドウに SDL2 を必要としますが、SDL2 がインストールされていません。
+Install it now with %s? You will be asked for your password.
+	%s で今すぐインストールしますか？パスワードの入力を求められます。
+Install SDL2
+	SDL2 をインストール
+Installing SDL2 failed (%s exited with %d).
+	SDL2 のインストールに失敗しました（%s がコード %d で終了）。
+Install it yourself, then start WeissRecomp again:
+	自分でインストールしてから、WeissRecomp をもう一度起動してください：
+SDL2 is not installed. Install it, then start WeissRecomp again:
+	SDL2 がインストールされていません。インストールしてから、WeissRecomp をもう一度起動してください：
+WeissRecomp could not open its window.
+	WeissRecomp はウィンドウを開けませんでした。
+Quit
+	終了
+narrower than 16:9
+	16:9 より狭い
+A newer version is available
+	新しいバージョンがあります
+%s is out on GitHub (this launcher is %s). Download the new launcher from the releases page, then Build again with it.
+	%s が GitHub で公開されています（このランチャーは %s）。リリースページから新しいランチャーをダウンロードし、それを使ってもう一度ビルドしてください。
+Open Releases Page
+	リリースページを開く
+Not scanned yet: Scan Saves looks for the original game's saves (Steam Cloud's and its own save folder)
+	未スキャン：「セーブをスキャン」で元のゲームのセーブ（Steam Cloud のものと本来のセーブフォルダーのもの）を探します
+No saves of the original game found (Steam Cloud's folders and its own save folder)
+	元のゲームのセーブが見つかりません（Steam Cloud のフォルダーと本来のセーブフォルダー）
+Found %d saves: %d files in Steam Cloud's folders, %d in the original game's save folder
+	セーブが %d 件見つかりました：Steam Cloud のフォルダーに %d ファイル、元のゲームのセーブフォルダーに %d ファイル
+Cannot copy %s (%s).
+	%s をコピーできません（%s）。
+The copy of %s does not match it: not imported.
+	%s のコピーが元と一致しません：インポートしませんでした。
+Cannot put %s in place (%s).
+	%s を配置できません（%s）。
+Cannot make the game's save folder %s.
+	ゲームのセーブフォルダー %s を作成できません。
+The game's save folder: %s
+	ゲームのセーブフォルダー：%s
+No saves of the original game found.
+	元のゲームのセーブが見つかりません。
+No saves to import
+	インポートするセーブがありません
+No saves of the original game found
+	元のゲームのセーブが見つかりません
+Importing saves: %d of %d
+	セーブをインポート中：%d / %d
+the original game's save folder
+	元のゲームのセーブフォルダー
+%s: an older copy (%s, %s) skipped: a newer one was just imported.
+	%s：古いコピー（%s、%s）をスキップ：新しいものをインポートしたばかりです。
+%s: the game's is newer than %s's (%s): kept.
+	%s：ゲームのものが %s のもの（%s）より新しいため保持。
+%s: cannot keep the game's copy in %s first: not replaced.
+	%s：先にゲームのコピーを %s に保存できません：置き換えません。
+%s: replaced by %s's newer one (%s); the game's earlier one kept as %s.
+	%s：%s の新しいもの（%s）で置き換えました。ゲームの以前のものは %s として保持。
+%s: imported from %s (%s).
+	%s：%s からインポート（%s）。
+%d imported, %d replaced by newer ones, %d already here, %d kept (the game's newer), %d failed.
+	インポート %d 件、新しいもので置き換え %d 件、既存 %d 件、保持 %d 件（ゲーム側が新しい）、失敗 %d 件。
+Last import: %d imported, %d replaced, %d already here, %d kept, %d failed
+	前回のインポート：インポート %d、置き換え %d、既存 %d、保持 %d、失敗 %d
+Some saves could not be imported
+	一部のセーブをインポートできませんでした
+Saves imported
+	セーブをインポートしました
+%s (%d folders looked in).
+	%s（%d 個のフォルダーを検索）。
+Saves scanned
+	セーブをスキャンしました
+Saves of the original game found
+	元のゲームのセーブが見つかりました
+%d saves: %d files in Steam Cloud's folders, %d in the original game's save folder.
+	セーブ %d 件：Steam Cloud のフォルダーに %d ファイル、元のゲームのセーブフォルダーに %d ファイル。
+This game only uses its own save folder. Import copies these saves into it (the originals are not changed). You can import later too: Options > Saves.
+	このゲームは自身のセーブフォルダーのみを使用します。インポートすると、これらのセーブがそこにコピーされます（元のファイルは変更されません）。後でインポートすることもできます：オプション > セーブ。
+Not Now
+	後で
+The data folder was not moved
+	データフォルダーは移動されませんでした
+It stays where it was: %s
+	元の場所のままです：%s
+Normal Hair
+	通常の髪
+1 (Smaller)
+	1（小さく）
+5 (As Is)
+	5（そのまま）
+9 (Larger)
+	9（大きく）
+1 (Shorter)
+	1（短く）
+9 (Longer)
+	9（長く）
+Red
+	赤
+Violet
+	バイオレット
+Green
+	緑
+Pink
+	ピンク
+Blue (As Is)
+	青（そのまま）
+Cyan
+	シアン
+Purple
+	紫
+Grey
+	グレー
+Silver
+	シルバー
+White
+	白
+Light Natural
+	明るいナチュラル
+Lighter Natural
+	より明るいナチュラル
+Natural (As Is)
+	ナチュラル（そのまま）
+Darker Natural
+	より暗いナチュラル
+Dark Natural
+	暗いナチュラル
+Black
+	黒
+Hips
+	腰回り
+Legs
+	脚
+Waist
+	ウエスト
+Butt
+	ヒップ
+Bust
+	バスト
+Biceps
+	上腕二頭筋
+Arms
+	腕
+Neck
+	首
+Skirt
+	スカート
+Sari Color
+	サリーの色
+Fur Color
+	毛皮の色
+%s has no %s: not the Body Sculpting version this launcher knows (4.0.5).
+	%s に %s がありません：このランチャーが対応する Body Sculpting のバージョン（4.0.5）ではありません。
+%s has no XIII_Sculpting.bin.
+	%s に XIII_Sculpting.bin がありません。
+Body Sculpting imported. Pick the shapes on Features & Mods, then Apply Sculpting.
+	Body Sculpting をインポートしました。「機能と Mod」で体型を選び、「スカルプトを適用」を押してください。
+Body Sculpting imported
+	Body Sculpting をインポートしました
+an if the launcher does not read: %s %s %s
+	ランチャーが読み取れない if：%s %s %s
+the batch file does not end
+	バッチファイルが終わっていません
+the model file %s is not there
+	モデルファイル %s がありません
+an echo into another file: %q
+	別ファイルへの echo：%q
+Default
+	既定
+a goto without a label
+	ラベルのない goto
+a call without a label
+	ラベルのない call
+a call to a missing label :%s
+	存在しないラベル :%s への call
+a question the launcher does not know: %q
+	ランチャーが知らない質問：%q
+%q is not one of %q's keys
+	%q は %q のキーのいずれでもありません
+a set /A the launcher does not read: %q
+	ランチャーが読み取れない set /A：%q
+a set the launcher does not read: %q
+	ランチャーが読み取れない set：%q
+a command the launcher does not run: %q
+	ランチャーが実行しないコマンド：%q
+a goto to a missing label :%s
+	存在しないラベル :%s への goto
+Cannot read %s (import Body Sculpting again).
+	%s を読み込めません（Body Sculpting を再インポートしてください）。
+%s has no :CONTSCULPT
+	%s に :CONTSCULPT がありません
+%s: %s (is HD Models+ 4.1.7 imported?)
+	%s：%s（HD Models+ 4.1.7 はインポート済みですか？）
+%s's HD Models+ Ultimate model could not be sculpted (its .txt has no SCULPTING line: HD Models+ older than the mod?).
+	%s の HD Models+ アルティメットモデルをスカルプトできませんでした（.txt に SCULPTING 行がありません：HD Models+ がこの Mod より古い？）。
+Import Body Sculpting's ZIP first.
+	先に Body Sculpting の ZIP をインポートしてください。
+Body Sculpting reshapes HD Models+'s Ultimate models: import HD Models+ (Features & Mods) first.
+	Body Sculpting は HD Models+ のアルティメットモデルの体型を変更します：先に HD Models+ をインポートしてください（「機能と Mod」）。
+Copying HD Models+'s files
+	HD Models+ のファイルをコピー中
+HD Models+'s SupportFiles/FF XIII HD Models.exe is missing: import HD Models+ again.
+	HD Models+ の SupportFiles/FF XIII HD Models.exe がありません：HD Models+ を再インポートしてください。
+Cannot copy XIII_Sculpting.bin into %s.
+	XIII_Sculpting.bin を %s にコピーできません。
+The game's white_scr%s does not have the main characters' models.
+	ゲームの white_scr%s に主要キャラクターのモデルがありません。
+The game's %s is not the original one (another mod's model, put into the game's files?). Body Sculpting starts from the original models: restore the game's files (Steam: Verify integrity of game files) and Apply again.
+	ゲームの %s がオリジナルではありません（別の Mod のモデルがゲームのファイルに入れられている？）。Body Sculpting はオリジナルのモデルから作成します：ゲームのファイルを復元してから（Steam：ゲームファイルの整合性を確認）、もう一度適用してください。
+Sculpting %s
+	%s をスカルプト中
+HD Models+'s Data/%s is missing: import HD Models+ again.
+	HD Models+ の Data/%s がありません：HD Models+ を再インポートしてください。
+The models tool could not make %s's model (Data\%s: exit %d). Log: %s
+	モデルツールが %s のモデルを作成できませんでした（Data\%s：終了コード %d）。ログ：%s
+Every choice is as is: HD Models+'s models (or the game's) are used.
+	すべての選択がそのままです：HD Models+ のモデル（またはゲーム本来のもの）を使用します。
+Body Sculpting applied to %d characters (HD Models+'s Ultimate models, sculpted). The game uses them the next time it starts.
+	Body Sculpting を %d 人のキャラクターに適用しました（スカルプト済みの HD Models+ アルティメットモデル）。次回のゲーム起動時から使用されます。
+Body Sculpting applied
+	Body Sculpting を適用しました
+%s did not finish within %d minutes: stopped.
+	%s が %d 分以内に終了しませんでした：停止しました。
+%s did not finish within %d seconds: stopped.
+	%s が %d 秒以内に終了しませんでした：停止しました。
+%s printed nothing for %d minutes (stalled?): stopped.
+	%s が %d 分間何も出力しませんでした（応答なし？）：停止しました。
+%s printed nothing for %d seconds (stalled?): stopped.
+	%s が %d 秒間何も出力しませんでした（応答なし？）：停止しました。
+(%s is still running: %d min so far)
+	（%s はまだ実行中です：これまで %d 分）
+%s could not be stopped (it may run as administrator): the launcher no longer waits for it.
+	%s を停止できませんでした（管理者として実行されている可能性があります）：ランチャーはこれ以上待機しません。
+%s did not finish in time: stopped.
+	%s が時間内に終了しませんでした：停止しました。
+Translation %s is for %s, not %s: its text may not fit this game.
+	翻訳 %s は %s 用であり、%s 用ではありません：テキストがこのゲームに合わない可能性があります。
+Translation %s%s imported (%d text files%s): it replaces the %s text. Chosen on Features & Mods > Language; it applies the next time the game starts.
+	翻訳 %s%s をインポートしました（テキストファイル %d 個%s）：%s のテキストを置き換えます。「機能と Mod」>「言語」で選択でき、次回のゲーム起動時に適用されます。
+, %d lines that cannot be used: see above
+	、使用できない行が %d 行：上記参照
+%s, %s
+	%s、%s
+%s: %d more
+	%s：ほか %d 件
+Cannot read translation.txt from the ZIP: %s.
+	ZIP から translation.txt を読み込めません：%s。
+%s: its translation.txt names no language it replaces (base = english, french, german, italian, spanish, japanese, koreana or tchinese).
+	%s：translation.txt に置き換える言語の指定がありません（base = english, french, german, italian, spanish, japanese, koreana または tchinese）。
+Importing %s (%d files)
+	%s をインポート中（%d ファイル）
+Translation imported
+	翻訳をインポートしました
+%s has no translation.txt.
+	%s に translation.txt がありません。
+%s: its translation.txt names no language it replaces.
+	%s：translation.txt に置き換える言語の指定がありません。
+Cannot copy %s to %s.
+	%s を %s にコピーできません。
+Cannot write %s
+	%s を書き込めません
+No text in %s.
+	%s にテキストがありません。
+Cannot write in %s
+	%s に書き込めません
+%d text files left out: not the game's text layout (placeholders such as "event test").
+	%d 個のテキストファイルを除外：ゲームのテキスト構成ではありません（"event test" などのプレースホルダー）。
+Exported %d text files of the %s text to %s.
+	%d 個のテキストファイル（%s のテキスト）を %s にエクスポートしました。
+Text exported
+	テキストをエクスポートしました
+None
+	なし
+Export Text…
+	テキストをエクスポート…
+A pack of translated text (menus, subtitles, all of it): Export Text… writes the game's to start one
+	翻訳されたテキストのパック（メニュー、字幕など、すべて）：「テキストをエクスポート…」でゲームのテキストを書き出して作成を始められます
+Replaces the %s text%s%s
+	%s のテキストを置き換えます%s%s
+, by 
+	、作成者： 
+cannot read %s
+	%s を読み込めません
+Exporting the %s text (%d files)
+	%s のテキストをエクスポート中（%d ファイル）
+line %d: no tab after the ID
+	%d 行目：ID の後にタブがありません
+line %d (%s): %q is not a character the game has (or a broken {..} code)
+	%d 行目（%s）：%q はゲームにない文字です（または壊れた {..} コード）
+%d of %d
+	%d / %d
+Needs LLVM's linker, lld (e.g. brew install lld).
+	LLVM のリンカー lld が必要です（例：brew install lld）。
+The game's brightness, not the cutscenes' (a gain: black stays black); no Build needed
+	ゲーム本編の明るさ（カットシーンは別）。ゲイン調整で黒は黒のまま。ビルド不要
+The game's contrast about mid-gray; no Build needed
+	ゲーム本編のコントラスト（中間グレー基準）。ビルド不要
+The game's color strength: above 100% for richer colors; no Build needed
+	ゲーム本編の色の濃さ：100% 超でより鮮やかに。ビルド不要
+Output Resolution:
+	出力解像度：
+Internal Resolution:
+	内部解像度：
+Native (the Output Resolution)
+	ネイティブ（出力解像度）
+The game drawn at %d x %d, upscaled by %s to %d x %d: faster, a little softer; no Build needed
+	ゲームを %d x %d で描画し、%s で %d x %d にアップスケール：高速、やや柔らかめ。ビルド不要
+DLSS / FSR at the Output Resolution: anti-aliasing only; lower is faster; no Build needed
+	出力解像度での DLSS / FSR：アンチエイリアスのみ。低いほど高速。ビルド不要
+AMD FSR 4.1 on Radeon RX 6000 / 7000 / 9000, FSR 4.1 Lite on Ryzen AI 300 / 400 and Z2 handhelds (AMD's DLL picks the model by GPU; files downloaded once; FSR 3.1 on other GPUs)
+	Radeon RX 6000 / 7000 / 9000 では AMD FSR 4.1、Ryzen AI 300 / 400 と Z2 携帯機では FSR 4.1 Lite（モデルは AMD の DLL が GPU に応じて選択。ファイルは初回のみダウンロード。他の GPU では FSR 3.1）
+AMD FSR 3.1 (temporal; AMD's DLL)
+	AMD FSR 3.1（テンポラル。AMD の DLL）
+AMD FSR 3.1 (temporal)
+	AMD FSR 3.1（テンポラル）
+NVIDIA DLSS 4, preset J: the same cost as K, less ghosting in some scenes
+	NVIDIA DLSS 4、プリセット J：K と同じ負荷で、一部のシーンでゴーストが少ない
+NVIDIA DLSS 4, preset K: the default DLSS 4, lighter on RTX 20 and 30 GPUs
+	NVIDIA DLSS 4、プリセット K：DLSS 4 の既定。RTX 20 / 30 シリーズの GPU で軽い
+NVIDIA DLSS 4.5, preset L: the best quality, a little costlier than M
+	NVIDIA DLSS 4.5、プリセット L：最高画質。M より少し重い
+NVIDIA DLSS 4.5, preset M: close to L for less, may shimmer in foliage
+	NVIDIA DLSS 4.5、プリセット M：L に近い画質でより軽い。草木がちらつくことがあります
+the build failed
+	ビルドに失敗しました
+Display:
+	ディスプレイ:
+Primary (Default)
+	メイン（既定）
+Display 1
+	ディスプレイ 1
+Display 2
+	ディスプレイ 2
+Display 3
+	ディスプレイ 3
+Display 4
+	ディスプレイ 4
+Last Used
+	前回の場所
+Opens where the window was when the game last closed
+	前回ゲームを終了したときのウィンドウの位置で開きます
+Opens on that display (the primary if it is not connected); fullscreen there too
+	そのディスプレイで開きます（接続されていなければメイン）。フルスクリーンもそこで
+Opens on the system's main display
+	システムのメインディスプレイで開きます
+Keep Mouse in Window:
+	マウスをウィンドウ内に留める:
+The pointer cannot leave the game's window while it has the focus (Alt+Tab still works)
+	ゲームのウィンドウがアクティブな間、ポインターはウィンドウの外に出ません（Alt+Tab は使えます）
+The pointer moves freely to other displays
+	ポインターは他のディスプレイへ自由に移動します
+Field of View:
+	視野:
+The 3D view's field of view, 100% being the game's own: higher shows more, lower zooms in
+	3D 表示の視野：100% がゲーム本来の視野で、上げるほど広く表示され、下げるほどズームインします
+Compiling %d of %d files, %d at a time (%d cores, but %d MB of memory free)
+	%d / %d 個のファイルをコンパイル中、同時に %d 個（%d コアですが、空きメモリは %d MB）
+Files that stopped compiling without a message: %d -- compiling them again, one at a time
+	メッセージなしでコンパイルが止まったファイル: %d -- 1 つずつ再コンパイルします
+Compiling again: %d of %d (%s)
+	再コンパイル中: %d / %d（%s）
+The computer ran out of memory: close other programs, or make the page file larger, and Build again.
+	メモリが不足しました: 他のプログラムを閉じるか、ページファイルを大きくしてから、もう一度ビルドしてください。
+The compiler crashed: Build again; if it keeps happening, Clear Cache and Build (it then installs the compiler again if needed).
+	コンパイラがクラッシュしました: もう一度ビルドしてください。繰り返す場合はキャッシュを消去してからビルドしてください（必要ならコンパイラを再インストールします）。
+A file the compiler needs is missing (a security program may have removed it): Clear Cache, then Build.
+	コンパイラに必要なファイルがありません（セキュリティソフトが削除した可能性があります）: キャッシュを消去してからビルドしてください。
+It was stopped (or could not be waited for). A security program may have stopped it: allow the launcher's folder, then Build again.
+	停止されました（または終了を待てませんでした）。セキュリティソフトが止めた可能性があります: ランチャーのフォルダーを許可してから、もう一度ビルドしてください。
+Most likely the computer ran out of memory, or a security program stopped it: close other programs and Build again.
+	おそらくメモリ不足か、セキュリティソフトが止めました: 他のプログラムを閉じて、もう一度ビルドしてください。
+FFmpeg: unpacked the launcher's own again (%s): it was missing or changed
+	FFmpeg: ランチャー同梱のものを再展開しました（%s）: 見つからないか変更されていました
+FFmpeg: the launcher's own could not be written to %s. Is the disk full, or did a security program block it? Allow that folder in it, then try again.
+	FFmpeg: ランチャー同梱のものを %s に書き込めませんでした。ディスクがいっぱいか、セキュリティソフトがブロックしていませんか？ そのフォルダーを許可してから、もう一度お試しください。
+FFmpeg: %s cannot do this (it lacks an encoder or decoder needed)
+	FFmpeg: %s ではできません（必要なエンコーダーかデコーダーがありません）
+FFmpeg: using %s instead
+	FFmpeg: 代わりに %s を使います
+FFmpeg: none found. Install FFmpeg (Home > Requirements), then try again.
+	FFmpeg: 見つかりません。FFmpeg をインストールしてから（ホーム > 必要なもの）、もう一度お試しください。
+FFmpeg: none of these could be used: %s. Install FFmpeg (Home > Requirements: Install it for me), or allow the launcher's folder in your security program, then try again.
+	FFmpeg: どれも使えませんでした: %s。FFmpeg をインストールするか（ホーム > 必要なもの: 自動でインストール）、セキュリティソフトでランチャーのフォルダーを許可してから、もう一度お試しください。
+FFmpeg could not be started: %s%s. If a security program (antivirus) blocked or removed it, allow that file or the launcher's folder, then try again.
+	FFmpeg を起動できませんでした: %s%s。セキュリティソフト（ウイルス対策）がブロックまたは削除した場合は、そのファイルかランチャーのフォルダーを許可してから、もう一度お試しください。
+FFmpeg (%s) stopped at once (exit code %d).
+	FFmpeg（%s）がすぐに終了しました（終了コード %d）。
+FFmpeg (%s) stopped at once under Wine (exit code %d).
+	FFmpeg（%s）が Wine 上ですぐに終了しました（終了コード %d）。
+FFmpeg ready: %s
+	FFmpeg の準備完了: %s
+Wine cannot run FFmpeg (%s; exit code %d).
+	Wine で FFmpeg を実行できません（%s、終了コード %d）。
+Saves per Steam Account: each account's Steam Cloud saves go into its own folder (steam_<account>) in %s
+	Steam アカウントごとのセーブ: 各アカウントの Steam クラウドのセーブは %s 内のそれぞれのフォルダー（steam_<アカウント>）に入ります
+21:9, 32:9 and 48:9: the 3D drawn across the whole width
+	21:9、32:9、48:9: 3D を横幅いっぱいに描画
+21:9, 32:9 and 48:9: the 3D across the whole width; the menus, HUD and movies keep their 16:9 shape in the middle
+	21:9、32:9、48:9: 3D は横幅いっぱい。メニュー、HUD、ムービーは中央に 16:9 のまま
