@@ -194,6 +194,7 @@ Settings :: struct {
 	gui_scale:        int, // Options > GUI Scale, percent 50..200 (100: the game's own): XRC_GUI_SCALE (hle_d3d9.c gui_scale: the battle HUD and menus, the
 	                       // field's centred menus and prompts; read live, no Build). Also in the game's F1 menu
 	mouse_sens:       int, // Options > Audio & Controls > Mouse Sensitivity, percent 20..400 (100: the game's own): XRC_MOUSE_SENS (xrc_rt.c; Android: the touch camera)
+	menu_combo:       u8, // Input Map > Options Menu: 0 Start + Select (default), 1 LB + RB (XIII-2: held 600 ms) -- XRC_MENU_COMBO
 	pad_map:          [16]u8, // Input Map > Controller: the game's input k from the controller's button pad_map[k] - 1 (0: its own; inputmap.odin)
 	key_map:          [256]u8, // Input Map > Keyboard: the key p (SDL scancode) acts as the game's key key_map[p] (0: itself)
 	hard:             [8]u8, // Features & Mods > Hard Mode: each option's choice (mods.odin HARD_MODS; 0 Off)
@@ -308,6 +309,8 @@ load_settings :: proc() {
 			if n_ok && n >= 50 && n <= 150 {settings.game_contrast = n}
 		case "game_saturation":
 			if n_ok && n >= 0 && n <= 200 {settings.game_saturation = n}
+		case "menu_combo":
+			settings.menu_combo = v == "1" ? 1 : 0
 		case "pad_map":
 			pad_map_parse(v)
 		case "key_map":
@@ -436,6 +439,7 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "vol_music %d\nvol_sfx %d\nvol_voice %d\nmouse_sens %d\n", settings.vol_music, settings.vol_sfx, settings.vol_voice, settings.mouse_sens)
 	fmt.sbprintf(&b, "gui_scale %d\n", settings.gui_scale)
 	fmt.sbprintf(&b, "boost %d\n", settings.boost ? 1 : 0)
+	if settings.menu_combo != 0 {fmt.sbprintf(&b, "menu_combo %d\n", settings.menu_combo)}
 	if t := pad_map_text(settings); t != "" {fmt.sbprintf(&b, "pad_map %s\n", t)}
 	if t := key_map_text(settings); t != "" {fmt.sbprintf(&b, "key_map %s\n", t)}
 	fmt.sbprintf(&b, "pad_once %d\n", settings.pad_once ? 1 : 0)

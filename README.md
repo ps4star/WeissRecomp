@@ -79,7 +79,7 @@ macOS support has not been run on a Mac yet. Reports of what works and what does
 
 The options are saved between sessions, on two tabs:
 
-- **Game Options:** passed to the game when it starts, so they take effect the next time you start the game, with no rebuild. Most of them can also be changed while you play, in the in-game options menu (**F1**).
+- **Game Options:** passed to the game when it starts, so they take effect the next time you start the game, with no rebuild. Most of them can also be changed while you play, in the in-game options menu (**F1**, or **Start and Select together** on a controller; **LB and RB** instead with Input Map > Options Menu).
 - **Build Options:** only what changes how the game is compiled: **Compiler**, **Optimization Level**, **Profile-Guided Optimization** (no profile for this game yet: it is skipped), **Link-Time Optimization**, **Experimental Optimizations** and **Debug & Profile Tools**.
 
 **GPU** picks the graphics card the game draws with. **Auto** (the default) takes the best one, and shows its name: a dedicated graphics card always comes before a GPU built into the processor, and among GPUs of the same kind the one with the newest Vulkan version, the most features and extensions and the most video memory wins. So on a laptop with both, the game uses the dedicated card. Every GPU the computer has is listed by name; choose one to make the game use it whatever the others are. If the chosen GPU is gone later (an external GPU unplugged, a new card), the game takes the best one instead, and the row says so. The game's log lists every GPU with its score and says which one it took. No Build needed.
@@ -97,7 +97,7 @@ Things that work differently from WhiteRecomp:
 - **Volume:** **Music**, **Sound Effects** and **Voices** sliders (Options > Audio & Controls), 0 to 200% each.
 - **Anti-aliasing:** FXAA (default), TAA, FSR 3.1, FSR 4.1 (AMD; FSR 4.1 Lite on Ryzen AI and handheld APUs), DLSS 4 (J, K) and DLSS 4.5 (L, M) (NVIDIA), at native resolution or upscaling from the Internal Resolution, as in WhiteRecomp; no MSAA (LIGHTNING RETURNS has none). Please report anything that looks wrong with the temporal methods.
 - **Voice:** English or Japanese (Features & Mods > Language), with **Subtitles & UI** in English, Japanese, French, German, Italian, Spanish, Korean or Traditional Chinese (all of them are in the game's files, the North America / Europe edition's included).
-- **Input Map:** controller and keyboard remapping as in WhiteRecomp. Controllers are read through SDL2 (Xbox, PlayStation, Switch and most others), presented to the game as an Xbox 360 controller; one SDL2 has no layout for is given a standard one.
+- **Input Map:** controller and keyboard remapping as in WhiteRecomp. Controllers are read through SDL2 (Xbox, PlayStation, Switch and most others), presented to the game as an Xbox 360 controller; one SDL2 has no layout for is given a standard one. **Options Menu** picks the buttons that open the in-game options menu: **Start + Select** (default) or **LB + RB**; F1 always works, and Cross-Compile builds take the setting too.
 - **Steam Integration:** untested on this game so far.
 - **HD Fonts & GUI:** the one HD mod for this game so far, Dendonflo's [HD Fonts and GUI](https://www.nexusmods.com/lightningreturnsfinalfantasy13/mods/33) (Features & Mods > HD Textures): **Get** opens its page (download its MANUAL INSTALL ZIP), **Import ZIP…** unpacks it beside the game's files (nothing in the game folder is changed), and the **HD Textures** switch turns it on or off. Its `version.dll` is never used: the port reads the textures itself.
 - **Field of View:** the 3D view's field of view as a share of the game's own, **80%** to **150%** (**100%**, the default, is exactly the game's); the HUD, menus and movies are untouched. **F5** / **F6** in the game step it by 5%, **F7** puts it back to 100%. No Build needed; also in the in-game menu (Graphics).
@@ -113,7 +113,7 @@ Things that work differently from WhiteRecomp:
 
 ## Cross-Compile
 
-The **Cross-Compile** tab builds the game for **Linux ARM64** (a Raspberry Pi 5, an ARM laptop), with the Options tab's options. It needs Clang and LLVM's linker (lld). This hasn't been tested with LIGHTNING RETURNS yet.
+The **Cross-Compile** tab builds the game for another kind of computer, with the Options tab's options, as WhiteRecomp's does: **Linux ARM64** (a Raspberry Pi 5, an ARM laptop), **Android ARM64** (an APK the launcher writes and signs itself; keep `android_key.bin` and `android_cert.der` in its data folder, since Android updates the app only when it's signed by the same key), **iOS / iPadOS** (an .ipa to sideload; it needs Apple's iPhoneOS SDK in the data folder's `ios_sdk` folder) or **Windows ARM64** (Windows 11 on ARM PCs; on Windows the launcher installs LLVM-MinGW for it at the first Build). It needs Clang and LLVM's linker (lld). Each output folder's `README.txt` has the steps. None of these has been tried with LIGHTNING RETURNS on a device yet: reports are welcome.
 
 ## What the download contains
 
