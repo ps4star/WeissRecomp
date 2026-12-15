@@ -2405,3 +2405,7 @@ This launcher's APK files for %s are damaged (%s: AndroidManifest.xml is not com
 	이 런처의 %s용 APK 파일이 손상되었습니다(%s: AndroidManifest.xml이 컴파일되지 않음). 신고해 주세요: 이것으로 만든 APK는 설치되지 않습니다.
 Android 10 or newer, 64-bit ARM, Vulkan: an APK to install (new: not yet tried on a phone)
 	Android 10 이상, 64비트 ARM, Vulkan: 설치할 APK(신규: 아직 휴대폰에서 시험하지 않음)
+The compiler found before (%s) is no longer there: looking again.
+	이전에 찾은 컴파일러(%s)가 더 이상 없습니다: 다시 찾는 중입니다.
+Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
+	LLVM-MinGW를 다시 다운로드하는 중입니다(삭제된 런처 전용 컴파일러).

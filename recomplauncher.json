@@ -482,6 +482,70 @@
    }
   },
   {
+   "id": "fov",
+   "label": "Field of View",
+   "group": "Display",
+   "help": "The 3D view's field of view: 100 is the game's own, higher shows more, lower zooms in.",
+   "slider": {
+    "key": "XRC_FOV",
+    "min": 80,
+    "max": 150,
+    "step": 5,
+    "format": "%d"
+   },
+   "defaults": {
+    "XRC_FOV": "100"
+   }
+  },
+  {
+   "id": "game_brightness",
+   "label": "Brightness",
+   "group": "Display",
+   "help": "The game's picture (not the cutscenes'): 100 is its own; black stays black.",
+   "slider": {
+    "key": "XRC_GAME_BRIGHTNESS",
+    "min": 50,
+    "max": 150,
+    "step": 5,
+    "format": "%d"
+   },
+   "defaults": {
+    "XRC_GAME_BRIGHTNESS": "100"
+   }
+  },
+  {
+   "id": "game_contrast",
+   "label": "Contrast",
+   "group": "Display",
+   "help": "The game's picture (not the cutscenes'): 100 is its own.",
+   "slider": {
+    "key": "XRC_GAME_CONTRAST",
+    "min": 50,
+    "max": 150,
+    "step": 5,
+    "format": "%d"
+   },
+   "defaults": {
+    "XRC_GAME_CONTRAST": "100"
+   }
+  },
+  {
+   "id": "game_saturation",
+   "label": "Saturation",
+   "group": "Display",
+   "help": "The game's picture (not the cutscenes'): 100 is its own, 0 black and white.",
+   "slider": {
+    "key": "XRC_GAME_SATURATION",
+    "min": 0,
+    "max": 200,
+    "step": 5,
+    "format": "%d"
+   },
+   "defaults": {
+    "XRC_GAME_SATURATION": "100"
+   }
+  },
+  {
    "id": "fullscreen",
    "label": "Start Fullscreen",
    "group": "Display",
@@ -760,8 +824,8 @@
   },
   {
    "id": "voice",
-   "label": "Voices",
-   "group": "Cutscenes",
+   "label": "Voice",
+   "group": "Language",
    "help": "The spoken language, in cutscenes and battles.",
    "choices": [
     {
@@ -779,6 +843,65 @@
    ],
    "defaults": {
     "XRC_VOICE": "english"
+   }
+  },
+  {
+   "id": "subs",
+   "label": "Subtitles & UI",
+   "group": "Language",
+   "help": "The language of subtitles, menus and all other text.",
+   "choices": [
+    {
+     "label": "English",
+     "set": {
+      "XRC_LANGUAGE": "english"
+     }
+    },
+    {
+     "label": "Japanese",
+     "set": {
+      "XRC_LANGUAGE": "japanese"
+     }
+    },
+    {
+     "label": "French",
+     "set": {
+      "XRC_LANGUAGE": "french"
+     }
+    },
+    {
+     "label": "German",
+     "set": {
+      "XRC_LANGUAGE": "german"
+     }
+    },
+    {
+     "label": "Italian",
+     "set": {
+      "XRC_LANGUAGE": "italian"
+     }
+    },
+    {
+     "label": "Spanish",
+     "set": {
+      "XRC_LANGUAGE": "spanish"
+     }
+    },
+    {
+     "label": "Korean",
+     "set": {
+      "XRC_LANGUAGE": "koreana"
+     }
+    },
+    {
+     "label": "Traditional Chinese",
+     "set": {
+      "XRC_LANGUAGE": "tchinese"
+     }
+    }
+   ],
+   "defaults": {
+    "XRC_LANGUAGE": "english"
    }
   },
   {
@@ -865,6 +988,29 @@
    }
   },
   {
+   "id": "mouse_confine",
+   "label": "Keep Mouse in Window",
+   "group": "Audio & Controls",
+   "help": "The pointer stays inside the game's window.",
+   "choices": [
+    {
+     "label": "Off",
+     "set": {
+      "XRC_MOUSE_CONFINE": "0"
+     }
+    },
+    {
+     "label": "On",
+     "set": {
+      "XRC_MOUSE_CONFINE": "1"
+     }
+    }
+   ],
+   "defaults": {
+    "XRC_MOUSE_CONFINE": "0"
+   }
+  },
+  {
    "id": "vibration",
    "label": "Vibration",
    "group": "Audio & Controls",
@@ -885,6 +1031,29 @@
    ],
    "defaults": {
     "XRC_VIBRATION": "1"
+   }
+  },
+  {
+   "id": "menu_combo",
+   "label": "Options Menu Buttons",
+   "group": "Audio & Controls",
+   "help": "The controller buttons that open the in-game options menu (F1 on the keyboard).",
+   "choices": [
+    {
+     "label": "Start + Select",
+     "set": {
+      "XRC_MENU_COMBO": "startselect"
+     }
+    },
+    {
+     "label": "LB + RB",
+     "set": {
+      "XRC_MENU_COMBO": "lbrb"
+     }
+    }
+   ],
+   "defaults": {
+    "XRC_MENU_COMBO": "startselect"
    }
   },
   {
@@ -937,6 +1106,29 @@
    ],
    "defaults": {
     "XRC_SNAP_OFFLINE": "0"
+   }
+  },
+  {
+   "id": "boost",
+   "label": "Boosters",
+   "group": "Gameplay",
+   "help": "Cheats for a faster game, each turned on and off in the game's F1 menu (BOOSTERS) or with F1-F4, F8: game speed, max stats, gil and CP, one-hit kills and more.",
+   "choices": [
+    {
+     "label": "Off",
+     "set": {
+      "XRC_BOOST": "0"
+     }
+    },
+    {
+     "label": "On",
+     "set": {
+      "XRC_BOOST": "1"
+     }
+    }
+   ],
+   "defaults": {
+    "XRC_BOOST": "0"
    }
   },
   {

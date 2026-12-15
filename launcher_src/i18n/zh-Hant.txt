@@ -2433,3 +2433,7 @@ This launcher's APK files for %s are damaged (%s: AndroidManifest.xml is not com
 	此啟動器用於 %s 的 APK 檔案已損壞(%s：AndroidManifest.xml 未編譯)。請回報此問題：用它們製作的 APK 無法安裝。
 Android 10 or newer, 64-bit ARM, Vulkan: an APK to install (new: not yet tried on a phone)
 	Android 10 或更新版本、64 位元 ARM、Vulkan：可安裝的 APK(新功能：尚未在手機上試過)
+The compiler found before (%s) is no longer there: looking again.
+	先前找到的編譯器(%s)已不存在:正在重新尋找。
+Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
+	正在重新下載 LLVM-MinGW(啟動器自帶的編譯器,已被刪除)。

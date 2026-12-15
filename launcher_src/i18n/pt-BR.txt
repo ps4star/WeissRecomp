@@ -2353,3 +2353,7 @@ This launcher's APK files for %s are damaged (%s: AndroidManifest.xml is not com
 	Os arquivos APK deste launcher para %s estão danificados (%s: AndroidManifest.xml não está compilado). Por favor, relate isso: um APK feito com eles não seria instalado.
 Android 10 or newer, 64-bit ARM, Vulkan: an APK to install (new: not yet tried on a phone)
 	Android 10 ou mais recente, ARM de 64 bits, Vulkan: um APK para instalar (novo: ainda não testado em um celular)
+The compiler found before (%s) is no longer there: looking again.
+	O compilador encontrado antes (%s) não está mais lá: procurando novamente.
+Downloading LLVM-MinGW again (the launcher's own compiler, which was deleted).
+	Baixando o LLVM-MinGW novamente (o compilador do próprio launcher, que foi excluído).
