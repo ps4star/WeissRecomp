@@ -1331,6 +1331,12 @@ draw_options :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect, build: bool) {
 				if on, ch := toggle(g, ctrl, !settings.steam_off, active); ch {settings.steam_off = !on; changed = true; game_changed = true}
 				note_text(g, settings.steam_off ? "No achievements or cloud saves; Steam does not show the game as running" : STEAM_NOTE, note, DIM)
 			}
+			// Steam Cloud Saves: the saves kept in step with the player's Steam Cloud (XRC_STEAM_CLOUD=sync in its .cfg, on by default; =0 when off: no Build needed)
+			{
+				_, ctrl, note := next_row(g, oi, &row, row_h, label_w, ctrl_w, "Steam Cloud Saves:")
+				if on, ch := toggle(g, ctrl, settings.steam_cloud, active && !settings.steam_off); ch {settings.steam_cloud = on; changed = true; game_changed = true}
+				note_text(g, settings.steam_off ? "Needs Steam Integration" : !settings.steam_cloud ? "The saves stay on this computer only; no Build needed" : "Saves synced with your Steam Cloud (the original game's too) while Steam runs; no Build needed", note, DIM)
+			}
 		}
 		// ---- Performance
 		section(g, oi, &row, "Performance")

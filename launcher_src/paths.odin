@@ -171,6 +171,7 @@ Settings :: struct {
 	hdr_paper:       int,  // its Paper White, nits 80..400 (XRC_HDR_PAPER): the game's white
 	aniso:           bool, // Anisotropic Filtering: On, the default (XRC_VK_ANISO=16 in the .cfg); else Off: the game's own (vk_d3d9.c)
 	steam_off:       bool, // Steam Integration: Off (XRC_NO_STEAM=1 in the .cfg); else On, the default (host_steam.c; every desktop system)
+	steam_cloud:     bool, // Steam Cloud Saves: On, the default (12-15, the user: on for release builds -- XRC_STEAM_CLOUD=sync in the .cfg: hle_steam_api.c cloud_sync); Off: XRC_STEAM_CLOUD=0, the saves stay on this computer (the runtime's own default: a test run without the launcher never syncs)
 	voice_jp:        bool, // Features & Mods > Voice: Japanese (the game's -VoiceJPMode); else English
 	gpu:             string, // Options > Graphics > GPU: "" Auto (the best score), else a gpu.odin Gpu.id (XRC_VK_GPU in the .cfg)
 	translation:     string, // Features & Mods > Language > Translation: an imported pack's folder (translation.odin), "" none
@@ -235,6 +236,7 @@ settings := Settings {
 	aa_fxaa         = true,
 	aa_quality      = 4,
 	aniso           = true,
+	steam_cloud     = true,
 	hdr_peak        = 1000,
 	hdr_paper       = 200,
 }
@@ -357,6 +359,8 @@ load_settings :: proc() {
 			settings.aniso = v != "0"
 		case "steam_off":
 			settings.steam_off = v == "1"
+		case "cloud_saves": // (not "steam_cloud": the 12-15 morning test drop saved that one off by default)
+			settings.steam_cloud = v == "1"
 		case "voice":
 			settings.voice_jp = v == "japanese"
 		case "gpu":
@@ -470,6 +474,7 @@ settings_text :: proc() -> string {
 	fmt.sbprintf(&b, "hdr %d\nhdr_peak %d\nhdr_paper %d\n", settings.hdr ? 1 : 0, settings.hdr_peak, settings.hdr_paper)
 	fmt.sbprintf(&b, "aniso %d\n", settings.aniso ? 1 : 0)
 	fmt.sbprintf(&b, "steam_off %d\n", settings.steam_off ? 1 : 0)
+	fmt.sbprintf(&b, "cloud_saves %d\n", settings.steam_cloud ? 1 : 0)
 	fmt.sbprintf(&b, "voice %s\n", settings.voice_jp ? "japanese" : "english")
 	fmt.sbprintf(&b, "subtitles %s\n", subtitle_id(settings.subs))
 	if settings.gpu != "" {fmt.sbprintf(&b, "gpu %s\n", settings.gpu)}

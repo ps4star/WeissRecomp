@@ -47,6 +47,11 @@
 //                             Linux ARM64: tools/steamhelper_linux_x64 through FEX / Box64) and Steam's overlay (not macOS, ARM64),
 //                             while Steam runs (src/runtime/host_steam.c); Off: XRC_NO_STEAM=1 in
 //                             WeissRecomp.cfg, no Build needed
+//   Steam Cloud Saves         On (the default) or Off: the game's saves (and its settings file) kept in step with the
+//                             player's Steam Cloud -- the original game's cloud saves included -- at the start and as
+//                             they are written, what either side replaces kept in steam_remote_cloud_backup
+//                             (src/runtime/hle_steam_api.c cloud_sync): XRC_STEAM_CLOUD=sync in WeissRecomp.cfg; Off:
+//                             XRC_STEAM_CLOUD=0, the saves stay on this computer. No Build needed
 //   Memory                    4 GB (the default) or 2 GB: the guest address space the game runs in; 2 GB is what the
 //                             original exe gets (not large-address-aware): XRC_GUEST_2GB=1 in WeissRecomp.cfg, no
 //                             Build needed (src/runtime/xrc_rt.h's layout)
@@ -422,6 +427,7 @@ cfg_import :: proc() {
 	if v, ok := kv["XRC_CUTSCENE_BLUR"]; ok {settings.cutscene_blur = v != "0"}
 	if v, ok := kv["XRC_PAD_ONCE"]; ok {settings.pad_once = flag(v)}
 	if v, ok := kv["XRC_NO_STEAM"]; ok {settings.steam_off = flag(v)} // (these three: RecompLauncher's game page only)
+	if v, ok := kv["XRC_STEAM_CLOUD"]; ok {s := strings.trim_space(v); settings.steam_cloud = s == "sync" || s == "1" || s == "on"}
 	if v, ok := kv["XRC_GUEST_2GB"]; ok {settings.memory_2gb = flag(v)}
 	if v, ok := kv["XRC_VOICE"]; ok {s := strings.trim_space(v); if s == "japanese" || s == "english" {settings.voice_jp = s == "japanese"}}
 	if v, ok := kv["XRC_MOVIE_COLORS"]; ok {s := strings.trim_space(v); settings.movie_colors_orig = s == "original" || s == "0"}

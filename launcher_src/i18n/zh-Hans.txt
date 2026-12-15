@@ -755,6 +755,14 @@ Steam Integration:
 	Steam 集成：
 No achievements or cloud saves; Steam does not show the game as running
 	无成就和云存档；Steam 不会显示游戏正在运行
+Steam Cloud Saves:
+	Steam 云存档：
+Needs Steam Integration
+	需要 Steam 集成
+The saves stay on this computer only; no Build needed
+	存档只保留在这台电脑上；无需“构建”
+Saves synced with your Steam Cloud (the original game's too) while Steam runs; no Build needed
+	Steam 运行时与你的 Steam 云同步存档（包括原版游戏的存档）；无需“构建”
 Performance
 	性能
 Pipeline Build Threads:

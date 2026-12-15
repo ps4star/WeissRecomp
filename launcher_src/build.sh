@@ -95,10 +95,11 @@ for T in $TARGETS; do
 	if [ -z "${LAUNCHER_NO_BUNDLE:-}" ] || [ ! -f "$STAGE/launcher/bundle.bin" ]; then
 		# the bundle: the translated code (GEN, with LR's own translated bink2w32.dll pages: tools/xrc_bink_gen.sh, xrc_build.sh 1b),
 		# the runtime, FFmpeg, Vulkan's headers, the FSR libraries, Convert Movies' converter and its ffmpeg.exe, the Steam
-		# helpers (ff13decomp2's: the same program for every game), Linux ARM64's cross-compile files, the PGO profile
+		# helpers (Windows: ff13decomp2's steamhelper.exe, the same program for every game -- its Steamworks mode for LR; Linux ARM64: this
+		# repo's tools/steamhelper_linux, LR's own host_steam.c compiled whole), Linux ARM64's cross-compile files, the PGO profile
 		# (build/pgo/weiss.profdata: tools/xrc_build.sh XRC_PGO says how), Android ARM64's (2026-12-11: ff13decomp2's
 		# build/android_sysroot -- tools/android_sysroot.sh there -- and this game's APK template, tools/android_apk_template.sh)
-		for f in $GEN/xrc_table.c $GEN/src/page_1000.c $FF/build/bink2mp4.exe $FF/build/steamhelper.exe $FF/build/steamhelper_linux_x64 third_party/ffmpeg/lib/$FFP/libavcodec.a build/pgo/weiss.profdata \
+		for f in $GEN/xrc_table.c $GEN/src/page_1000.c $FF/build/bink2mp4.exe $FF/build/steamhelper.exe build/steamhelper_linux_x64 third_party/ffmpeg/lib/$FFP/libavcodec.a build/pgo/weiss.profdata \
 			third_party/appimage/runtime-x86_64 third_party/appimage/runtime-aarch64 $FF/build/bundle.exe \
 			$FF/build/arm64_tools/sysroot_min/usr/lib/aarch64-linux-gnu/libc.so third_party/ffmpeg/lib/linux_arm64/libavcodec.a \
 			$FF/build/android_sysroot/sysroot/glue/android_native_app_glue.c build/android_apk/AndroidManifest.xml; do
@@ -136,7 +137,7 @@ for T in $TARGETS; do
 			"$(M third_party/appimage)=appimage" \
 			"$(M $FF/third_party/ffx_dll/amd_fidelityfx_vk.dll)=tools/amd_fidelityfx_vk.dll" "$(M $FF/third_party/ffx_dll/LICENSE.txt)=tools/amd_fidelityfx-LICENSE.txt" \
 			"$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_x86_64.so)=tools/libamd_fidelityfx_vk_x86_64.so" "$(M $FF/third_party/ffx_so/libamd_fidelityfx_vk_aarch64.so)=tools/libamd_fidelityfx_vk_aarch64.so" \
-			"$(M $FF/build/bink2mp4.exe)=tools/bink2mp4.exe" "$(M $FF/build/steamhelper.exe)=tools/steamhelper.exe" "$(M $FF/build/steamhelper_linux_x64)=tools/steamhelper_linux_x64" \
+			"$(M $FF/build/bink2mp4.exe)=tools/bink2mp4.exe" "$(M $FF/build/steamhelper.exe)=tools/steamhelper.exe" "$(M build/steamhelper_linux_x64)=tools/steamhelper_linux_x64" \
 			${IOSD:+"$(M "$IOSD/MoltenVK.framework")=cross/ios_arm64/MoltenVK.framework" "$(M "$IOSD/LICENSE")=cross/ios_arm64/MoltenVK-LICENSE.txt" "$(M build/ios_icons)=cross/ios_arm64/icons"} \
 			${FFEXE:+"$(M $FFEXE/ffmpeg.exe)=$FFDST/ffmpeg.exe" "$(M $FFEXE/LICENSE)=$FFDST/ffmpeg-LICENSE.txt" "$(M $FFEXE/README.txt)=$FFDST/ffmpeg-README.txt"} \
 			"$(M $FF/build/arm64_tools/sysroot_min)=cross/linux_arm64/sysroot" "$(M third_party/ffmpeg/lib/linux_arm64)=cross/linux_arm64/ffmpeg/lib" \

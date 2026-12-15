@@ -523,6 +523,7 @@ cfg_game_lines :: proc(b: ^strings.Builder, spec: Build_Spec = {}) {
 	if s.gpu != "" {fmt.sbprintf(b, "XRC_VK_GPU=%s\n", s.gpu)} // (Options > GPU: that one, whatever the scores -- vk_d3d9.c vk_pick_gpu)
 	if s.aniso {fmt.sbprintf(b, "XRC_VK_ANISO=16\n")} // (Anisotropic Filtering: On -- up to what the GPU has)
 	if s.steam_off {fmt.sbprintf(b, "XRC_NO_STEAM=1\n")}
+	fmt.sbprintf(b, "XRC_STEAM_CLOUD=%s\n", s.steam_cloud && !s.steam_off ? "sync" : "0") // (Steam Cloud Saves, on by default -- hle_steam_api.c cloud_sync)
 	// (Game Options that were build flags until 2026-11-30: the runtime reads them as it starts -- xrc_rt.c xrc_frame_limit
 	// for XRC_FPS=30 above, host_audio.c / hle_bink.c, hle_dinput.c pad_refresh)
 	if !s.audio {fmt.sbprintf(b, "XRC_NO_AUDIO=1\n")}

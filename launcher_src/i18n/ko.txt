@@ -739,6 +739,14 @@ Steam Integration:
 	Steam 연동:
 No achievements or cloud saves; Steam does not show the game as running
 	업적과 클라우드 세이브 없음. Steam에 게임이 실행 중으로 표시되지 않음
+Steam Cloud Saves:
+	Steam 클라우드 세이브:
+Needs Steam Integration
+	Steam 연동이 필요합니다
+The saves stay on this computer only; no Build needed
+	세이브는 이 컴퓨터에만 저장됩니다. 빌드 필요 없음
+Saves synced with your Steam Cloud (the original game's too) while Steam runs; no Build needed
+	Steam 실행 중 세이브를 Steam 클라우드와 동기화합니다(원작 게임의 세이브 포함). 빌드 필요 없음
 Performance
 	성능
 Pipeline Build Threads:

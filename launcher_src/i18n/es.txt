@@ -741,6 +741,14 @@ Steam Integration:
 	Integración con Steam:
 No achievements or cloud saves; Steam does not show the game as running
 	Sin logros ni partidas en la nube; Steam no muestra el juego como en ejecución
+Steam Cloud Saves:
+	Partidas en Steam Cloud:
+Needs Steam Integration
+	Requiere la integración con Steam
+The saves stay on this computer only; no Build needed
+	Las partidas se quedan solo en este equipo; no hace falta Compilar
+Saves synced with your Steam Cloud (the original game's too) while Steam runs; no Build needed
+	Partidas sincronizadas con tu Steam Cloud (también las del juego original) mientras Steam esté abierto; no hace falta Compilar
 Performance
 	Rendimiento
 Pipeline Build Threads:

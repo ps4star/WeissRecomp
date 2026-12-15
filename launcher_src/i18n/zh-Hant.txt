@@ -755,6 +755,14 @@ Steam Integration:
 	Steam 整合：
 No achievements or cloud saves; Steam does not show the game as running
 	無成就與雲端存檔；Steam 不會顯示遊戲正在執行
+Steam Cloud Saves:
+	Steam 雲端存檔：
+Needs Steam Integration
+	需要 Steam 整合
+The saves stay on this computer only; no Build needed
+	存檔只保留在這台電腦上；不需要「建置」
+Saves synced with your Steam Cloud (the original game's too) while Steam runs; no Build needed
+	Steam 執行時與你的 Steam 雲端同步存檔（包括原版遊戲的存檔）；不需要「建置」
 Performance
 	效能
 Pipeline Build Threads:

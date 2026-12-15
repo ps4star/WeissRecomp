@@ -745,6 +745,14 @@ Steam Integration:
 	Steam 連携：
 No achievements or cloud saves; Steam does not show the game as running
 	実績もクラウドセーブもなし。Steam ではゲームが実行中として表示されません
+Steam Cloud Saves:
+	Steam クラウドセーブ：
+Needs Steam Integration
+	Steam 連携が必要です
+The saves stay on this computer only; no Build needed
+	セーブはこのコンピューターにのみ保存されます。ビルド不要
+Saves synced with your Steam Cloud (the original game's too) while Steam runs; no Build needed
+	Steam の起動中、セーブを Steam クラウドと同期します（元のゲームのセーブも）。ビルド不要
 Performance
 	パフォーマンス
 Pipeline Build Threads:
