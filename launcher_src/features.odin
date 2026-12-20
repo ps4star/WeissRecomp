@@ -40,6 +40,23 @@ BOOST_KEYS := [8][2]string {
 	{"F9", "Quest rewards: the stat bonuses quests give (HP, Strength, Magic, ATB, EP) 1x, 2x, 4x, 8x, then back to 1x"},
 	{"F10", "Invincible on / off: Lightning takes no damage in battle"},
 }
+// the Booster hotkeys (Input Map, inputmap.odin)
+HOT_ROWS := [11]Hot_Row {
+	{10, "Speedhack Button"},
+	{0, "Game Speed Up"},
+	{1, "Game Speed Down"},
+	{2, "Time Hack Up"},
+	{3, "Time Hack Down"},
+	{4, "Max Stats"},
+	{5, "Max Gil"},
+	{6, "One-Hit Kills"},
+	{7, "Max EP"},
+	{8, "Quest Rewards"},
+	{9, "Invincible"},
+}
+hot_rows :: proc() -> []Hot_Row {return HOT_ROWS[:]}
+// a BOOST_KEYS row's hotkey (HOT_IDS index; -1 none): rows 0, 1 the speed and Time Hack (the F1 menu's sliders), then b1, b2, ...
+boost_row_hot :: proc(i: int) -> int {return i < 2 ? -1 : 2 + i}
 
 LANGUAGES :: [2]string{"English", "Japanese"}
 // the text languages: names shown, and Steam's names the game takes (hle_system.c steam_language)
@@ -245,10 +262,10 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 	{ // (for a quicker or easier playthrough: XRC_BOOST=1 in the .cfg (build_game.odin); in the game F2-F4, F8-F10 and the F1 menu -- ovr_weiss_boost.c)
 		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Boosters:")
 		if on, ch := toggle(g, ctrl, settings.boost, active); ch {settings.boost = on; changed = true}
-		note_text(g, settings.boost ? "In the game these keys turn each one on and off (all start off; the state shows at the top left; saves keep your real values):" : "Off: F2-F4 and F8-F10 do what the game makes them do", note, DIM)
+		note_text(g, settings.boost ? "In the game these keys (Input Map > Booster Hotkeys) turn each one on and off (all start off; the state shows at the top left; saves keep your real values):" : "Off: the hotkeys (Input Map > Booster Hotkeys) do what the game makes them do", note, DIM)
 		if settings.boost {
-			for k in BOOST_KEYS {
-				kc, kn := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, k[0])
+			for k, i in BOOST_KEYS {
+				kc, kn := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, boost_row_hot(i) >= 0 ? boost_row_key(boost_row_hot(i)) : k[0]) // (the Input Map's hotkey)
 				label(g, g.font, k[1], {kc.x, kc.y, kc.w + kn.w + px(g, 16), kc.h}, TEXT)
 			}
 		}
