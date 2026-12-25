@@ -188,5 +188,5 @@ tl_cfg_line :: proc(b: ^strings.Builder) {
 	ok := tl_make(&log)
 	if strings.builder_len(log) > 0 {fmt.eprint(strings.to_string(log))}
 	if ok {fmt.sbprintf(b, "XRC_MOD_DIR=%s\n", tl_mods_dir())}
-	when KAIZO_DEV {if kz_active() {fmt.sbprintf(b, "XRC_KAIZO_MODE=1\n")}} // (Kaizo, dev launchers: the runtime's gating -- kaizo.odin)
+	when KAIZO_DEV {if kz_active() && !dp_kaizo_on() {fmt.sbprintf(b, "XRC_KAIZO_MODE=1\n")}} // (Kaizo, dev launchers: the runtime's gating -- kaizo.odin)
 }

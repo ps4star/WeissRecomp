@@ -46,6 +46,7 @@ start_game :: proc(exe, dir: string) -> bool {
 	return true
 }
 registry_steam_path :: proc() -> string {return ""}
+home_arm64 :: proc() -> bool {return false} // (Windows on ARM only: game_windows.odin)
 
 // a web page in the player's browser
 open_url :: proc(url: string) {

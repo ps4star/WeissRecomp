@@ -1,10 +1,11 @@
-// Features & Mods > Better Button Icons: the "Console Button Prompts" mod (www.nexusmods.com/finalfantasy13/mods/60),
-// imported from its ZIP. The mod is two copies of the game's system.win32.imgb (mod/prog/misc/system.win32.ps3 and
-// .360), installed by its .bat with ff13tool; they differ from the game's only in "button_set01", the 256 x 128
-// A8R8G8B8 texture of the controller prompts. Here only that texture is cut from each (at BB_OFFSET) and written as a
-// .dds (button_ps.dds, button_xb.dds) in the launcher's data folder; the game's files are not changed. The game is
-// given the folder (XRC_BUTTON_ICONS in the .cfg) and picks by the controllers plugged in (hle_d3d9.c bbi_*): none --
-// the keyboard's keys, a PlayStation one -- Cross Square Circle Triangle, any other -- the Xbox 360 buttons.
+// Features & Mods > Better Button Icons: the "Console Button Prompts" mod for LIGHTNING RETURNS
+// (www.nexusmods.com/lightningreturnsfinalfantasy13/mods/18), imported from its ZIP. The mod is a program that changes the
+// game's archives (LRConsoleButtonPrompts.exe: never run here) and its PatchData.bin, itself a ZIP with one texture for
+// each console: ps3/ and x360/gui/resident/_system.win32.imgb/button_set01.txbh.dds, 128 x 128 A8R8G8B8 -- LR's controller
+// prompts (WhiteRecomp's XIII: 256 x 128). Here only those two are taken, checked and written as button_ps.dds and
+// button_xb.dds in the launcher's data folder; the game's files are not changed. The game is given the folder
+// (XRC_BUTTON_ICONS in the .cfg) and shows them by the controller plugged in or as Force Console Buttons says
+// (hle_d3d9.c bbi_*); keyboard keys or controller buttons: ovr_weiss.c lr_prompts.
 package launcher
 
 import "core:fmt"
@@ -12,11 +13,9 @@ import "core:os"
 import "core:path/filepath"
 import "core:strings"
 
-BB_URL :: "https://www.nexusmods.com/finalfantasy13/mods/60?tab=files&file_id=1250"
+BB_URL :: "https://www.nexusmods.com/lightningreturnsfinalfantasy13/mods/18"
 BB_DIR :: "button_icons"
-BB_IMGB_SIZE :: 9247264 // (system.win32.imgb, every edition; the mod's copies are the same size)
-BB_OFFSET :: 0x4cbc20 // (button_set01's level 0 in it)
-BB_W :: 256
+BB_W :: 128
 BB_H :: 128
 BB_BYTES :: BB_W * BB_H * 4
 
@@ -27,52 +26,65 @@ bb_ready :: proc() -> bool {
 }
 bb_open_page :: proc() {open_url(BB_URL)}
 
-// the .cfg's line: the switch On and the icons there (this computer's folder: not for a cross-compiled build)
+// the .cfg's lines: the imported icons' folder, whenever they are there (this computer's: not for a cross-compiled build)
+// -- the in-game menu's BUTTON PROMPTS offers PlayStation and Xbox by it --, and the switch Off: Auto without them
 bb_cfg_line :: proc(b: ^strings.Builder) {
-	if (settings.button_icons || settings.force_buttons >= 3) && bb_ready() {fmt.sbprintf(b, "XRC_BUTTON_ICONS=%s\n", bb_dir())} // (PS / XB forced: the imported icons too)
+	if !bb_ready() {return}
+	fmt.sbprintf(b, "XRC_BUTTON_ICONS=%s\n", bb_dir())
+	if !settings.button_icons {fmt.sbprintf(b, "XRC_BUTTON_ICONS_AUTO=0\n")}
 }
 
 // Features & Mods > Force Console Buttons: the dropdown's values as the .cfg and the settings file write them
 // (XRC_FORCE_BUTTONS; hle_d3d9.c bbi_init); 0 Auto writes nothing
-FORCE_BUTTON_IDS := [5]string{"auto", "keyboard", "generic", "ps", "xb"}
-FORCE_BUTTON_NAMES := [5]string{"Auto", "Keyboard", "Generic Buttons", "PS Buttons", "XB Buttons"}
-force_buttons_cfg_line :: proc(b: ^strings.Builder) {
+FORCE_BUTTON_IDS := [6]string{"auto", "keyboard", "generic", "ps", "xb", "game"} // (game: LR's own option, ovr_weiss.c lr_prompts)
+FORCE_BUTTON_NAMES := [6]string{"Auto", "Keyboard", "Generic Buttons", "PS Buttons", "XB Buttons", "Game's Setting"}
+force_buttons_cfg_line :: proc(b: ^strings.Builder, x: ^Cross_Target) {
+	if x != nil && (x.android || x.ios) {fmt.sbprintf(b, "XRC_FORCE_BUTTONS=%s\n", MOBILE_BUTTON_IDS[clamp(settings.mobile_buttons, 0, len(MOBILE_BUTTON_IDS) - 1)]); return}
 	f := clamp(settings.force_buttons, 0, len(FORCE_BUTTON_IDS) - 1)
 	if f > 0 {fmt.sbprintf(b, "XRC_FORCE_BUTTONS=%s\n", FORCE_BUTTON_IDS[f])}
 }
 
-// the ZIP is the button mod's: it has both of its imgb copies
-bb_is_mod :: proc(entries: []Zip_Entry) -> bool {
-	ps, xb := false, false
-	for e in entries {
-		l := strings.to_lower(e.name, context.temp_allocator)
-		if strings.has_suffix(l, "system.win32.ps3") {ps = true}
-		if strings.has_suffix(l, "system.win32.360") {xb = true}
+// the phones' choices (the Cross-Compile tab's Android / iOS Console Buttons, XRC_FORCE_BUTTONS in the app's .cfg): no
+// keyboard there, the game's own controller buttons unless told otherwise (hle_d3d9.c BBI_MOBILE: a "keyboard" that
+// gets there all the same is generic too). Always written. The imported icons go into the app: bb_app_files
+MOBILE_BUTTON_IDS := [4]string{"generic", "auto", "ps", "xb"}
+MOBILE_BUTTON_NAMES := [4]string{"Generic Buttons", "Auto", "PS Buttons", "XB Buttons"}
+mobile_buttons_note :: proc() -> string {
+	switch settings.mobile_buttons {
+	case 1: return "By the controller connected; none: the game's own buttons"
+	case 2, 3: return bb_ready() ? "These buttons, whatever is connected: your imported icons go into the app" : "Import the icons first (Features & Mods > Better Button Icons); until then the game's own"
 	}
-	return ps && xb
+	return "Always the game's own controller buttons"
+}
+// the imported icons' files for an app (button_icons/ in the APK's assets, in the .app): none when not imported
+bb_app_files :: proc() -> []string {
+	if !bb_ready() {return nil}
+	l := make([dynamic]string, context.temp_allocator)
+	for n in ([]string{"button_ps.dds", "button_xb.dds", "cinema_ps.dds", "cinema_xb.dds"}) {if file_exists(pjoin({bb_dir(), n}, context.temp_allocator)) {append(&l, n)}}
+	return l[:]
 }
 
-// a .dds of the texture (A8R8G8B8, one level: as hdt_load_file reads it)
+// the ZIP is the button mod's: its program and its data
+bb_is_mod :: proc(entries: []Zip_Entry) -> bool {
+	exe, data := false, false
+	for e in entries {
+		l := strings.to_lower(e.name, context.temp_allocator)
+		if strings.has_suffix(l, "lrconsolebuttonprompts.exe") {exe = true}
+		if strings.has_suffix(l, "patchdata.bin") {data = true}
+	}
+	return exe && data
+}
+
+// a .dds of the texture as hdt_load_file reads it: 128 x 128, 32 bits, B G R A, one level
 @(private = "file")
-bb_dds :: proc(pixels: []u8) -> []u8 {
-	out := make([]u8, 128 + len(pixels), context.temp_allocator)
-	put :: proc(b: []u8, o: int, v: u32) {b[o] = u8(v); b[o + 1] = u8(v >> 8); b[o + 2] = u8(v >> 16); b[o + 3] = u8(v >> 24)}
-	put(out, 0, 0x20534444) // "DDS "
-	put(out, 4, 124)
-	put(out, 8, 0x1 | 0x2 | 0x4 | 0x8 | 0x1000) // CAPS HEIGHT WIDTH PITCH PIXELFORMAT
-	put(out, 12, BB_H)
-	put(out, 16, BB_W)
-	put(out, 20, BB_W * 4)
-	put(out, 76, 32) // the pixel format's size
-	put(out, 80, 0x40 | 0x1) // DDPF_RGB | DDPF_ALPHAPIXELS
-	put(out, 88, 32)
-	put(out, 92, 0x00ff0000)
-	put(out, 96, 0x0000ff00)
-	put(out, 100, 0x000000ff)
-	put(out, 104, 0xff000000)
-	put(out, 108, 0x1000) // DDSCAPS_TEXTURE
-	copy(out[128:], pixels)
-	return out
+bb_dds_ok :: proc(d: []u8) -> bool {
+	dw :: proc(d: []u8, o: int) -> u32 {return u32(d[o]) | u32(d[o + 1]) << 8 | u32(d[o + 2]) << 16 | u32(d[o + 3]) << 24}
+	if len(d) != 128 + BB_BYTES || dw(d, 0) != 0x20534444 || dw(d, 4) != 124 || dw(d, 12) != BB_H || dw(d, 16) != BB_W {return false}
+	if dw(d, 80) & 0x41 != 0x41 || dw(d, 88) != 32 || dw(d, 92) != 0x00ff0000 || dw(d, 96) != 0x0000ff00 || dw(d, 100) != 0x000000ff || dw(d, 104) != 0xff000000 {return false}
+	// (the prompts: partly see-through, partly solid -- something else would not be)
+	clear_px, solid_px := 0, 0
+	for i := 128 + 3; i < len(d); i += 4 {if d[i] == 0 {clear_px += 1} else if d[i] == 0xff {solid_px += 1}}
+	return clear_px >= BB_W * BB_H / 8 && solid_px >= 500
 }
 
 bb_import :: proc(t: ^Task, path: string, f: ^os.File, entries: []Zip_Entry) {
@@ -82,33 +94,43 @@ bb_import :: proc(t: ^Task, path: string, f: ^os.File, entries: []Zip_Entry) {
 	_ = os.remove_all(tmp)
 	if !make_dirs(tmp) {logf(t, "Cannot make %s.", tmp); t.failed = true; return}
 	defer os.remove_all(tmp)
-	for kind in ([2]string{"ps3", "360"}) {
-		ent: Zip_Entry
-		found := false
-		for e in entries {if strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), fmt.tprintf("system.win32.%s", kind)) {ent = e; found = true; break}}
-		if !found {continue}
-		if ent.usize != BB_IMGB_SIZE {
-			logf(t, "%s's system.win32.%s is %d bytes, not %d: not the version this launcher knows (v2.0). Get it with Get.", filepath.base(path), kind, ent.usize, BB_IMGB_SIZE)
-			t.failed = true
-			return
+	bin := pjoin({tmp, "PatchData.bin"}, context.temp_allocator)
+	for e in entries {
+		if !strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), "patchdata.bin") {continue}
+		if e.usize > 16 << 20 || !zip_extract(f, e, bin) {logf(t, "Cannot unpack %s from the ZIP: %s.", e.name, zip_why()); t.failed = true; return}
+		break
+	}
+	z, zerr := os.open(bin)
+	if zerr != nil {logf(t, "Cannot read %s.", bin); t.failed = true; return}
+	defer os.close(z)
+	inner, ok := zip_entries(z, context.temp_allocator)
+	names := [2]string{"button_ps.dds", "button_xb.dds"}
+	got: [2][]u8
+	if ok {
+		for dir, i in ([2]string{"ps3/", "x360/"}) {
+			for e in inner {
+				l, _ := strings.replace_all(strings.to_lower(e.name, context.temp_allocator), "\\", "/", context.temp_allocator)
+				if !strings.has_prefix(l, dir) || !strings.has_suffix(l, "button_set01.txbh.dds") || e.usize != 128 + BB_BYTES {continue}
+				out := pjoin({tmp, names[i]}, context.temp_allocator)
+				if !zip_extract(z, e, out) {logf(t, "Cannot unpack %s from the ZIP: %s.", e.name, zip_why()); t.failed = true; return}
+				if d, err := os.read_entire_file(out, context.temp_allocator); err == nil && bb_dds_ok(d) {got[i] = d}
+				break
+			}
 		}
-		out := pjoin({tmp, kind}, context.temp_allocator)
-		if !zip_extract(f, ent, out) {logf(t, "Cannot unpack %s from the ZIP: %s.", ent.name, zip_why()); t.failed = true; return}
-		data, err := os.read_entire_file(out, context.temp_allocator)
-		if err != nil || len(data) != BB_IMGB_SIZE {logf(t, "Cannot read %s.", out); t.failed = true; return}
-		px := data[BB_OFFSET:BB_OFFSET + BB_BYTES]
-		// (the prompts: mostly see-through, but not all -- a slice of something else would not be)
-		clear_px, solid_px := 0, 0
-		for i := 3; i < len(px); i += 4 {if px[i] == 0 {clear_px += 1} else if px[i] == 0xff {solid_px += 1}}
-		if clear_px < BB_W * BB_H / 4 || solid_px < 500 {logf(t, "system.win32.%s does not hold button icons where the launcher expects them.", kind); t.failed = true; return}
-		name := kind == "ps3" ? "button_ps.dds" : "button_xb.dds"
-		if os.write_entire_file(pjoin({dest, name}, context.temp_allocator), bb_dds(px)) != nil {logf(t, "Cannot write in %s.", dest); t.failed = true; return}
-		logf(t, "%s: the %s icons", name, kind == "ps3" ? "PlayStation" : "Xbox 360")
+	}
+	if got[0] == nil || got[1] == nil {
+		logf(t, "%s does not hold the button icons this launcher expects (the mod's version 1). Get it with Get.", filepath.base(path))
+		t.failed = true
+		return
+	}
+	for d, i in got {
+		if os.write_entire_file(pjoin({dest, names[i]}, context.temp_allocator), d) != nil {logf(t, "Cannot write in %s.", dest); t.failed = true; return}
+		logf(t, "%s: the %s icons", names[i], i == 0 ? "PlayStation" : "Xbox 360")
 	}
 	settings.button_icons = true
 	save_settings()
 	gdir := game_out_dir()
 	if file_exists(pjoin({gdir, GAME_NAME + ".cfg"}, context.temp_allocator)) {_ = write_cfg(gdir)}
-	logf(t, "Better Button Icons imported into %s. It is On: with no controller the game shows the keyboard's keys, with a PlayStation controller its buttons, with any other the Xbox 360 ones.", dest)
+	logf(t, "Better Button Icons imported into %s. It is On: with a PlayStation controller the game shows its buttons, with any other the Xbox 360 ones.", dest)
 	set_status(t, 1, "Imported")
 }

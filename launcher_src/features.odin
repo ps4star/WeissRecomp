@@ -258,6 +258,31 @@ draw_features :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 		if on, ch := toggle(g, ctrl, gui && settings.hd_on, active && gui); ch && gui {settings.hd_on = on; changed = true}
 		note_text(g, !gui ? "Import the mod first" : settings.hd_on ? "The game uses the HD Fonts & GUI textures (the next time it starts)" : "The game's own textures", note, DIM)
 	}
+	section(g, oi, &row, &first, "Button Icons")
+	{ // (the Console Button Prompts mod for LIGHTNING RETURNS: its two button textures taken from its ZIP -- buttons.odin; hle_d3d9.c bbi_*, ovr_weiss.c lr_prompts)
+		ready := bb_ready()
+		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Better Button Icons:")
+		{
+			bs := button_strip(g, ctrl, &note, []string{ready ? "Import ZIP Again…" : "Import ZIP…", "Get"})
+			if button(g, bs[0], ready ? "Import ZIP Again…" : "Import ZIP…", active) {browse_for_hd_zip(w)}
+			if button(g, bs[1], "Get") {bb_open_page()}
+		}
+		note_text(g, ready ? "Imported: PlayStation and Xbox 360 icons" : "Get downloads the mod's ZIP (Nexus Mods: Console Button Prompts); Import ZIP… takes its button icons", note, DIM)
+		ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Button Icons:")
+		if on, ch := toggle(g, ctrl, ready && settings.button_icons, active && ready); ch && ready {settings.button_icons = on; changed = true}
+		note_text(g, !ready ? "Import the mod first" : settings.button_icons ? "With a PlayStation controller its buttons, with any other the Xbox 360 ones" : "The game's own prompts (as its settings say)", note, DIM)
+		ctrl, note = next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Force Console Buttons:")
+		names := FORCE_BUTTON_NAMES
+		fsel := clamp(settings.force_buttons, 0, len(names) - 1)
+		if n, ch := dropdown(g, "force_buttons", ctrl, names[:], fsel, active = active); ch {settings.force_buttons = n; changed = true}
+		fnote := "Keyboard keys or controller buttons, whichever you used last"
+		switch fsel {
+		case 1: fnote = "Always the keyboard's keys"
+		case 2: fnote = "Always the game's own controller buttons"
+		case 3, 4: fnote = ready ? "Always these, whatever is plugged in" : "Import the mod above for these icons (else the game's own)"
+		}
+		note_text(g, fsel == 5 ? "As the game's own option says" : fnote, note, DIM)
+	}
 	section(g, oi, &row, &first, "Boosters")
 	{ // (for a quicker or easier playthrough: XRC_BOOST=1 in the .cfg (build_game.odin); in the game F2-F4, F8-F10 and the F1 menu -- ovr_weiss_boost.c)
 		ctrl, note := next_row(g, oi, &row, &first, row_h, label_w, ctrl_w, "Boosters:")

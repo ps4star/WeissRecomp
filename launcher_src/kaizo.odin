@@ -25,13 +25,17 @@ import "core:strings"
 
 KAIZO_DEV :: #config(KAIZO, false)
 
-kz_dir :: proc() -> string {return data_path("kaizo")}
+// the folder the tables' texts are in: the Data Packs tab's (the pack in use, compiled: datapack_game.odin; kz_from: one being
+// checked), else a dev launcher's <data>/kaizo
+kz_from: string
+kz_dir :: proc() -> string {return kz_from != "" ? kz_from : dp_kaizo_on() ? dp_cache("out", "kaizo") : data_path("kaizo")}
+kz_allowed :: proc() -> bool {return KAIZO_DEV || kz_from != "" || dp_kaizo_on()}
 // the table a kaizo file edits ("bt_chara_spec.txt" -> "db/resident/bt_chara_spec.wdb")
 kz_table_of :: proc(file: string) -> string {return fmt.tprintf("db/resident/%s.wdb", file[:len(file) - 4])}
 // the kaizo files there are (table path -> file)
 kz_files :: proc() -> map[string]string {
 	m := make(map[string]string, allocator = context.temp_allocator)
-	when !KAIZO_DEV {return m}
+	if !kz_allowed() {return m}
 	d, err := os.open(kz_dir())
 	if err != nil {return m}
 	defer os.close(d)
@@ -196,7 +200,7 @@ kw_rec_by_name :: proc(w: ^kw_Wpd, name: string) -> (kw_Wpd_Rec, bool) {
 // a field's value as text (the dump's and the parser's form)
 kz_show :: proc(w: ^kw_Wpd, r: kw_Wpd_Rec, name: string, f: kw_Fld) -> string {
 	if name[0] == 's' || f.kind == 2 {return fmt.tprintf("%q", kw_fld_str(w, r, name))}
-	if f.kind == 1 || name[0] == 'f' {
+	if f.kind == 1 {
 		v := kw_fld_get(w, r, name)
 		return fmt.tprintf("%v", transmute(f32)v)
 	}
@@ -280,14 +284,15 @@ kz_apply :: proc(path: string, text: string, d: []u8, log: ^strings.Builder) -> 
 		f, hf := w.flds[name]
 		if !hf || 4 * f.word + 4 > rec.size {fmt.sbprintf(log, "Kaizo: %s line %d: no field %s\n", path, ln + 1, name); return false}
 		old := kz_show(&w, rec, name, f)
+		if val == old {continue} // (as the game has it: nothing to change -- also a text the list below lacks, "")
 		v: u32
 		if name[0] == 's' || f.kind == 2 {
 			s, _, uerr := strconv.unquote_string(val, context.temp_allocator)
 			if uerr != nil {fmt.sbprintf(log, "Kaizo: %s line %d: %s takes a quoted string\n", path, ln + 1, name); return false}
 			sv, found := kz_str_value(&w, name, s)
-			if !found {fmt.sbprintf(log, "Kaizo: %s line %d: %q is not one of %s's strings (new strings: not yet)\n", path, ln + 1, s, name); return false}
+			if !found {fmt.sbprintf(log, "Kaizo: %s line %d: %q cannot be used for %s: only texts this table already has\n", path, ln + 1, s, name); return false}
 			v = sv
-		} else if f.kind == 1 || name[0] == 'f' {
+		} else if f.kind == 1 {
 			x, xok := strconv.parse_f32(val)
 			if !xok {fmt.sbprintf(log, "Kaizo: %s line %d: %s takes a number\n", path, ln + 1, name); return false}
 			v = transmute(u32)x

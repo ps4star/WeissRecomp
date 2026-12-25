@@ -48,6 +48,8 @@ Pick_Kind :: enum {
 	Zip,
 	Export,
 	Data, // (Options > Data Folder: where the data folder goes, datadir.odin)
+	Dp_Open, // (Data Packs > Open…: a pack's file -- datapack_ui.odin)
+	Dp_Import, // (Data Packs > Import Folder…)
 }
 @(private = "file")
 pick_kind: Pick_Kind
@@ -64,6 +66,10 @@ pick_title :: proc() -> string {
 		return "Choose a folder for the game's text (Export Text: a translation pack to start from)"
 	case .Data:
 		return "Choose where the launcher's data folder goes (an empty folder, or one to make it in)"
+	case .Dp_Open:
+		return "Choose a data pack"
+	case .Dp_Import:
+		return "Choose a folder of text files for the data pack"
 	case .Game:
 	}
 	return "Choose the LIGHTNING RETURNS FINAL FANTASY XIII folder"
@@ -74,6 +80,12 @@ browse_for_saves :: proc(w: ^platform.Window) {pick_kind = .Saves; pick_saves = 
 browse_for_hd_zip :: proc(w: ^platform.Window) {pick_kind = .Zip; pick_saves = false; browse(w)}
 browse_for_export :: proc(w: ^platform.Window) {pick_kind = .Export; pick_saves = false; browse(w)}
 browse_for_data :: proc(w: ^platform.Window) {pick_kind = .Data; pick_saves = false; browse(w)}
+browse_for_datapack :: proc(w: ^platform.Window) {pick_kind = .Dp_Open; pick_saves = false; browse(w)}
+browse_for_datapack_folder :: proc(w: ^platform.Window) {pick_kind = .Dp_Import; pick_saves = false; browse(w)}
+
+// a file is chosen (not a folder): a mod's archive or a data pack
+@(private = "file")
+pick_file :: proc() -> bool {return pick_kind == .Zip || pick_kind == .Dp_Open}
 
 // where a ZIP is looked for first: Downloads, else home
 zip_start_dir :: proc() -> string {
@@ -87,6 +99,10 @@ browse :: proc(w: ^platform.Window) {
 	when ODIN_OS == .Windows {
 		if pick_kind == .Zip {
 			if p, picked := platform.pick_open_file(w, pick_title(), zip_start_dir(), "Mod archives (.zip, .rar)", "*.zip;*.rar"); picked {use_picked(p)}
+			return
+		}
+		if pick_kind == .Dp_Open {
+			if p, picked := platform.pick_open_file(w, pick_title(), zip_start_dir(), DP_EXT, "*" + DP_EXT); picked {use_picked(p)}
 			return
 		}
 		if p, picked := platform.pick_folder(w, pick_title()); picked {use_picked(p)}
@@ -115,6 +131,10 @@ use_picked :: proc(p: string) {
 		tl_export_start(p) // (translation.odin)
 	case .Data:
 		data_move_start(p) // (datadir.odin)
+	case .Dp_Open:
+		dp_picked(p, false) // (datapack_ui.odin)
+	case .Dp_Import:
+		dp_picked(p, true)
 	case .Game:
 		use_game_folder(p)
 	}
@@ -127,17 +147,28 @@ use_game_folder :: proc(p: string) {
 	task_start("Checking", proc(t: ^Task) {refresh_game(t)})
 }
 
+// (Linux: a data pack's file)
+@(private = "file")
+dp_dialog_tools :: proc(start, title: string) -> [][]string {
+	c :: proc(p: ..string) -> string {return strings.concatenate(p, context.temp_allocator)}
+	return slice.clone([][]string {
+		slice.clone([]string{"zenity", "--file-selection", "--file-filter=Data packs | *" + DP_EXT, "--file-filter=All files | *", c("--title=", title), c("--filename=", start, "/")}, context.temp_allocator),
+		slice.clone([]string{"kdialog", "--getopenfilename", start, "*" + DP_EXT + "|Data packs", "--title", title}, context.temp_allocator),
+		slice.clone([]string{"yad", "--file", "--file-filter=Data packs | *" + DP_EXT, c("--title=", title)}, context.temp_allocator),
+	}, context.temp_allocator)
+}
+
 // zenity, kdialog or yad: the chosen folder ("" if cancelled); has_tool false if there is none of them
 @(private = "file")
 desktop_folder_dialog :: proc() -> (path: string, has_tool: bool) {
 	start := settings.game_dir != "" && pick_kind == .Game ? settings.game_dir : os.get_env("HOME", context.temp_allocator)
-	if pick_kind == .Zip {start = zip_start_dir()}
+	if pick_file() {start = zip_start_dir()}
 	title := pick_title()
-	zip := pick_kind == .Zip
+	zip := pick_file()
 	when ODIN_OS == .Darwin { 	// (macOS: Finder's own folder / file dialog, through AppleScript)
 		q, _ := strings.replace_all(start, `\`, `\\`, context.temp_allocator) // (inside an AppleScript string)
 		q, _ = strings.replace_all(q, `"`, `\"`, context.temp_allocator)
-		what := zip ? `choose file of type {"zip", "public.zip-archive", "rar", "com.rarlab.rar-archive"} with prompt "` : `choose folder with prompt "`
+		what := pick_kind == .Dp_Open ? `choose file with prompt "` : zip ? `choose file of type {"zip", "public.zip-archive", "rar", "com.rarlab.rar-archive"} with prompt "` : `choose folder with prompt "`
 		script := strings.concatenate({`POSIX path of (`, what, title, `" default location POSIX file "`, q, `")`}, context.temp_allocator)
 		tools := [][]string{{"/usr/bin/osascript", "-e", script}}
 	} else {
@@ -146,7 +177,7 @@ desktop_folder_dialog :: proc() -> (path: string, has_tool: bool) {
 		{"kdialog", "--getexistingdirectory", start, "--title", title},
 		{"yad", "--file", "--directory", strings.concatenate({"--title=", title}, context.temp_allocator)},
 		}
-		if zip {
+		if pick_kind == .Dp_Open {tools = dp_dialog_tools(start, title)} else if zip {
 			tools = [][]string {
 			{"zenity", "--file-selection", "--file-filter=Mod archives | *.zip *.ZIP *.rar *.RAR", strings.concatenate({"--title=", title}, context.temp_allocator), strings.concatenate({"--filename=", start, "/"}, context.temp_allocator)},
 			{"kdialog", "--getopenfilename", start, "*.zip *.ZIP *.rar *.RAR|Mod archives", "--title", title},
@@ -189,7 +220,7 @@ pick_poll :: proc() {
 	sync.atomic_store(&pick.done, false)
 	if pick.no_tool {
 		start := settings.game_dir != "" && pick_kind == .Game ? settings.game_dir : os.get_env("HOME", context.temp_allocator)
-		if pick_kind == .Zip {start = zip_start_dir()}
+		if pick_file() {start = zip_start_dir()}
 		if !dir_exists(start) {start = "/"}
 		browser_go(start)
 		browser.open = true
@@ -215,9 +246,13 @@ browser_go :: proc(dir: string) {
 	}
 	slice.sort_by(browser.entries[:], proc(a, b: string) -> bool {return strings.to_lower(a, context.temp_allocator) < strings.to_lower(b, context.temp_allocator)})
 	browser.nfolders = len(browser.entries)
-	if pick_kind == .Zip {
+	if pick_file() {
 		if list, err := os.read_all_directory_by_path(browser.dir, context.temp_allocator); err == nil {
 			for e in list {
+				if pick_kind == .Dp_Open {
+					if e.type != .Directory && strings.has_suffix(e.name, DP_EXT) {append(&browser.entries, strings.clone(e.name))}
+					continue
+				}
 				if e.type != .Directory && (strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".zip") || strings.has_suffix(strings.to_lower(e.name, context.temp_allocator), ".rar")) {append(&browser.entries, strings.clone(e.name))}
 			}
 		}
@@ -280,22 +315,23 @@ draw_browser :: proc(g: ^Gui, wheel: int) {
 			}
 		}
 	}
-	if len(browser.entries) == 0 {label(g, g.small, pick_kind == .Zip ? "(no folders or ZIP files here)" : "(no folders here)", ui.inset(list, px(g, 12)), FAINT, center = true)}
+	if len(browser.entries) == 0 {label(g, g.small, pick_kind == .Dp_Open ? "(no folders or data packs here)" : pick_kind == .Zip ? "(no folders or ZIP files here)" : "(no folders here)", ui.inset(list, px(g, 12)), FAINT, center = true)}
 	if chosen != "" {
 		browser.open = false
 		use_picked(chosen)
 		return
 	}
 	if go_to != "" {browser_go(go_to)}
-	if pick_kind == .Zip { 	// (a ZIP is chosen by clicking it)
-		label(g, g.small, "Click the FF XIII HD Project's ZIP file to import it.", {in_.x, btns.y - px(g, 22), in_.w, px(g, 18)}, DIM)
+	if pick_file() { 	// (a ZIP is chosen by clicking it)
+		label(g, g.small, pick_kind == .Dp_Open ? "Click a data pack to open it." : "Click the FF XIII HD Project's ZIP file to import it.", {in_.x, btns.y - px(g, 22), in_.w, px(g, 18)}, DIM)
 		if button(g, ui.columns(btns, 1, 2, px(g, 8)), "Cancel") {browser.open = false}
 		return
 	}
 
 	// the game here? (choosing saves: how many .dat files are in it)
-	here := pick_saves || is_game_dir(browser.dir)
+	here := pick_kind != .Game || is_game_dir(browser.dir) // (only the game's folder must be the game's)
 	note := here ? "LIGHTNING RETURNS FINAL FANTASY XIII is in this folder." : "Open the folder LIGHTNING RETURNS FINAL FANTASY XIII is installed in (the one with weiss_data)."
+	if pick_kind != .Game {note = browser.dir}
 	if pick_saves {
 		n := count_dat(browser.dir)
 		note = n == 1 ? "1 .dat file in this folder." : n > 0 ? trf("%d .dat files in this folder.", n) : "No .dat files in this folder (only its own files are looked at, not its subfolders')."

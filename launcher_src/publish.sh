@@ -28,6 +28,7 @@ set -eu
 cd "$(dirname "$0")/.."
 GH_REPO=ps4star/WeissRecomp
 WINGIT="/mnt/c/Program Files/Git/cmd/git.exe"
+. launcher/no_datapacks.sh
 # no_sources REPO: stops if the repo has (tracked, or about to be) any C source or the bundle. The translated game code
 # is only ever shipped inside the launcher executables (embedded bundle.bin), never as files
 no_sources() {
@@ -101,6 +102,7 @@ gate_one() { # TARGET FILE
 	GATE_GEN=$g
 	c=""; [ "$1" = windows ] && c=--compile
 	RC_NOFF=""; [ "$1" = linux_arm64 ] && RC_NOFF=1; export RC_NOFF # (no FFmpeg program in that one)
+	if [ "${LAUNCHER_DATAPACKS:-}" != 1 ] && datapacks_in "$2"; then echo "publish: $2 has the Data Packs tab in it (launcher/no_datapacks.sh)"; exit 1; fi
 	bundle_check $c "$2" "$g" || { echo "publish: $2 is not the current sources -- nothing was published"; exit 1; }
 }
 gate() {
@@ -217,6 +219,7 @@ cp launcher/release/recomplauncher.json "$REPO/recomplauncher.json" # (RecompLau
 rm -f "$REPO/README.txt" # (the plain-text one before README.md)
 sed 's/\r*$/\r/' launcher/release/THIRD_PARTY_LICENSES.txt > "$REPO/THIRD_PARTY_LICENSES.txt"
 rsync -a --delete --exclude bundle.bin --exclude shared --exclude README.md launcher/ "$REPO/launcher_src/"
+[ "${LAUNCHER_DATAPACKS:-}" = 1 ] || no_datapacks "$REPO/launcher_src" # (not released yet: launcher/no_datapacks.sh)
 rsync -a --delete --exclude ols.json shared/ "$REPO/launcher_src/shared/"
 # (no macOS launcher in WeissRecomp v1: no workflow; launcher/release/macos-launcher.yml, when there is one, goes here)
 if [ -f launcher/release/macos-launcher.yml ]; then

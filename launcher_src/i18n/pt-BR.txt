@@ -2427,3 +2427,299 @@ Handheld
 	Portátil
 Handheld and tablet screens (3:2, 1:1, 8:7, iPad): the whole screen, the view taller than at 16:9 (the HUD keeps its 16:9 shape; movies letterboxed)
 	Telas de portáteis e tablets (3:2, 1:1, 8:7, iPad): a tela inteira, a visão mais alta que em 16:9 (o HUD mantém a forma 16:9; filmes com faixas)
+The window's inside, measured as the game starts: a maximized window, or the whole screen with Start Fullscreen (any shape; resizing the window later scales the picture); no Build needed
+	O interior da janela, medido quando o jogo inicia: uma janela maximizada, ou a tela inteira com Iniciar em tela cheia (qualquer formato; redimensionar a janela depois escala a imagem); não precisa compilar
+Classic Touch Controls:
+	Controles de toque clássicos:
+The touch buttons as they were before (A and B bottom right, 1 and 0 at the top, LB RB E M in the top corners, an OPTIONS bar)
+	Os botões de toque de antes (A e B embaixo à direita, 1 e 0 em cima, LB RB E M nos cantos superiores, uma barra OPTIONS)
+Off: the current touch buttons (the A B X Y diamond, LB LT / RB RT, L3 1 menu 0 R3 at the top)
+	Desligado: os botões de toque atuais (o losango A B X Y, LB LT / RB RT, em cima L3 1 menu 0 R3)
+View Save Backups
+	Ver backups dos saves
+%d saves, %d backups of saves the game saved over
+	%d saves, %d backups de saves sobrescritos
+Save Backups
+	Backups dos saves
+Each time the game saves over a save, the one it replaces is kept here (the newest 20 of each slot). Restore puts one back; the save it replaces is kept here too, so nothing is lost.
+	Sempre que o jogo salva por cima de um save, o que ele substitui fica guardado aqui (os 20 mais recentes de cada slot). Restaurar devolve um; o save que ele substitui também fica guardado aqui, então nada se perde.
+No backups yet: one is kept each time the game saves over a save.
+	Ainda não há backups: um é guardado sempre que o jogo salva por cima de um save.
+Restore to:
+	Restaurar em:
+Its own slot (%s)
+	O próprio slot (%s)
+Its own slot
+	O próprio slot
+A new save (%s)
+	Um save novo (%s)
+No free slot for a new save
+	Não há slot livre para um save novo
+Delete for Good?
+	Excluir de vez?
+Saved %s
+	Salvo %s
+Replaced %s
+	Substituído %s
+%s already holds this save.
+	%s já tem este save.
+the save there could not be kept first
+	não foi possível guardar antes o save que estava lá
+Cannot restore it (%s).
+	Não foi possível restaurar (%s).
+Restored to %s; the save that was there is kept here too.
+	Restaurado em %s; o save que estava lá também fica guardado aqui.
+Restored to %s.
+	Restaurado em %s.
+%s's backup deleted.
+	Backup de %s excluído.
+Cannot delete it.
+	Não foi possível excluir.
+Open Backup Folder
+	Abrir pasta de backups
+CPU Core Layout:
+	Distribuição dos núcleos da CPU:
+Shared
+	Compartilhado
+Spread
+	Distribuído
+Pair
+	Par
+System
+	Sistema
+Chosen per device: Shared on phones, Spread on gaming handhelds
+	Escolhido por aparelho: Compartilhado em celulares, Distribuído em portáteis de jogos
+The game's threads take turns on the fastest core (phones whose other cores stay at low clocks)
+	As threads do jogo se revezam no núcleo mais rápido (celulares cujos outros núcleos ficam em clocks baixos)
+The game's threads on the other fast cores, beside the main thread (handhelds with a fan or a performance mode)
+	As threads do jogo nos outros núcleos rápidos, ao lado da thread principal (portáteis com ventoinha ou modo de desempenho)
+The game's threads on the core sharing the fastest core's clock (the Snapdragon 8 Elite's second prime core); else Shared
+	As threads do jogo no núcleo que compartilha o clock do mais rápido (o segundo núcleo principal do Snapdragon 8 Elite); senão, Compartilhado
+No cores chosen: Android places every thread itself
+	Nenhum núcleo escolhido: o Android posiciona cada thread por conta própria
+Data Packs
+	Pacotes de dados
+Data Pack
+	Pacote de dados
+This is not a data pack.
+	Isto não é um pacote de dados.
+This data pack was made by a newer launcher: update this one.
+	Este pacote de dados foi feito por um launcher mais novo: atualize este.
+This data pack is for %s.
+	Este pacote de dados é para %s.
+This data pack is damaged (cut short, or changed by something else).
+	Este pacote de dados está danificado (cortado ou alterado por outra coisa).
+%d changed records are not in this game's data: kept at the end of their files.
+	%d registros alterados não estão nos dados deste jogo: mantidos no fim dos seus arquivos.
+Reading the game's battle data…
+	Lendo os dados de batalha do jogo…
+The game's battle data could not be read as text.
+	Não foi possível ler os dados de batalha do jogo como texto.
+Opening the data…
+	Abrindo os dados…
+Could not read %s
+	Não foi possível ler %s
+%s opened: %d files changed.
+	%s aberto: %d arquivos alterados.
+The data pack %s is gone.
+	O pacote de dados %s não existe mais.
+Compiling the data pack…
+	Compilando o pacote de dados…
+The data pack could not be compiled.
+	Não foi possível compilar o pacote de dados.
+The game uses its own data.
+	O jogo usa seus próprios dados.
+The running game takes it at its next start.
+	O jogo em execução o usará na próxima vez que iniciar.
+Ready for the next start.
+	Pronto para a próxima inicialização.
+%s: a new, empty data pack. Edit a file and save it.
+	%s: um pacote de dados novo e vazio. Edite um arquivo e salve-o.
+Saved. Compiling…
+	Salvo. Compilando…
+Saved in %s. Turn on Use in Game to play with it.
+	Salvo em %s. Ative Usar no jogo para jogar com ele.
+Saved.
+	Salvo.
+Save the data pack as
+	Salvar o pacote de dados como
+Saved as %s.
+	Salvo como %s.
+Reading the folder…
+	Lendo a pasta…
+Another task is running: try again when it is done.
+	Outra tarefa está em andamento: tente de novo quando ela terminar.
+The folder could not be read: the Home tab's Activity says why.
+	Não foi possível ler a pasta: a Atividade da aba Início diz o motivo.
+Nothing in that folder differs from what is here.
+	Nada nessa pasta difere do que está aqui.
+%d files changed from the folder, saved in %s.
+	%d arquivos alterados a partir da pasta, salvos em %s.
+Enemy Formations
+	Formações de inimigos
+Enemy Data
+	Dados dos inimigos
+Enemies
+	Inimigos
+Battles
+	Batalhas
+Fields
+	Áreas
+Encounters
+	Encontros
+Bosses
+	Chefes
+Tables
+	Tabelas
+Choose the game's folder on the Home tab first: the data to edit is read from it.
+	Escolha primeiro a pasta do jogo na aba Início: os dados a editar são lidos dela.
+The game's battle data could not be read as text. The Home tab's Activity says why.
+	Não foi possível ler os dados de batalha do jogo como texto. A Atividade da aba Início diz o motivo.
+Try Again
+	Tentar de novo
+The data is read when the current task has finished.
+	Os dados serão lidos quando a tarefa atual terminar.
+Use in Game
+	Usar no jogo
+Compiling…
+	Compilando…
+Turning it off…
+	Desativando…
+On: the game plays with this data pack from its next start. Off: with its own data.
+	Ligado: o jogo usa este pacote de dados a partir do próximo início. Desligado: seus próprios dados.
+New
+	Novo
+Open…
+	Abrir…
+Save As…
+	Salvar como…
+Import Folder…
+	Importar pasta…
+A new, empty data pack
+	Um pacote de dados novo e vazio
+Open a data pack file
+	Abrir um arquivo de pacote de dados
+Choose a data pack
+	Escolha um pacote de dados
+Save this data pack under another name
+	Salvar este pacote de dados com outro nome
+Take over a folder of text files: the changed ones are put in this data pack
+	Trazer uma pasta de arquivos de texto: os alterados entram neste pacote de dados
+Choose a folder of text files for the data pack
+	Escolha uma pasta de arquivos de texto para o pacote de dados
+(Vanilla)
+	(Vanilla)
+Open a data pack to play with it: this is the game's own data.
+	Abra um pacote de dados para jogar com ele: estes são os dados do próprio jogo.
+%s (used in the game)
+	%s (em uso no jogo)
+The game's own data, read only. New or Save As… makes a data pack to edit.
+	Os dados do próprio jogo, somente leitura. Nova ou Salvar como… cria um pacote de dados para editar.
+Search the files
+	Pesquisar nos arquivos
+Nothing found
+	Nada encontrado
+Save
+	Salvar
+Save this file in the data pack (Ctrl+S; Ctrl+Shift+S: every edited file)
+	Salvar este arquivo no pacote de dados (Ctrl+S; Ctrl+Shift+S: todos os arquivos editados)
+New File…
+	Novo arquivo…
+A file of your own beside the game's, for new battles, groups or records
+	Um arquivo seu ao lado dos do jogo, para novas batalhas, grupos ou registros
+Delete File
+	Excluir arquivo
+Undo Changes
+	Desfazer alterações
+Take this file out of the data pack
+	Tirar este arquivo do pacote de dados
+Put the game's own text back in this file
+	Restaurar neste arquivo o texto original do jogo
+Find in this file
+	Localizar neste arquivo
+Previous
+	Anterior
+Next
+	Próximo
+Choose a file at the left to edit it.
+	Escolha um arquivo à esquerda para editá-lo.
+Line %d, column %d
+	Linha %d, coluna %d
+Read only: what the names and words of these files mean.
+	Somente leitura: o que significam os nomes e palavras destes arquivos.
+Enemy Formations: which enemies a battle has and where they stand, which battle a group in the field starts, and where the field enemies are. New battles, groups and enemies can be added.
+	Formações de inimigos: quais inimigos uma batalha tem e onde ficam, qual batalha um grupo no campo inicia e onde estão os inimigos no campo. Novas batalhas, grupos e inimigos podem ser adicionados.
+Enemy Data: the enemies' stats, abilities, damage, statuses and AI.
+	Dados dos inimigos: atributos, habilidades, dano, estados e IA dos inimigos.
+Save (Ctrl+S) keeps the file in the data pack and, with Use in Game on, compiles it for the game. The game's own files never change.
+	Salvar (Ctrl+S) guarda o arquivo no pacote de dados e, com Usar no jogo ligado, compila-o para o jogo. Os arquivos do jogo nunca mudam.
+Each file starts with what its words mean. Lines from # on are comments.
+	Cada arquivo começa explicando suas palavras. Tudo depois de # é comentário.
+Save the edited files?
+	Salvar os arquivos editados?
+%d files have changes that are not in the data pack yet.
+	%d arquivos têm alterações que ainda não estão no pacote de dados.
+Don't Save
+	Não salvar
+Delete this file?
+	Excluir este arquivo?
+Put the game's own text back?
+	Restaurar o texto original do jogo?
+%s is taken out of the data pack.
+	%s será tirado do pacote de dados.
+Every change in %s is undone.
+	Todas as alterações em %s serão desfeitas.
+New file
+	Novo arquivo
+Its name. The game's files stay as they are: this one adds to them.
+	O nome dele. Os arquivos do jogo ficam como estão: este se soma a eles.
+Where to, and its name:
+	Onde, e o nome dele:
+Use letters, digits, spaces, - and _ .
+	Use letras, números, espaços, - e _ .
+There is a file of that name.
+	Já existe um arquivo com esse nome.
+%s added.
+	%s adicionado.
+Give it a name.
+	Dê um nome.
+Create
+	Criar
+(no folders or data packs here)
+	(nenhuma pasta ou pacote de dados aqui)
+Click a data pack to open it.
+	Clique em um pacote de dados para abri-lo.
+%d battles and %d fields changed.
+	%d batalhas e %d áreas alteradas.
+%d formation tables changed.
+	%d tabelas de formações alteradas.
+%d table values changed.
+	%d valores de tabelas alterados.
+Enemy Formations: which enemies a battle has and where they stand, and which battles each part of a field can start, and how often. New battles and encounters can be added.
+	Formações de inimigos: quais inimigos uma batalha tem e onde ficam, e quais batalhas cada parte de uma área pode iniciar e com que frequência. Novas batalhas e encontros podem ser adicionados.
+Console Buttons:
+	Botões de console:
+By the controller connected; none: the game's own buttons
+	Conforme o controle conectado; nenhum: os botões do jogo
+These buttons, whatever is connected: your imported icons go into the app
+	Estes botões, seja qual for o controle: seus ícones importados vão no app
+Import the icons first (Features & Mods > Better Button Icons); until then the game's own
+	Importe os ícones primeiro (Recursos e mods > Ícones de botões melhorados); até lá, os do jogo
+With a PlayStation controller its buttons, with any other the Xbox 360 ones
+	Com um controle PlayStation os botões dele, com qualquer outro os do Xbox 360
+Better Button Icons imported into %s. It is On: with a PlayStation controller the game shows its buttons, with any other the Xbox 360 ones.
+	Better Button Icons importado em %s. Está ligado: com um controle PlayStation o jogo mostra os botões dele, com qualquer outro os do Xbox 360.
+%s does not hold the button icons this launcher expects (the mod's version 1). Get it with Get.
+	%s não contém os ícones de botões que este launcher espera (a versão 1 do mod). Baixe-o com Obter.
+%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s), the Console Button Prompts mod's ZIP, or a translation pack.
+	%s não é um mod que este launcher importa: para LIGHTNING RETURNS, o arquivo do mod HD Fonts and GUI (Obter, %s), o ZIP do mod Console Button Prompts ou um pacote de tradução.
+Better Button Icons:
+	Ícones de botões melhorados:
+Button Icons:
+	Ícones de botões:
+Imported: PlayStation and Xbox 360 icons
+	Importado: ícones de PlayStation e Xbox 360
+Get downloads the mod's ZIP (Nexus Mods: Console Button Prompts); Import ZIP… takes its button icons
+	Obter baixa o ZIP do mod (Nexus Mods: Console Button Prompts); Importar ZIP… pega os ícones de botões dele
+The game's own prompts (as its settings say)
+	Os avisos de botões originais do jogo (conforme as configurações dele)

@@ -454,6 +454,7 @@ android_write_data :: proc(t: ^Task, dir: string, manifest: []u8) -> (names: [dy
 	key := pack_key(files[:], fmt.tprintf("apk-data 2 %s %d %s %x", pkg, vcode, vname, ch[:8]))
 	// the splits: files in order, each APK up to APK_DATA_MAX
 	APK_DATA_MAX :: i64(3_900_000_000)
+	files = pack_cut(files[:], 3_800_000_000 / 4096 * 4096)
 	groups := make([dynamic][2]int, context.temp_allocator) // (files [a, b))
 	{
 		a, cur := 0, i64(4096)
@@ -488,6 +489,19 @@ android_write_data :: proc(t: ^Task, dir: string, manifest: []u8) -> (names: [dy
 	_ = os.write_entire_file(key_path, transmute([]u8)key)
 	return names, true
 }
+// the files with each one over part bytes cut into parts of it, <file>.xrcpart<k>of<n> (k from 0): an APK stays under 4 GB
+// (no zip64 under APK signing), an archive may be of any size. The app reads the parts as the one file (src/runtime/xrc_apkfs.c)
+pack_cut :: proc(files: []Pack_File, part: i64) -> [dynamic]Pack_File {
+	out := make([dynamic]Pack_File, 0, len(files) + 8)
+	for f in files {
+		if f.size <= part || f.data != nil {append(&out, f); continue}
+		n := (f.size + part - 1) / part
+		for k in 0 ..< n {
+			append(&out, Pack_File{rel = fmt.aprintf("%s.xrcpart%dof%d", f.rel, k, n), src = f.src, size = min(part, f.size - k * part), mtime = f.mtime, off = k * part})
+		}
+	}
+	return out
+}
 // every file under dir, as zip entries named prefix/... (the APK's res/: the files its resource table names)
 @(private = "file")
 apk_add_dir :: proc(list: ^[dynamic]Zip_Entry, dir, prefix: string) {
@@ -516,11 +530,18 @@ android_write_output :: proc(t: ^Task, x: ^Cross_Target, dir, lib: string) -> bo
 	fmt.sbprintf(&cfg, "# WeissRecomp's settings for %s, written by the launcher's Cross-Compile Build.\n", x.name)
 	fmt.sbprintf(&cfg, "# (An ff13.cfg in the app's own folder on the device, Android/data/com.weissrecomp.ff13/files, overrides it.)\n")
 	cfg_game_lines(&cfg, Build_Spec{cross = x})
+	if settings.touch_classic {fmt.sbprintf(&cfg, "XRC_TOUCH_LAYOUT=classic\n")} // (Classic Touch Controls: cross.odin)
 	if settings.android_turnip {fmt.sbprintf(&cfg, "XRC_VK_DRIVER=turnip\n")} // (the Turnip Driver: below)
+	if k := ANDROID_CORE_KEYS[clamp(settings.android_cores, 0, len(ANDROID_CORE_KEYS) - 1)]; k != "" {fmt.sbprintf(&cfg, "XRC_CPU_LAYOUT=%s\n", k)} // (the CPU Core Layout: cross.odin; Auto writes none)
 	list := make([dynamic]Zip_Entry, context.temp_allocator)
 	append(&list, Zip_Entry{name = "AndroidManifest.xml", data = manifest, align = 4}, Zip_Entry{name = "resources.arsc", data = arsc, align = 4})
 	apk_add_dir(&list, pjoin({src, "res"}, context.temp_allocator), "res") // (the launcher icon: compiled with the table)
 	append(&list, Zip_Entry{name = "assets/WeissRecomp.cfg", data = cfg.buf[:], align = 4}, Zip_Entry{name = "lib/arm64-v8a/libmain.so", data = so, align = 16384})
+	// (the player's imported button icons: button_icons/, hle_d3d9.c bbi_* -- PlayStation / Xbox in the game's options menu)
+	for n in bb_app_files() {
+		d, e := os.read_entire_file(pjoin({bb_dir(), n}, context.temp_allocator), context.temp_allocator)
+		if e == nil {append(&list, Zip_Entry{name = strings.concatenate({"assets/button_icons/", n}, context.temp_allocator), data = d, align = 4})}
+	}
 	// (the Cross-Compile tab's Turnip Driver: Mesa's Turnip and libadrenotools' loader in assets/turnip/ -- the app copies them
 	// into its own folder and opens the system's Vulkan loader on that driver: src/runtime/xrc_android.c xrc_android_vulkan_lib.
 	// Not an Adreno 6xx or newer: the phone's own driver, as without it)

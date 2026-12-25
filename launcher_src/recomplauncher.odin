@@ -175,7 +175,7 @@ rl_cfg_fill :: proc(b: ^strings.Builder, s: Settings) {
 	put(b, "XRC_GAME_BRIGHTNESS", "100")
 	put(b, "XRC_GAME_CONTRAST", "100")
 	put(b, "XRC_GAME_SATURATION", "100")
-	put(b, "XRC_PROMPTS", "auto")
+	put(b, "XRC_FORCE_BUTTONS", "auto")
 	put(b, "XRC_SNAP_OFFLINE", "0")
 	put(b, "XRC_NO_STEAM", "0")
 	put(b, "XRC_GUEST_2GB", "0")

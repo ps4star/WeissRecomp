@@ -83,7 +83,7 @@ OPT_LEVELS :: [4]string{"0 (Fastest)", "1 (Recommended)", "2", "3 (Slowest)"}
 // (the FPS dropdown: 30 / 60 the build's frame limit; over 60 -- and FPS_VSYNC, the display's rate -- a 60 build with
 // XRC_FPS in the .cfg: ovr_game.c fl_rate)
 FPS_VSYNC :: -1
-FPS_CHOICES :: [7]int{30, 60, FPS_VSYNC, 120, 144, 165, 240}
+FPS_CHOICES :: [8]int{30, 60, FPS_VSYNC, 90, 120, 144, 165, 240} // (90: 2026-12-20)
 
 // Convert Movies' encoder threads: the CPU's threads less one (nproc - 1), at least 1
 convert_threads :: proc() -> int {return max(1, os.get_processor_core_count() - 1)}
@@ -235,7 +235,7 @@ runtime_option_flags :: proc(spec: Build_Spec = {}) -> []string {
 	// this computer's own build has)
 	if !settings.tools || (spec.cross != nil && (spec.cross.android || spec.cross.ios || spec.cross.windows)) {append(&f, "-DXRC_NO_TOOLS")}
 	if spec.cross != nil && spec.cross.windows {append(&f, "-DXRC_NO_MOVIES")} // (Windows on ARM: no FFmpeg -- the game's Bink2 movies, translated: XRC_MOVIES=bink in its .cfg)
-	if spec.cross != nil && spec.cross.ios {append(&f, "-DXRC_IOS", "-DXRC_NO_MOVIES")} // (src/runtime/xrc_ios.c; movies: the game's Bink2, translated)
+	if spec.cross != nil && spec.cross.ios {append(&f, "-DXRC_IOS")} // (src/runtime/xrc_ios.c; movies: the game's Bink2, translated, and the MP4s through AVFoundation, host_movie_ios.c)
 	if settings.experimental {append(&f, "-DXRC_EXPERIMENTAL")}
 	return f[:]
 }
@@ -283,7 +283,8 @@ ASPECT_16_10 :: 1
 ASPECT_ULTRAWIDE :: 2
 ASPECT_4_3 :: 3
 ASPECT_HANDHELD :: 4
-ASPECT_NAMES :: [5]string{"16:9", "16:10", "Ultrawide", "4:3", "Handheld"}
+ASPECT_AUTO :: 5 // (2026-12-21: not a group of RESOLUTIONS -- Settings.res_auto: XRC_RESOLUTION=auto, the window's inside measured as the game starts, vk_d3d9.c xrc_auto_resolution)
+ASPECT_NAMES :: [6]string{"16:9", "16:10", "Ultrawide", "4:3", "Handheld", "Auto"}
 res_aspect :: proc(i: int) -> int {return i >= RES_HANDHELD ? ASPECT_HANDHELD : i >= RES_4_3 ? ASPECT_4_3 : i >= RES_16_10 ? ASPECT_16_10 : i >= RES_ULTRAWIDE ? ASPECT_ULTRAWIDE : ASPECT_16_9}
 
 // an aspect ratio picked: the resolution of that group nearest in height to the current one (16:9 from another: the
@@ -430,7 +431,8 @@ cfg_import :: proc() {
 	if v, ok := kv["XRC_RESOLUTION"]; ok { // (WxH, one of RESOLUTIONS: RecompLauncher's game page)
 		ws, _, hs := strings.partition(strings.trim_space(v), "x")
 		w, wok := num(ws); h, hok := num(hs)
-		if wok && hok {rr := RESOLUTIONS; for r, i in rr {if r.w == w && r.h == h {settings.resolution = i}}}
+		if strings.trim_space(v) == "auto" {settings.res_auto = true}
+		if wok && hok {rr := RESOLUTIONS; for r, i in rr {if r.w == w && r.h == h {settings.resolution = i; settings.res_auto = false}}}
 	}
 	if v, ok := kv["XRC_INTERNAL_RES"]; ok {if n, nok := num(v); nok && n >= 0 && n <= 8640 {settings.internal_res = n}}
 	if v, ok := kv["XRC_VK_ANISO"]; ok {n, _ := num(v); settings.aniso = n >= 2}
@@ -439,10 +441,12 @@ cfg_import :: proc() {
 	if v, ok := kv["XRC_NO_AUDIO"]; ok {settings.audio = !flag(v)}
 	if v, ok := kv["XRC_VIBRATION"]; ok {settings.vibration = v != "0"}
 	if v, ok := kv["XRC_SNAP_OFFLINE"]; ok {settings.snap_offline = flag(v)}
-	if v, ok := kv["XRC_PROMPTS"]; ok {
-		settings.prompts = 0
-		for pv, i in PROMPT_VALUES {if strings.trim_space(v) == pv {settings.prompts = i}}
+	if v, ok := kv["XRC_FORCE_BUTTONS"]; ok {s := strings.trim_space(v); for id, i in FORCE_BUTTON_IDS {if s == id {settings.force_buttons = i}}}
+	else if v2, ok2 := kv["XRC_PROMPTS"]; ok2 { // (a .cfg of before 2026-12-23)
+		settings.force_buttons = 0
+		for pv, i in PROMPT_VALUES {if strings.trim_space(v2) == pv {prompts_taken(i)}}
 	}
+
 	if v, ok := kv["XRC_CUTSCENE_BLUR"]; ok {settings.cutscene_blur = v != "0"}
 	if v, ok := kv["XRC_PAD_ONCE"]; ok {settings.pad_once = flag(v)}
 	if v, ok := kv["XRC_NO_STEAM"]; ok {settings.steam_off = flag(v)} // (these three: RecompLauncher's game page only)

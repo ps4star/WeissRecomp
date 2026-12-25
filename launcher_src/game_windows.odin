@@ -1,5 +1,6 @@
 package launcher
 
+import "core:os"
 import "core:sync"
 import "core:thread"
 import win "core:sys/windows"
@@ -40,6 +41,27 @@ start_game :: proc(exe, dir: string) -> bool {
 		sync.atomic_store(&game_running, false)
 	}, self_cleanup = true)
 	return true
+}
+
+// Windows on ARM (2026-12-20, WhiteRecomp #71 / #83, in every launcher): the launcher is x64 (Odin makes no Windows ARM64 programs), run
+// there by Windows' x64 emulation; the game it builds on the Home tab is then the native ARM64 one (Build_Spec.native:
+// the Cross-Compile tab's Windows ARM64 target, linked into the Home folder with the Home .cfg -- this PC's paths, saves
+// and options, so Run, the Game Options and the saves are as on any PC). XRC_LAUNCHER_ARCH=x64 keeps the x64 game
+// (emulated); XRC_LAUNCHER_ARCH=arm64 forces the ARM64 one (a test on an x64 PC: it builds, it cannot run there).
+home_arm64_known: int = -1
+home_arm64 :: proc() -> bool {
+	if home_arm64_known < 0 {
+		home_arm64_known = 0
+		pm, nm: win.USHORT
+		if win.IsWow64Process2(win.GetCurrentProcess(), &pm, &nm) && nm == 0xAA64 {home_arm64_known = 1} // (IMAGE_FILE_MACHINE_ARM64)
+		switch os.get_env("XRC_LAUNCHER_ARCH", context.temp_allocator) {
+		case "x64":
+			home_arm64_known = 0
+		case "arm64":
+			home_arm64_known = 1
+		}
+	}
+	return home_arm64_known == 1
 }
 
 // Steam's folder, from the registry (HKCU\Software\Valve\Steam SteamPath)

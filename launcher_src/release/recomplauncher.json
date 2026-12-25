@@ -115,7 +115,7 @@
    "id": "resolution",
    "label": "Resolution",
    "group": "Display",
-   "help": "What the game draws at. Any shape: its 3D view follows it, its menus and movies stay 16:9 in the middle.",
+   "help": "What the game draws at. Any shape: its 3D view follows it, its menus and movies stay 16:9 in the middle. Auto: the window's inside, measured as the game starts.",
    "choices": [
     {
      "label": "1280x720 (720p, the original)",
@@ -584,6 +584,12 @@
      "set": {
       "XRC_RESOLUTION": "2420x1668"
      }
+    },
+    {
+     "label": "Auto (the window's size: maximized, or the whole screen)",
+     "set": {
+      "XRC_RESOLUTION": "auto"
+     }
     }
    ],
    "defaults": {
@@ -612,6 +618,12 @@
      "label": "VSync",
      "set": {
       "XRC_FPS": "vsync"
+     }
+    },
+    {
+     "label": "90",
+     "set": {
+      "XRC_FPS": "90"
      }
     },
     {
@@ -1227,24 +1239,24 @@
     {
      "label": "Auto",
      "set": {
-      "XRC_PROMPTS": "auto"
+      "XRC_FORCE_BUTTONS": "auto"
      }
     },
     {
      "label": "Keyboard",
      "set": {
-      "XRC_PROMPTS": "keyboard"
+      "XRC_FORCE_BUTTONS": "keyboard"
      }
     },
     {
-     "label": "Controller",
+     "label": "Generic Buttons",
      "set": {
-      "XRC_PROMPTS": "controller"
+      "XRC_FORCE_BUTTONS": "generic"
      }
     }
    ],
    "defaults": {
-    "XRC_PROMPTS": "auto"
+    "XRC_FORCE_BUTTONS": "auto"
    }
   },
   {

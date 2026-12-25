@@ -1017,7 +1017,7 @@ hd_import_any :: proc(t: ^Task, path: string) {
 	}
 	os.close(f)
 	// (WeissRecomp: no HD Project -- FF13's; anything else is not a mod this launcher knows)
-	logf(t, "%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s) or a translation pack.", filepath.base(path), HD_GUI_URL)
+	logf(t, "%s is not a mod this launcher imports: for LIGHTNING RETURNS, the HD Fonts and GUI mod's archive (Get, %s), the Console Button Prompts mod's ZIP, or a translation pack.", filepath.base(path), HD_GUI_URL)
 	t.failed = true
 }
 

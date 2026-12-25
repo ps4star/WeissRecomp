@@ -167,8 +167,14 @@ cross_toolchain_mingw :: proc() -> (cc, lld, why: string) {
 	return
 }
 
-cross_build_task :: proc(t: ^Task) {
+// (native: the Home tab's Build on a Windows on ARM PC -- the Windows ARM64 target, in the Home folder with the Home .cfg:
+// build_game.odin build_task, game_windows.odin home_arm64)
+cross_build_task :: proc(t: ^Task, native := false) {
 	x := cross_target()
+	if native {
+		for &c in cross_targets {if c.windows {x = &c}}
+		log_line(t, "This PC is Windows on ARM: the game is built for ARM64, to run natively (not emulated as x64).")
+	}
 	cc, lld, why := cross_toolchain()
 	when ODIN_OS == .Windows {
 		if x.windows && cc == "" && why == "" { 	// (no Clang with Windows on ARM's files: the launcher's LLVM-MinGW, installed now -- the Home tab's compiler kept)
@@ -186,11 +192,12 @@ cross_build_task :: proc(t: ^Task) {
 		cross     = x,
 		cc        = cc,
 		lld       = lld,
-		cpu       = cross_cpu(x),
+		cpu       = native && settings.cross_target != x.key ? x.cpus[0].key : cross_cpu(x),
 		sysroot   = pjoin({src, "sysroot"}, context.allocator),
 		ffdir     = pjoin({src, "ffmpeg"}, context.allocator),
 		obj       = data_path(fmt.tprintf("obj-%s", x.key)),
-		out_dir   = cross_out_dir(x),
+		out_dir   = native ? game_out_dir() : cross_out_dir(x),
+		native    = native,
 	}
 	if x.android || x.windows {spec.ffdir = ""}
 	if x.windows {spec.sysroot = ""} // (LLVM-MinGW's Clang finds its own: <root>/aarch64-w64-mingw32)
@@ -438,6 +445,25 @@ draw_cross :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 			}
 		}
 	}
+	// (Android / iOS: the controller buttons in the game's prompts -- buttons.odin; also in the game's options menu)
+	if x.android || x.ios {
+		ctrl, note := next(g, oi, &row, row_h, label_w, ctrl_w, "Console Buttons:")
+		mnames := MOBILE_BUTTON_NAMES
+		if n, ch := dropdown(g, "mobile_buttons", ctrl, mnames[:], clamp(settings.mobile_buttons, 0, len(mnames) - 1), active = active); ch {settings.mobile_buttons = n; changed = true}
+		label(g, g.small, mobile_buttons_note(), note, DIM)
+	}
+	// (Android / iOS: the touch controls' layout -- the new one (default) or the one before 2026-12-10: XRC_TOUCH_LAYOUT=classic, src/runtime/xrc_touch.c)
+	if x.android || x.ios {
+		ctrl, note := next(g, oi, &row, row_h, label_w, ctrl_w, "Classic Touch Controls:")
+		if on, ch := toggle(g, ctrl, settings.touch_classic, active); ch {settings.touch_classic = on; changed = true}
+		label(g, g.small, settings.touch_classic ? "The touch buttons as they were before (A and B bottom right, 1 and 0 at the top, LB RB E M in the top corners, an OPTIONS bar)" : "Off: the current touch buttons (the A B X Y diamond, LB LT / RB RT, L3 1 menu 0 R3 at the top)", note, DIM)
+	}
+	// (Android: which cores the game's threads run on -- XRC_CPU_LAYOUT, src/runtime/xrc_android.c ca_decide; Auto: per device)
+	if x.android {
+		ctrl, note := next(g, oi, &row, row_h, label_w, ctrl_w, "CPU Core Layout:")
+		if n, ch := dropdown(g, "xcores", ctrl, ANDROID_CORE_NAMES[:], clamp(settings.android_cores, 0, len(ANDROID_CORE_NAMES) - 1), active = active); ch {settings.android_cores = n; changed = true}
+		label(g, g.small, ANDROID_CORE_NOTES[clamp(settings.android_cores, 0, len(ANDROID_CORE_NOTES) - 1)], note, DIM)
+	}
 	// (Android: the GPU driver -- Mesa's Turnip for Qualcomm Adreno GPUs in the APK, or the phone's own: apk.odin, src/runtime/xrc_android.c)
 	if x.android {
 		ctrl, note := next(g, oi, &row, row_h, label_w, ctrl_w, "Turnip Driver:")
@@ -475,3 +501,16 @@ draw_cross :: proc(g: ^Gui, w: ^platform.Window, r: ui.Rect) {
 }
 
 cross_label_need: int // (the widest row label drawn last frame: the label column)
+
+// The Cross-Compile tab's Android CPU Core Layout row (settings.android_cores): XRC_CPU_LAYOUT in the APK's .cfg, none for
+// Auto (src/runtime/xrc_android.c ca_decide decides per device: shared on phones, spread on gaming handhelds, the main
+// core's clock-domain partner -- the Snapdragon 8 Elite's second prime core -- kept free of the helpers). 2026-12-22.
+ANDROID_CORE_KEYS := [?]string{"", "shared", "spread", "pair", "system"}
+ANDROID_CORE_NAMES := [?]string{"Auto", "Shared", "Spread", "Pair", "System"}
+ANDROID_CORE_NOTES := [?]string{
+	"Chosen per device: Shared on phones, Spread on gaming handhelds",
+	"The game's threads take turns on the fastest core (phones whose other cores stay at low clocks)",
+	"The game's threads on the other fast cores, beside the main thread (handhelds with a fan or a performance mode)",
+	"The game's threads on the core sharing the fastest core's clock (the Snapdragon 8 Elite's second prime core); else Shared",
+	"No cores chosen: Android places every thread itself",
+}

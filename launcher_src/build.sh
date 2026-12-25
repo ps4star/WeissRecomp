@@ -49,6 +49,8 @@ GENMATCH=""; [ -f "$GEN/match/match_table.c" ] && GENMATCH=1 # (byte-matched fun
 FF=${FF13DECOMP:-$HOME/proj/ff13decomp2}
 ODIN=${ODIN:-/mnt/c/Users/psivstar/Documents/git/odin/odin.exe}
 ODIN_ROOT=$(dirname "$ODIN")
+# (LAUNCHER_LOW=1: odin.exe at low priority on cores 4-7 -- the machine stays usable while it builds; 2026-12-22)
+odin_run() { if [ -n "${LAUNCHER_LOW:-}" ]; then cmd.exe /c start "" /b /wait /low /affinity F0 "$(wslpath -w "$ODIN")" "$@"; else "$ODIN" "$@"; fi; }
 # The version in the window title (launcher/version.odin): the GitHub release these launchers are published as and
 # its commit. LAUNCHER_VERSION (the release's tag) and LAUNCHER_COMMIT (its short commit); unset, both from the
 # release repo (LAUNCHER_REPO) as pushed (origin/main): the tag that is exactly there, else <the newest tag>-dev, and
@@ -90,7 +92,12 @@ for T in $TARGETS; do
 	# (macOS: one launcher for both kinds of Mac, so both FFmpegs: lib/ Apple silicon's, lib_x86_64/ Intel's)
 	FFX86=""; [ "$T" = macos ] && FFX86="$(M third_party/ffmpeg/lib/darwin_amd64)=ffmpeg/lib_x86_64"
 	mkdir -p "$STAGE/launcher"
+	# (the Data Packs tab's shared parts: the same in the three launchers -- ff13decomp2's tools/datapack_sync.sh)
+	if [ -f ../ff13decomp2/tools/datapack_sync.sh ]; then sh ../ff13decomp2/tools/datapack_sync.sh --check || exit 1; fi
 	rsync -a --delete --exclude bundle.bin launcher/ "$STAGE/launcher/" || exit 1
+	# (the Data Packs tab is not in the releases: launcher/no_datapacks.sh; LAUNCHER_DATAPACKS=1 builds a launcher with it)
+	. launcher/no_datapacks.sh
+	[ "${LAUNCHER_DATAPACKS:-}" = 1 ] || no_datapacks "$STAGE/launcher" || exit 1
 	rsync -a --delete shared/ "$STAGE/shared/" || exit 1
 	if [ -z "${LAUNCHER_NO_BUNDLE:-}" ] || [ ! -f "$STAGE/launcher/bundle.bin" ]; then
 		# the bundle: the translated code (GEN, with LR's own translated bink2w32.dll pages: tools/xrc_bink_gen.sh, xrc_build.sh 1b),
@@ -174,7 +181,7 @@ for T in $TARGETS; do
 	readlink -f "$GEN" > "build/launcher_gen_$T.txt"
 	case $T in
 	windows)
-		(cd "$STAGE" && "$ODIN" build launcher -out:WeissRecompLauncher_windows.exe -collection:shared=shared -subsystem:windows -resource:launcher/launcher_icon.res -o:speed $VDEF "$@") || exit 1
+		(cd "$STAGE" && odin_run build launcher -out:WeissRecompLauncher_windows.exe -collection:shared=shared -subsystem:windows -resource:launcher/launcher_icon.res -o:speed $VDEF "$@") || exit 1
 		cp "$STAGE/WeissRecompLauncher_windows.exe" build/WeissRecompLauncher_windows.exe
 		ls -la build/WeissRecompLauncher_windows.exe
 		;;
@@ -190,7 +197,7 @@ for T in $TARGETS; do
 			done
 		fi
 		rm -f "$STAGE/weissrecomp_linux.o"
-		(cd "$STAGE" && "$ODIN" build launcher -out:weissrecomp_linux.o -collection:shared=shared -target:linux_amd64 -build-mode:obj -o:speed $VDEF "$@") || exit 1
+		(cd "$STAGE" && odin_run build launcher -out:weissrecomp_linux.o -collection:shared=shared -target:linux_amd64 -build-mode:obj -o:speed $VDEF "$@") || exit 1
 		$XCC -o build/WeissRecompLauncher_linux "$STAGE/weissrecomp_linux.o" "$STB/stb_truetype.a" "$STB/stb_rect_pack.a" "$STB/stb_image.a" \
 			-lm -ldl -lpthread || exit 1
 		glibc_check build/WeissRecompLauncher_linux
@@ -200,7 +207,7 @@ for T in $TARGETS; do
 		# (linking for macOS needs Apple's linker and SDK: only on a Mac -- launcher/release.sh there, with this bundle;
 		# here the launcher is type-checked for both kinds of Mac)
 		for A in darwin_arm64 darwin_amd64; do
-			(cd "$STAGE" && "$ODIN" check launcher -collection:shared=shared -target:$A) || exit 1
+			(cd "$STAGE" && odin_run check launcher -collection:shared=shared -target:$A) || exit 1
 		done
 		cp "$STAGE/launcher/bundle.bin" build/bundle_macos.bin
 		echo "build/bundle_macos.bin: on a Mac, BUNDLE=<it> sh launcher/release.sh"
@@ -219,7 +226,7 @@ for T in $TARGETS; do
 			done
 		fi
 		rm -f "$STAGE/weissrecomp_linux_arm64.o"
-		(cd "$STAGE" && "$ODIN" build launcher -out:weissrecomp_linux_arm64.o -collection:shared=shared -target:linux_arm64 -build-mode:obj -o:speed $VDEF "$@") || exit 1
+		(cd "$STAGE" && odin_run build launcher -out:weissrecomp_linux_arm64.o -collection:shared=shared -target:linux_arm64 -build-mode:obj -o:speed $VDEF "$@") || exit 1
 		$XLD -o build/WeissRecompLauncher_linux_arm64 "$STAGE/weissrecomp_linux_arm64.o" "$STB/stb_truetype.a" "$STB/stb_rect_pack.a" "$STB/stb_image.a" \
 			-lm -ldl -lpthread || exit 1
 		glibc_check build/WeissRecompLauncher_linux_arm64
